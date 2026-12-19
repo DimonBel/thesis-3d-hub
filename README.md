@@ -1,40 +1,43 @@
-# Thesis 3D Hub — 12 scenes, photo → isolated 3D object
+# Thesis 3D Hub — 12 scenes × 6 series, photo → isolated 3D object
 
 Live site: **https://dimonbel.github.io/thesis-3d-hub/**
 
 A central comparison hub for the thesis showcase: the existing multi-view photogrammetry
 baseline (COLMAP 4.2.1 + dense stereo + Poisson + isolation + texture) displayed side by side with
-every available alternative result on the same read-only thesis scenes —
+every alternative result on the same read-only thesis scenes —
 **OpenMVS v2.4.0 (+ develop 663dfe4 texturing)**, **Depth Anything 3 (DA3-SMALL)**,
 **TripoSR**, **LingBot-Map (fp16)** and **MapAnything (apache)**.
 
-This is **v2**: 12 scene pages, 61 mirrored primary results (12 baselines + 49 solver results; one
-primary result per solution per scene), numbers on every card, a global scene × solution matrix,
-per-scene comparison tables, and refreshed findings / sources / manifest.
+This is **v3**: all 12 scene pages show the baseline + **all five solutions** (6 viewer cards each,
+**72 cards / 72 mirrored primary GLBs**), with inputs, faces/points, size, runtime, memory and
+status on every card and in per-scene comparison tables. The 12×6 overview matrix is completely
+filled, and every fix from the independent v2 review has been applied.
 
 ## Pages
 
 | Page | Content |
 |---|---|
-| `index.html` | context, honesty banner, global 12-scene × 6-series coverage matrix, 12 scene tiles, solutions at a glance, headline findings, reproduce links |
-| `templeRing.html`, `dinoRing.html`, `templeSparse.html`, `dinoSparse.html`, `bust.html`, `ganesha.html`, `fine_dino_skull.html`, `fine_fence.html`, `fine_flower.html`, `fine_octopus.html`, `fine_plant.html`, `ignatius.html` | baseline + every available solution side by side, per-scene comparison table (inputs, geometry, GLB size, runtime, peak memory, status), honest notes, scene facts |
-| `findings.html` | what changed in v2, input budgets & measured cost, per-solution findings/limitations table, coverage matrix, missing cells & reasons, cross-cutting limits |
-| `sources.html` | per-scene baseline provenance, standalone sites/repos/upstream links, hub build notes |
-| `manifest.json` | machine-readable record of all 61 mirrored results + 22 `not_mirrored` entries + baseline provenance |
-| `fine-octopus.html`, `fine-dino-skull.html`, `fine-plant.html` | redirect stubs to the new underscore URLs |
+| `index.html` | context, honesty banner, filled 12×6 coverage matrix (every cell has a status tooltip and links to a viewer card), 12 scene tiles, solutions at a glance, headline findings, reproduce links |
+| `templeRing.html`, `dinoRing.html`, `templeSparse.html`, `dinoSparse.html`, `bust.html`, `ganesha.html`, `fine_dino_skull.html`, `fine_fence.html`, `fine_flower.html`, `fine_octopus.html`, `fine_plant.html`, `ignatius.html` | baseline + OpenMVS + DA3-SMALL + TripoSR + LingBot-Map + MapAnything side by side, per-scene comparison table, honest notes, scene facts |
+| `findings.html` | what changed in v3 (incl. review fixes), input budgets & measured cost, per-solution findings/limitations table, coverage matrix, cross-cutting limits |
+| `sources.html` | per-scene baseline provenance (12), standalone sites/repos/upstream links, 12-scene run records, hub build notes |
+| `manifest.json` | record of all 72 mirrored results + 27 `not_mirrored` entries + per-scene baseline provenance; local filesystem paths replaced by logical `showcase/...` / `obj3d-agents/...` identifiers |
+| `fine-octopus.html`, `fine-dino-skull.html`, `fine-plant.html` | redirect stubs to the underscore URLs |
 
 ## Honesty
 
 No ground-truth 3D geometry exists for these scenes, so no Chamfer distance, F-score, PSNR or
 SSIM is reported anywhere. Everything is a visual or structural/proxy observation. Input budgets
 differ sharply (baseline 16–66 frames, OpenMVS registered views + masks, DA3 12–16 views, TripoSR
-1 frame, LingBot-Map 6 frames, MapAnything 2 views), so comparisons are qualitative.
+1 frame, LingBot-Map 6 frames, MapAnything 2 views), so comparisons are qualitative. Full coverage
+does not mean full quality: partial/poor results are flagged as such.
 
 ## Assets and viewer
 
-- 61 GLBs (153,330,492 B): 12 baseline copies + 49 primary solution results. 60 are byte-identical
-  to the source showcase files; `assets/baseline/fine_plant.glb` adds one glTF node rotation
-  (+28 B) because the shared baseline file is stored upside-down relative to Y-up.
+- 72 GLBs (186,123,672 B): 12 baseline copies + 60 primary solution results (OpenMVS, DA3-SMALL,
+  TripoSR, LingBot-Map and MapAnything on all 12 scenes each). 71 are byte-identical to their source
+  showcase files; `assets/baseline/fine_plant.glb` adds one glTF node rotation (+28 B) because the
+  shared baseline file is stored upside-down relative to Y-up.
 - `model-viewer.min.js` is the unmodified Google model-viewer 0.8.2 bundle (955,556 B) copied
   from `showcase/_shared/model-viewer.min.js`. No CDN, no external fonts, relative paths only.
 - No raw input photographs, masks, PLYs, depth maps or logs are published here; the standalone
@@ -44,4 +47,4 @@ differ sharply (baseline 16–66 frames, OpenMVS registered views + masks, DA3 1
 
 Generated by `../build/build_hub.py` (Python 3.12, stdlib only) from the worker projects'
 `results.json` / `README.md` and `showcase/_shared/baseline/baseline.json`. It is not needed to
-view the site. Site total is ~154.9 MB (84 files); the hub was published in December 2026.
+view the site. Site total is 187.77 MB (95 files); published in December 2026.

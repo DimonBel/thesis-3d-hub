@@ -28,8 +28,8 @@
   <p class="eyebrow">Scene 04 · dinoSparse</p>
   <h1>Dino sparse</h1>
   <p class="lead">Sparse 16-view dinosaur ring (dinoSR0001–0016 at 640×480); source data lives in dinoSparseRing.</p>
-  <ul class="chips"><li><b>Baseline:</b> 16 views · 60,000 faces · 3.01 MB web copy</li><li><b>Viewers:</b> 3 (baseline + 2 alternatives)</li><li><b>With a result here:</b> OpenMVS, TripoSR</li><li class="bad">Not run: DA3-SMALL (not run); LingBot-Map (not run — batch stopped at time-box); MapAnything (not run)</li></ul>
-  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 16 frames; OpenMVS: 6 of 16 views + SAM2 masks; TripoSR: 1 masked frame: dinoSR0001.png (640×480). Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+  <ul class="chips"><li><b>Baseline:</b> 16 views · 60,000 faces · 3.01 MB web copy</li><li><b>Viewers:</b> 6 (baseline + 5 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 16 frames; OpenMVS: 6 of 16 views + SAM2 masks; DA3-SMALL: 16 of 16 views (azimuth-even) @ 504×378, pose-free; TripoSR: 1 masked frame: dinoSR0001.png (640×480); LingBot-Map: 6 of 16 frames @ 392×518 crop; MapAnything: 2 of 16 views (indices 3, 11; 180° apart) @ 518×392, masked, no cameras. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
 </div>
 
 <section id="baseline">
@@ -60,7 +60,7 @@
   <div class="section-head">
     <p class="eyebrow">Side by side</p>
     <h2>Every available object for dinoSparse</h2>
-    <p>One primary result per solution that ran this scene (2 of 5 alternatives). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
+    <p>One primary result per solution — all five alternatives ran this scene (5 of 5). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
   </div>
   <div class="cards"><article class="vcard" id="openmvs-dinoSparse" style="--accent:#ff9a72">
   <header class="vhead">
@@ -74,8 +74,23 @@
   <div class="vmeta"><span><b>10,933</b> faces · <b>6,413</b> verts</span><span>·</span><span><b>287,432</b> B</span><span>·</span><span>6 of 16 views + SAM2 masks</span></div>
   <div class="vbody">
     <p class="obs">Only 6/16 views registered (colmap_attempt1_sparse/0; sparse/0 empty) → a partial 10,933-face mesh with develop texture.</p>
-    <dl class="facts"><div><dt>Output</dt><dd>10,933 faces · 6,413 verts (GLB; raw PLY 5,516 v)</dd></div><div><dt>GLB size</dt><dd>0.29 MB (287,432 B)</dd></div><div><dt>Input</dt><dd>6 of 16 views + SAM2 masks</dd></div><div><dt>Runtime</dt><dd>57.2 s MVS chain (49.0 s geometry + 8.2 s develop texture)</dd></div><div><dt>Peak memory</dt><dd>106.6 MB peak WS</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>texture 256×1024) WebP (OpenMVS atlas)</dd></div></dl>
+    <dl class="facts"><div><dt>Output</dt><dd>10,933 faces · 6,413 verts (GLB; raw PLY 5,516 v)</dd></div><div><dt>GLB size</dt><dd>0.29 MB (287,432 B)</dd></div><div><dt>Input</dt><dd>6 of 16 views + SAM2 masks</dd></div><div><dt>Runtime</dt><dd>57.2 s MVS chain (49.0 s geometry + 8.2 s develop texture)</dd></div><div><dt>Peak memory</dt><dd>106.6 MB peak WS</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>texture 256×1024 WebP (OpenMVS atlas)</dd></div></dl>
     <div class="vlinks"><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-openmvs-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-openmvs">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/openmvs/dinoSparse_fixed.glb</span></div>
+  </div>
+</article><article class="vcard" id="da3-dinoSparse" style="--accent:#7fd1ae">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Depth Anything 3 (DA3-SMALL) <span class="sep">·</span> <span class="vrole">Pose-free run · 16 views · post-hoc mesh</span></div>
+      <h3>DA3-SMALL · 16 azimuth-even views → Poisson mesh</h3>
+    </div>
+    <span class="pill bad">Poor — pale rounded lump, plates lost</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/da3/dinoSparse_poisson.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="DA3-SMALL Poisson mesh of dinoSparse from 16 azimuth-even views, Poor — pale rounded lump, plates lost"></model-viewer></div>
+  <div class="vmeta"><span><b>140,000</b> faces · <b>70,588</b> verts</span><span>·</span><span><b>2,810,380</b> B</span><span>·</span><span>16 of 16 views (azimuth-even) @ 504×378, pose-free</span></div>
+  <div class="vbody">
+    <p class="obs">16 of 16 frames (640×480, sparse scene); masks, camera model (from dinoSR_par.txt, Middlebury format) and baseline come from scenes/dinoSparseRing. All 16 views at 504 px: DA3 gives a pale, rounded lumpy body; the baseline&#x27;s plates, head/neck and tail are not resolved. Baseline web copy (3.01 MB) was made here with build_glb.mjs: 568,578 → 60,000 faces, WebP 1024×604 texture. Object cloud 951,012 of 982,734 full-scene points kept at confidence threshold 1.05; Poisson depth 9, 140,000 tris in 286.3 s.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>140,000 tris · 70,588 verts (Poisson mesh, not watertight)</dd></div><div><dt>GLB size</dt><dd>2.81 MB (2,810,380 B)</dd></div><div><dt>Input</dt><dd>16 of 16 views (azimuth-even) @ 504×378, pose-free</dd></div><div><dt>Runtime</dt><dd>676.0 s inference+export on CPU (+286.3 s Poisson)</dd></div><div><dt>Peak memory</dt><dd>1,430.2 MB peak RSS (CPU)</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>vertex colour Poisson mesh (open3d; post-hoc, not watertight)</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-da3">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/da3/dinoSparse_poisson.glb</span></div>
   </div>
 </article><article class="vcard" id="triposr-dinoSparse" style="--accent:#7cc4ff">
   <header class="vhead">
@@ -92,6 +107,36 @@
     <dl class="facts"><div><dt>Output</dt><dd>59,998 faces · 30,003 verts (web GLB)</dd></div><div><dt>GLB size</dt><dd>1.56 MB (1,561,492 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: dinoSR0001.png (640×480)</dd></div><div><dt>Runtime</dt><dd>205.3 s in-process · wall not recorded</dd></div><div><dt>Peak memory</dt><dd>3,577 MB peak RSS (CPU)</dd></div><div><dt>Hardware</dt><dd>CPU only (GPU unused)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), sRGB→linear, no texture; matte material</dd></div></dl>
     <div class="vlinks"><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-triposr-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-triposr">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/triposr/dinoSparse.glb</span></div>
   </div>
+</article><article class="vcard" id="lingbot-dinoSparse" style="--accent:#c7a2ff">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>LingBot-Map (fp16) <span class="sep">·</span> <span class="vrole">Streaming 6-frame run · point cloud only</span></div>
+      <h3>LingBot-Map fp16 · 6 frames → coloured point cloud</h3>
+    </div>
+    <span class="pill warn">OK — 6-frame point cloud</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/lingbot/dinoSparse_6f_points.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="LingBot-Map 6-frame coloured point cloud of dinoSparse"></model-viewer></div>
+  <div class="vmeta"><span><b>250,123</b> points</span><span>·</span><span><b>3,752,708</b> B</span><span>·</span><span>6 of 16 frames @ 392×518 crop</span></div>
+  <div class="vbody">
+    <p class="obs">First 6 frames (dinoSR0001–0006) of 16 → 21% of pixels pass depth_conf &gt; 1.5 (250,602 / 1,218,336); voxel grid diag/1600 → 250,123 points. Raw stacked per-frame unprojections (no TSDF/ICP fusion → ghosting between frames); POINTS-only cloud — no mesh, normals or texture.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>250,123 points (POINTS primitive; no mesh)</dd></div><div><dt>GLB size</dt><dd>3.75 MB (3,752,708 B)</dd></div><div><dt>Input</dt><dd>6 of 16 frames @ 392×518 crop</dd></div><div><dt>Runtime</dt><dd>183.1 s inference (30.5 s/frame) · 335.8 s run total</dd></div><div><dt>Peak memory</dt><dd>VRAM 4,072.9 MB allocated / 4,860 MB reserved (WDDM spill)</dd></div><div><dt>Hardware</dt><dd>GPU fp16 + SDPA</dd></div><div><dt>Encoding</dt><dd>POINTS primitive · vertex colour · no mesh or texture</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-lingbot-map" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-lingbot">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/lingbot/dinoSparse_6f_points.glb</span></div>
+  </div>
+</article><article class="vcard" id="mapanything-dinoSparse" style="--accent:#f2a33a">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>MapAnything (apache) <span class="sep">·</span> <span class="vrole">2-view run · image-only</span></div>
+      <h3>MapAnything · 2 opposite masked views → per-view meshes</h3>
+    </div>
+    <span class="pill warn">OK — torn single-side sheet</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/mapanything/dinoSparse_2v518.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1.05" environment-image="neutral" alt="MapAnything reconstruction of dinoSparse from two opposite masked views, OK — torn single-side sheet"></model-viewer></div>
+  <div class="vmeta"><span><b>211,998</b> faces · <b>109,155</b> verts</span><span>·</span><span><b>5,602,780</b> B</span><span>·</span><span>2 of 16 views (indices 3, 11; 180° apart) @ 518×392, masked, no cameras</span></div>
+  <div class="vbody">
+    <p class="obs">A pale white, roughly dinosaur-shaped sheet with frill/back-plate bumps, but the crest and back are badly torn: large black gaps, ragged hanging shards and loose scraps sit above and around it, and the animal is not closed. Web GLB was quadric-simplified from 276,924 to 211,998 triangles (77%) to stay within the 6 MB budget (5.60 MB). The baseline is a clean cream-coloured dinosaur.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>211,998 tris · 109,155 verts (2 per-view meshes, not fused)</dd></div><div><dt>GLB size</dt><dd>5.60 MB (5,602,780 B)</dd></div><div><dt>Input</dt><dd>2 of 16 views (indices 3, 11; 180° apart) @ 518×392, masked, no cameras</dd></div><div><dt>Runtime</dt><dd>41.4 s inference · 283.8 s total (183.0 s model load)</dd></div><div><dt>Peak memory</dt><dd>3,697.5 MB peak WS · VRAM 3,067.0 MiB alloc / 3,240 MiB reserved</dd></div><div><dt>Hardware</dt><dd>GPU hybrid fp16/fp32</dd></div><div><dt>Encoding</dt><dd>vertex-colour per-view meshes (2), no texture · simplified ≤6 MB</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-mapanything">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/mapanything/dinoSparse_2v518.glb</span></div>
+  </div>
 </article></div>
 </section>
 
@@ -105,8 +150,11 @@
 <thead><tr><th>Object</th><th>Input</th><th>Geometry</th><th class="num">GLB size</th><th>Runtime</th><th>Peak memory</th><th>Status</th></tr></thead>
 <tbody><tr><td><span class="tag" style="--accent:#ffd166"><span class="dot"></span>Baseline</span><span class="cell-note">web copy · locally built/optimised TripoSR-showcase copy</span></td>
 <td>16 of 16 frames</td><td>60,000 faces · 67,916 verts (web copy)</td><td class="num">3,012,564 B</td><td>n/a — pre-existing output (export-only manifest 388.7 s)</td><td>export-only stats: peak RSS 8,066.3 MB / VRAM 693 MB (not comparable)</td><td><span class="st ok">✓ reference</span></td></tr><tr><td><span class="tag" style="--accent:#ff9a72"><span class="dot"></span>OpenMVS</span></td>
-<td>6 of 16 views + SAM2 masks</td><td>10,933 faces · 6,413 verts (GLB; raw PLY 5,516 v)</td><td class="num">287,432 B</td><td>57.2 s MVS chain (49.0 s geometry + 8.2 s develop texture)</td><td>106.6 MB peak WS</td><td><span class="st bad">✕ Partial — only 6 of 16 views registered</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
-<td>1 masked frame: dinoSR0001.png (640×480)</td><td>59,998 faces · 30,003 verts (web GLB)</td><td class="num">1,561,492 B</td><td>205.3 s in-process · wall not recorded</td><td>3,577 MB peak RSS (CPU)</td><td><span class="st warn">◐ Partial — smeared frill and back</span></td></tr></tbody></table></div>
+<td>6 of 16 views + SAM2 masks</td><td>10,933 faces · 6,413 verts (GLB; raw PLY 5,516 v)</td><td class="num">287,432 B</td><td>57.2 s MVS chain (49.0 s geometry + 8.2 s develop texture)</td><td>106.6 MB peak WS</td><td><span class="st bad">✕ Partial — only 6 of 16 views registered</span></td></tr><tr><td><span class="tag" style="--accent:#7fd1ae"><span class="dot"></span>DA3-SMALL</span></td>
+<td>16 of 16 views (azimuth-even) @ 504×378, pose-free</td><td>140,000 tris · 70,588 verts (Poisson mesh, not watertight)</td><td class="num">2,810,380 B</td><td>676.0 s inference+export on CPU (+286.3 s Poisson)</td><td>1,430.2 MB peak RSS (CPU)</td><td><span class="st bad">✕ Poor — pale rounded lump, plates lost</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
+<td>1 masked frame: dinoSR0001.png (640×480)</td><td>59,998 faces · 30,003 verts (web GLB)</td><td class="num">1,561,492 B</td><td>205.3 s in-process · wall not recorded</td><td>3,577 MB peak RSS (CPU)</td><td><span class="st warn">◐ Partial — smeared frill and back</span></td></tr><tr><td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map</span></td>
+<td>6 of 16 frames @ 392×518 crop</td><td>250,123 points (POINTS primitive; no mesh)</td><td class="num">3,752,708 B</td><td>183.1 s inference (30.5 s/frame) · 335.8 s run total</td><td>VRAM 4,072.9 MB allocated / 4,860 MB reserved (WDDM spill)</td><td><span class="st warn">◐ OK — 6-frame point cloud</span></td></tr><tr><td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span></td>
+<td>2 of 16 views (indices 3, 11; 180° apart) @ 518×392, masked, no cameras</td><td>211,998 tris · 109,155 verts (2 per-view meshes, not fused)</td><td class="num">5,602,780 B</td><td>41.4 s inference · 283.8 s total (183.0 s model load)</td><td>3,697.5 MB peak WS · VRAM 3,067.0 MiB alloc / 3,240 MiB reserved</td><td><span class="st warn">◐ OK — torn single-side sheet</span></td></tr></tbody></table></div>
 </section>
 
 <section id="notes">
@@ -121,9 +169,18 @@
 </div><div class="note" style="--accent:#ff9a72">
   <h3><span class="dot" aria-hidden="true"></span>OpenMVS — Partial — only 6 of 16 views registered</h3>
   <p>Only 6/16 views registered (colmap_attempt1_sparse/0; sparse/0 empty) → a partial 10,933-face mesh with develop texture.</p>
+</div><div class="note" style="--accent:#7fd1ae">
+  <h3><span class="dot" aria-hidden="true"></span>DA3-SMALL — Poor — pale rounded lump, plates lost</h3>
+  <p>16 of 16 frames (640×480, sparse scene); masks, camera model (from dinoSR_par.txt, Middlebury format) and baseline come from scenes/dinoSparseRing. All 16 views at 504 px: DA3 gives a pale, rounded lumpy body; the baseline&#x27;s plates, head/neck and tail are not resolved. Baseline web copy (3.01 MB) was made here with build_glb.mjs: 568,578 → 60,000 faces, WebP 1024×604 texture. Object cloud 951,012 of 982,734 full-scene points kept at confidence threshold 1.05; Poisson depth 9, 140,000 tris in 286.3 s.</p>
 </div><div class="note" style="--accent:#7cc4ff">
   <h3><span class="dot" aria-hidden="true"></span>TripoSR — Partial — smeared frill and back</h3>
   <p>Same family of result as dinoRing, from an independent 16-frame photo set (its first frame differs from dinoRing&#x27;s): a squat pale triceratops-like blob with frill, horns and fused legs, upright and facing the camera. Dark grey-brown smears cover much of the frill and back, more heavily than on the dinoRing card. Raw mesh 113,688 faces, watertight with Euler characteristic 4 (genus −1 → 6 components, main shell 99.9%), decimated to 59,998 for the web; the sparse 16-view dinoSparseRing baseline is a clean cream-white toy with distinct frill and legs. Wall-clock is not recorded for this scene: the 40-minute background job timeout killed the first queue while dinoSparse was running, and it was relaunched directly (exit 0); in-process total is 205.3 s and peak RSS 3,577 MB.</p>
+</div><div class="note" style="--accent:#c7a2ff">
+  <h3><span class="dot" aria-hidden="true"></span>LingBot-Map — OK — 6-frame point cloud</h3>
+  <p>First 6 frames (dinoSR0001–0006) of 16 → 21% of pixels pass depth_conf &gt; 1.5 (250,602 / 1,218,336); voxel grid diag/1600 → 250,123 points. Raw stacked per-frame unprojections (no TSDF/ICP fusion → ghosting between frames); POINTS-only cloud — no mesh, normals or texture.</p>
+</div><div class="note" style="--accent:#f2a33a">
+  <h3><span class="dot" aria-hidden="true"></span>MapAnything — OK — torn single-side sheet</h3>
+  <p>A pale white, roughly dinosaur-shaped sheet with frill/back-plate bumps, but the crest and back are badly torn: large black gaps, ragged hanging shards and loose scraps sit above and around it, and the animal is not closed. Web GLB was quadric-simplified from 276,924 to 211,998 triangles (77%) to stay within the 6 MB budget (5.60 MB). The baseline is a clean cream-coloured dinosaur.</p>
 </div></div>
 </section>
 
@@ -134,15 +191,15 @@
       <li><b>Source pipeline output:</b> <code>final/object_display.glb</code> (42,076,392 B on disk; 568,578 faces, 1,705,734 vertices; 16 views used of 16 source frames).</li>
       <li><b>Export-only stats (not comparable):</b> final/stats.json stage <code>export</code>, runtime 388.672 s, peak RSS 8,066.3 MB, peak VRAM 693 MB.</li>
       <li><b>Baseline web copy used on the hub:</b> <code>triposr/site/baseline/dinoSparse.glb</code> — locally built/optimised TripoSR-showcase copy (`build_glb.mjs` / `bake_vcolor.mjs` from the shared tooling); 60,000 faces, 67,916 verts, 3,012,564 B, texture:(1024, 604) RGB (WebP baseColor).</li>
-      <li><b>Mirrored results on this page:</b> 3 GLBs (Baseline, OpenMVS, TripoSR).</li>
-      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li></ul></li>
+      <li><b>Mirrored results on this page:</b> 6 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything).</li>
+      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li></ul></li>
     </ul>
   </div>
 </section>
 <section class="tight" id="also">
   <div class="panel">
     <h3>Also on the standalone sites / notes (not mirrored)</h3>
-    <ul><li><b>OpenMVS — OpenMVS site baseline copy (sloppy mode, 49,249 faces):</b> Hub uses the 60,000-face TripoSR-worker baseline copy for dinoSparse. <span class="muted">(1,207,420 B)</span> <a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a></li></ul>
+    <ul><li><b>OpenMVS — OpenMVS site baseline copy (sloppy mode, 49,249 faces):</b> Hub uses the 60,000-face TripoSR-worker baseline copy for dinoSparse. <span class="muted">(1,207,420 B)</span> <a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a></li><li><b>DA3-SMALL — DA3 official-format object point cloud (200,000 points):</b> Hub mirrors the Poisson mesh of the same run (primary renderable result); the point-cloud GLB stays on the standalone site. <span class="muted">(3,200,940 B)</span> <a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a></li></ul>
     <p class="small muted">The hub mirrors one primary result per solution per scene to keep the repository around 155 MB. Complete records, logs, extra variants and failure evidence are on the standalone sites linked from <a href="./sources.html">Sources &amp; reproduce</a>.</p>
   </div>
 </section>

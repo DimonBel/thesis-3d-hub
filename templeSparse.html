@@ -28,8 +28,8 @@
   <p class="eyebrow">Scene 03 · templeSparse</p>
   <h1>Temple sparse</h1>
   <p class="lead">Sparse 16-view temple ring (templeSR0001–0016 at 640×480); source data lives in templeSparseRing.</p>
-  <ul class="chips"><li><b>Baseline:</b> 16 views · 60,000 faces · 3.41 MB web copy</li><li><b>Viewers:</b> 4 (baseline + 3 alternatives)</li><li><b>With a result here:</b> OpenMVS, TripoSR, LingBot-Map</li><li class="bad">Not run: DA3-SMALL (not run); MapAnything (not run)</li></ul>
-  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 16 frames; OpenMVS: 16 of 16 views + SAM2 masks; TripoSR: 1 masked frame: templeSR0001.png (640×480); LingBot-Map: 6 of 16 frames @ 392×518 crop. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+  <ul class="chips"><li><b>Baseline:</b> 16 views · 60,000 faces · 3.41 MB web copy</li><li><b>Viewers:</b> 6 (baseline + 5 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 16 frames; OpenMVS: 16 of 16 views + SAM2 masks; DA3-SMALL: 16 of 16 views (azimuth-even) @ 504×378, pose-free; TripoSR: 1 masked frame: templeSR0001.png (640×480); LingBot-Map: 6 of 16 frames @ 392×518 crop; MapAnything: 2 of 16 views (indices 2, 6; 180° apart) @ 518×392, masked, no cameras. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
 </div>
 
 <section id="baseline">
@@ -60,7 +60,7 @@
   <div class="section-head">
     <p class="eyebrow">Side by side</p>
     <h2>Every available object for templeSparse</h2>
-    <p>One primary result per solution that ran this scene (3 of 5 alternatives). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
+    <p>One primary result per solution — all five alternatives ran this scene (5 of 5). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
   </div>
   <div class="cards"><article class="vcard" id="openmvs-templeSparse" style="--accent:#ff9a72">
   <header class="vhead">
@@ -74,8 +74,23 @@
   <div class="vmeta"><span><b>12,768</b> faces · <b>7,654</b> verts</span><span>·</span><span><b>371,808</b> B</span><span>·</span><span>16 of 16 views + SAM2 masks</span></div>
   <div class="vbody">
     <p class="obs">16/16 views of the sparse temple ring, 640×480→480×360. The source camera has strongly non-square intrinsics (fx 6085.9 / fy 1559.7), kept as PINHOLE and scaled — interpret with that caveat.</p>
-    <dl class="facts"><div><dt>Output</dt><dd>12,768 faces · 7,654 verts (GLB; raw PLY 6,380 v)</dd></div><div><dt>GLB size</dt><dd>0.37 MB (371,808 B)</dd></div><div><dt>Input</dt><dd>16 of 16 views + SAM2 masks</dd></div><div><dt>Runtime</dt><dd>57.9 s MVS chain (54.0 s geometry + 3.9 s develop texture)</dd></div><div><dt>Peak memory</dt><dd>158.2 MB peak WS</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>texture 256×1024) WebP (OpenMVS atlas)</dd></div></dl>
+    <dl class="facts"><div><dt>Output</dt><dd>12,768 faces · 7,654 verts (GLB; raw PLY 6,380 v)</dd></div><div><dt>GLB size</dt><dd>0.37 MB (371,808 B)</dd></div><div><dt>Input</dt><dd>16 of 16 views + SAM2 masks</dd></div><div><dt>Runtime</dt><dd>57.9 s MVS chain (54.0 s geometry + 3.9 s develop texture)</dd></div><div><dt>Peak memory</dt><dd>158.2 MB peak WS</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>texture 256×1024 WebP (OpenMVS atlas)</dd></div></dl>
     <div class="vlinks"><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-openmvs-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-openmvs">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/openmvs/templeSparse_fixed.glb</span></div>
+  </div>
+</article><article class="vcard" id="da3-templeSparse" style="--accent:#7fd1ae">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Depth Anything 3 (DA3-SMALL) <span class="sep">·</span> <span class="vrole">Pose-free run · 16 views · post-hoc mesh</span></div>
+      <h3>DA3-SMALL · 16 azimuth-even views → Poisson mesh</h3>
+    </div>
+    <span class="pill warn">OK — partial facade, ragged walls</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/da3/templeSparse_poisson.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="DA3-SMALL Poisson mesh of templeSparse from 16 azimuth-even views, OK — partial facade, ragged walls"></model-viewer></div>
+  <div class="vmeta"><span><b>140,000</b> faces · <b>71,605</b> verts</span><span>·</span><span><b>2,826,652</b> B</span><span>·</span><span>16 of 16 views (azimuth-even) @ 504×378, pose-free</span></div>
+  <div class="vbody">
+    <p class="obs">16 of 16 frames (640×480, sparse scene); masks, camera model (COLMAP sparse/0) and baseline come from scenes/templeSparseRing. All 16 views at 504 px: DA3 recovers the temple facade with its two doorways and bars, but the Poisson surface is lumpy with ragged walls/sheets and floaters, far from the baseline&#x27;s complete textured temple. Baseline web copy (3.41 MB) was made here with build_glb.mjs: 312,746 → 60,000 faces, WebP 1024×550 texture. Object cloud 718,950 of 1,344,328 full-scene points kept at confidence threshold 1.05; Poisson depth 9, 140,000 tris in 453.8 s.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>140,000 tris · 71,605 verts (Poisson mesh, not watertight)</dd></div><div><dt>GLB size</dt><dd>2.83 MB (2,826,652 B)</dd></div><div><dt>Input</dt><dd>16 of 16 views (azimuth-even) @ 504×378, pose-free</dd></div><div><dt>Runtime</dt><dd>675.9 s inference+export on CPU (+453.8 s Poisson)</dd></div><div><dt>Peak memory</dt><dd>1,395.9 MB peak RSS (CPU)</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>vertex colour Poisson mesh (open3d; post-hoc, not watertight)</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-da3">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/da3/templeSparse_poisson.glb</span></div>
   </div>
 </article><article class="vcard" id="triposr-templeSparse" style="--accent:#7cc4ff">
   <header class="vhead">
@@ -107,6 +122,21 @@
     <dl class="facts"><div><dt>Output</dt><dd>238,816 points (POINTS primitive; no mesh)</dd></div><div><dt>GLB size</dt><dd>3.58 MB (3,583,100 B)</dd></div><div><dt>Input</dt><dd>6 of 16 frames @ 392×518 crop</dd></div><div><dt>Runtime</dt><dd>2201.1 s inference (366.9 s/frame) · 2276.3 s run total</dd></div><div><dt>Peak memory</dt><dd>VRAM 4,072.9 MB allocated / 4,860 MB reserved (WDDM spill)</dd></div><div><dt>Hardware</dt><dd>GPU fp16 + SDPA</dd></div><div><dt>Encoding</dt><dd>POINTS primitive · vertex colour · no mesh or texture</dd></div></dl>
     <div class="vlinks"><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-lingbot-map" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-lingbot">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/lingbot/templeSparse_6f_points.glb</span></div>
   </div>
+</article><article class="vcard" id="mapanything-templeSparse" style="--accent:#f2a33a">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>MapAnything (apache) <span class="sep">·</span> <span class="vrole">2-view run · image-only</span></div>
+      <h3>MapAnything · 2 opposite masked views → per-view meshes</h3>
+    </div>
+    <span class="pill warn">OK — single-side temple front</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/mapanything/templeSparse_2v518.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1.05" environment-image="neutral" alt="MapAnything reconstruction of templeSparse from two opposite masked views, OK — single-side temple front"></model-viewer></div>
+  <div class="vmeta"><span><b>169,734</b> faces · <b>87,050</b> verts</span><span>·</span><span><b>4,476,668</b> B</span><span>·</span><span>2 of 16 views (indices 2, 6; 180° apart) @ 518×392, masked, no cameras</span></div>
+  <div class="vbody">
+    <p class="obs">Recognisable pale cream temple front with both columns and roof, but only one side exists: the top edge is ragged/torn, black streaks run through the upper and middle gaps, and the sheet has no back. Web GLB is 4.48 MB (169,734 triangles, 87,050 vertices), unsimplified. The baseline is a complete gold colonnade, though it sits nearly edge-on at its default viewer orbit.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>169,734 tris · 87,050 verts (2 per-view meshes, not fused)</dd></div><div><dt>GLB size</dt><dd>4.48 MB (4,476,668 B)</dd></div><div><dt>Input</dt><dd>2 of 16 views (indices 2, 6; 180° apart) @ 518×392, masked, no cameras</dd></div><div><dt>Runtime</dt><dd>35.2 s inference · 399.3 s total (287.5 s model load)</dd></div><div><dt>Peak memory</dt><dd>3,876.2 MB peak WS · VRAM 3,067.0 MiB alloc / 3,240 MiB reserved</dd></div><div><dt>Hardware</dt><dd>GPU hybrid fp16/fp32</dd></div><div><dt>Encoding</dt><dd>vertex-colour per-view meshes (2), no texture</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-mapanything">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/mapanything/templeSparse_2v518.glb</span></div>
+  </div>
 </article></div>
 </section>
 
@@ -120,9 +150,11 @@
 <thead><tr><th>Object</th><th>Input</th><th>Geometry</th><th class="num">GLB size</th><th>Runtime</th><th>Peak memory</th><th>Status</th></tr></thead>
 <tbody><tr><td><span class="tag" style="--accent:#ffd166"><span class="dot"></span>Baseline</span><span class="cell-note">web copy · locally built/optimised TripoSR-showcase copy</span></td>
 <td>16 of 16 frames</td><td>60,000 faces · 78,889 verts (web copy)</td><td class="num">3,409,164 B</td><td>n/a — pre-existing output (export-only manifest 344.2 s)</td><td>export-only stats: peak RSS 7,898.1 MB / VRAM 656 MB (not comparable)</td><td><span class="st ok">✓ reference</span></td></tr><tr><td><span class="tag" style="--accent:#ff9a72"><span class="dot"></span>OpenMVS</span></td>
-<td>16 of 16 views + SAM2 masks</td><td>12,768 faces · 7,654 verts (GLB; raw PLY 6,380 v)</td><td class="num">371,808 B</td><td>57.9 s MVS chain (54.0 s geometry + 3.9 s develop texture)</td><td>158.2 MB peak WS</td><td><span class="st warn">◐ OK — sparse ring, unusual intrinsics</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
+<td>16 of 16 views + SAM2 masks</td><td>12,768 faces · 7,654 verts (GLB; raw PLY 6,380 v)</td><td class="num">371,808 B</td><td>57.9 s MVS chain (54.0 s geometry + 3.9 s develop texture)</td><td>158.2 MB peak WS</td><td><span class="st warn">◐ OK — sparse ring, unusual intrinsics</span></td></tr><tr><td><span class="tag" style="--accent:#7fd1ae"><span class="dot"></span>DA3-SMALL</span></td>
+<td>16 of 16 views (azimuth-even) @ 504×378, pose-free</td><td>140,000 tris · 71,605 verts (Poisson mesh, not watertight)</td><td class="num">2,826,652 B</td><td>675.9 s inference+export on CPU (+453.8 s Poisson)</td><td>1,395.9 MB peak RSS (CPU)</td><td><span class="st warn">◐ OK — partial facade, ragged walls</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
 <td>1 masked frame: templeSR0001.png (640×480)</td><td>58,600 faces · 29,298 verts (web GLB)</td><td class="num">1,524,976 B</td><td>179.5 s in-process · 255.9 s wall</td><td>3,375 MB peak RSS (CPU)</td><td><span class="st warn">◐ Byte-identical to templeRing mesh</span></td></tr><tr><td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map</span></td>
-<td>6 of 16 frames @ 392×518 crop</td><td>238,816 points (POINTS primitive; no mesh)</td><td class="num">3,583,100 B</td><td>2201.1 s inference (366.9 s/frame) · 2276.3 s run total</td><td>VRAM 4,072.9 MB allocated / 4,860 MB reserved (WDDM spill)</td><td><span class="st warn">◐ OK — starved-host run (2,201 s)</span></td></tr></tbody></table></div>
+<td>6 of 16 frames @ 392×518 crop</td><td>238,816 points (POINTS primitive; no mesh)</td><td class="num">3,583,100 B</td><td>2201.1 s inference (366.9 s/frame) · 2276.3 s run total</td><td>VRAM 4,072.9 MB allocated / 4,860 MB reserved (WDDM spill)</td><td><span class="st warn">◐ OK — starved-host run (2,201 s)</span></td></tr><tr><td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span></td>
+<td>2 of 16 views (indices 2, 6; 180° apart) @ 518×392, masked, no cameras</td><td>169,734 tris · 87,050 verts (2 per-view meshes, not fused)</td><td class="num">4,476,668 B</td><td>35.2 s inference · 399.3 s total (287.5 s model load)</td><td>3,876.2 MB peak WS · VRAM 3,067.0 MiB alloc / 3,240 MiB reserved</td><td><span class="st warn">◐ OK — single-side temple front</span></td></tr></tbody></table></div>
 </section>
 
 <section id="notes">
@@ -137,12 +169,18 @@
 </div><div class="note" style="--accent:#ff9a72">
   <h3><span class="dot" aria-hidden="true"></span>OpenMVS — OK — sparse ring, unusual intrinsics</h3>
   <p>16/16 views of the sparse temple ring, 640×480→480×360. The source camera has strongly non-square intrinsics (fx 6085.9 / fy 1559.7), kept as PINHOLE and scaled — interpret with that caveat.</p>
+</div><div class="note" style="--accent:#7fd1ae">
+  <h3><span class="dot" aria-hidden="true"></span>DA3-SMALL — OK — partial facade, ragged walls</h3>
+  <p>16 of 16 frames (640×480, sparse scene); masks, camera model (COLMAP sparse/0) and baseline come from scenes/templeSparseRing. All 16 views at 504 px: DA3 recovers the temple facade with its two doorways and bars, but the Poisson surface is lumpy with ragged walls/sheets and floaters, far from the baseline&#x27;s complete textured temple. Baseline web copy (3.41 MB) was made here with build_glb.mjs: 312,746 → 60,000 faces, WebP 1024×550 texture. Object cloud 718,950 of 1,344,328 full-scene points kept at confidence threshold 1.05; Poisson depth 9, 140,000 tris in 453.8 s.</p>
 </div><div class="note" style="--accent:#7cc4ff">
   <h3><span class="dot" aria-hidden="true"></span>TripoSR — Byte-identical to templeRing mesh</h3>
   <p>Same TripoSR mesh as the templeRing card: the first frame and mask are byte-identical to templeRing&#x27;s (verified by SHA-256 on the input PNG), and this deterministic CPU run produced a byte-identical raw mesh (58,600 faces) and web GLB (1,524,976 bytes), so the templeRing description applies. The comparison baseline differs: the 16-view templeSparseRing reconstruction is thinner and rougher, standing edge-on at orbit 0°, than the 47-view templeRing baseline.</p>
 </div><div class="note" style="--accent:#c7a2ff">
   <h3><span class="dot" aria-hidden="true"></span>LingBot-Map — OK — starved-host run (2,201 s)</h3>
   <p>First 6 frames (templeSR0001–0006) of 16 → 20% of pixels pass depth_conf &gt; 1.5 (239,058 / 1,218,336); voxel grid diag/1600 → 238,816 points. Raw stacked per-frame unprojections (no TSDF/ICP fusion → ghosting between frames); POINTS-only cloud — no mesh, normals or texture. Inference took 2,201 s because the host was starved for RAM (~0.4 GB free); the same 518×392 shape ran 90–110 s on other scenes.</p>
+</div><div class="note" style="--accent:#f2a33a">
+  <h3><span class="dot" aria-hidden="true"></span>MapAnything — OK — single-side temple front</h3>
+  <p>Recognisable pale cream temple front with both columns and roof, but only one side exists: the top edge is ragged/torn, black streaks run through the upper and middle gaps, and the sheet has no back. Web GLB is 4.48 MB (169,734 triangles, 87,050 vertices), unsimplified. The baseline is a complete gold colonnade, though it sits nearly edge-on at its default viewer orbit.</p>
 </div></div>
 </section>
 
@@ -153,15 +191,15 @@
       <li><b>Source pipeline output:</b> <code>final/object_display.glb</code> (23,679,552 B on disk; 312,746 faces, 938,238 vertices; 16 views used of 16 source frames).</li>
       <li><b>Export-only stats (not comparable):</b> final/stats.json stage <code>export</code>, runtime 344.186 s, peak RSS 7,898.1 MB, peak VRAM 656 MB.</li>
       <li><b>Baseline web copy used on the hub:</b> <code>triposr/site/baseline/templeSparse.glb</code> — locally built/optimised TripoSR-showcase copy (`build_glb.mjs` / `bake_vcolor.mjs` from the shared tooling); 60,000 faces, 78,889 verts, 3,409,164 B, texture:(1024, 550) RGB (WebP baseColor).</li>
-      <li><b>Mirrored results on this page:</b> 4 GLBs (Baseline, OpenMVS, TripoSR, LingBot-Map).</li>
-      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li></ul></li>
+      <li><b>Mirrored results on this page:</b> 6 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything).</li>
+      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li></ul></li>
     </ul>
   </div>
 </section>
 <section class="tight" id="also">
   <div class="panel">
     <h3>Also on the standalone sites / notes (not mirrored)</h3>
-    <ul><li><b>OpenMVS — OpenMVS site baseline copy (sloppy mode, 49,514 faces):</b> Hub uses the 60,000-face TripoSR-worker baseline copy for templeSparse. <span class="muted">(1,253,768 B)</span> <a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a></li><li><b>TripoSR — Same mesh as templeRing:</b> First frame and mask are byte-identical to templeRing; this CPU run produced a byte-identical web GLB (1,524,976 B), so only the baseline differs.</li></ul>
+    <ul><li><b>OpenMVS — OpenMVS site baseline copy (sloppy mode, 49,514 faces):</b> Hub uses the 60,000-face TripoSR-worker baseline copy for templeSparse. <span class="muted">(1,253,768 B)</span> <a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a></li><li><b>DA3-SMALL — DA3 official-format object point cloud (200,000 points):</b> Hub mirrors the Poisson mesh of the same run (primary renderable result); the point-cloud GLB stays on the standalone site. <span class="muted">(3,200,940 B)</span> <a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a></li><li><b>TripoSR — Same mesh as templeRing:</b> First frame and mask are byte-identical to templeRing; this CPU run produced a byte-identical web GLB (1,524,976 B), so only the baseline differs.</li></ul>
     <p class="small muted">The hub mirrors one primary result per solution per scene to keep the repository around 155 MB. Complete records, logs, extra variants and failure evidence are on the standalone sites linked from <a href="./sources.html">Sources &amp; reproduce</a>.</p>
   </div>
 </section>

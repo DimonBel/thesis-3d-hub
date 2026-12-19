@@ -28,8 +28,8 @@
   <p class="eyebrow">Scene 08 · fine_fence</p>
   <h1>Fine fence</h1>
   <p class="lead">Ornamental metal fence panel; 53 frames at 600×600 (32 used by the pipeline).</p>
-  <ul class="chips"><li><b>Baseline:</b> 32 views · 64,290 faces · 1.86 MB web copy</li><li><b>Viewers:</b> 5 (baseline + 4 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, MapAnything</li><li class="bad">Not run: LingBot-Map (skipped at the time-box)</li></ul>
-  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 32 frames; OpenMVS: 32 of 53 views + SAM2 masks; DA3-SMALL: 12 of 53 views (azimuth-even) @ 504×504, pose-free; TripoSR: 1 masked frame: 039.png (600×600); MapAnything: 2 of 53 views (indices 17, 45; 180° apart) @ 518×518, masked, no cameras. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+  <ul class="chips"><li><b>Baseline:</b> 32 views · 64,290 faces · 1.86 MB web copy</li><li><b>Viewers:</b> 6 (baseline + 5 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 32 frames; OpenMVS: 32 of 53 views + SAM2 masks; DA3-SMALL: 12 of 53 views (azimuth-even) @ 504×504, pose-free; TripoSR: 1 masked frame: 039.png (600×600); LingBot-Map: 6 of 53 frames @ 518×518 crop; MapAnything: 2 of 53 views (indices 17, 45; 180° apart) @ 518×518, masked, no cameras. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
 </div>
 
 <section id="baseline">
@@ -60,7 +60,7 @@
   <div class="section-head">
     <p class="eyebrow">Side by side</p>
     <h2>Every available object for fine_fence</h2>
-    <p>One primary result per solution that ran this scene (4 of 5 alternatives). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
+    <p>One primary result per solution — all five alternatives ran this scene (5 of 5). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
   </div>
   <div class="cards"><article class="vcard" id="openmvs-fine_fence" style="--accent:#ff9a72">
   <header class="vhead">
@@ -74,7 +74,7 @@
   <div class="vmeta"><span><b>11,671</b> faces · <b>10,860</b> verts</span><span>·</span><span><b>474,140</b> B</span><span>·</span><span>32 of 53 views + SAM2 masks</span></div>
   <div class="vbody">
     <p class="obs">32/53 views registered; 11,671 faces. Thin ornamental lattice is a poor-geometry case for this reduced-resolution MVS chain.</p>
-    <dl class="facts"><div><dt>Output</dt><dd>11,671 faces · 10,860 verts (GLB; raw PLY 5,854 v)</dd></div><div><dt>GLB size</dt><dd>0.47 MB (474,140 B)</dd></div><div><dt>Input</dt><dd>32 of 53 views + SAM2 masks</dd></div><div><dt>Runtime</dt><dd>128.1 s MVS chain (122.0 s geometry + 6.0 s develop texture)</dd></div><div><dt>Peak memory</dt><dd>321.1 MB peak WS</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>texture 512×1024) WebP (OpenMVS atlas)</dd></div></dl>
+    <dl class="facts"><div><dt>Output</dt><dd>11,671 faces · 10,860 verts (GLB; raw PLY 5,854 v)</dd></div><div><dt>GLB size</dt><dd>0.47 MB (474,140 B)</dd></div><div><dt>Input</dt><dd>32 of 53 views + SAM2 masks</dd></div><div><dt>Runtime</dt><dd>128.1 s MVS chain (122.0 s geometry + 6.0 s develop texture)</dd></div><div><dt>Peak memory</dt><dd>321.1 MB peak WS</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>texture 512×1024 WebP (OpenMVS atlas)</dd></div></dl>
     <div class="vlinks"><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-openmvs-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-openmvs">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/openmvs/fine_fence_fixed.glb</span></div>
   </div>
 </article><article class="vcard" id="da3-fine_fence" style="--accent:#7fd1ae">
@@ -107,6 +107,21 @@
     <dl class="facts"><div><dt>Output</dt><dd>34,752 faces · 17,362 verts (web GLB)</dd></div><div><dt>GLB size</dt><dd>0.90 MB (904,588 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: 039.png (600×600)</dd></div><div><dt>Runtime</dt><dd>457.0 s in-process · 615.8 s wall</dd></div><div><dt>Peak memory</dt><dd>2,645 MB peak RSS (CPU)</dd></div><div><dt>Hardware</dt><dd>CPU only (GPU unused)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), sRGB→linear, no texture; matte material</dd></div></dl>
     <div class="vlinks"><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-triposr-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-triposr">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/triposr/fine_fence.glb</span></div>
   </div>
+</article><article class="vcard" id="lingbot-fine_fence" style="--accent:#c7a2ff">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>LingBot-Map (fp16) <span class="sep">·</span> <span class="vrole">Streaming 6-frame run · point cloud only</span></div>
+      <h3>LingBot-Map fp16 · 6 frames → coloured point cloud</h3>
+    </div>
+    <span class="pill warn">OK — 6-frame point cloud</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/lingbot/fine_fence_6f_points.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="LingBot-Map 6-frame coloured point cloud of fine_fence"></model-viewer></div>
+  <div class="vmeta"><span><b>272,749</b> points</span><span>·</span><span><b>4,092,100</b> B</span><span>·</span><span>6 of 53 frames @ 518×518 crop</span></div>
+  <div class="vbody">
+    <p class="obs">First 6 consecutive frames (000.png–005.png) of 53 → 100% of pixels pass depth_conf &gt; 1.5 (1,603,819 / 1,609,944); voxel grid diag/512 → 272,749 points. Raw stacked per-frame unprojections (no TSDF/ICP fusion → ghosting between frames); POINTS-only cloud — no mesh, normals or texture.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>272,749 points (POINTS primitive; no mesh)</dd></div><div><dt>GLB size</dt><dd>4.09 MB (4,092,100 B)</dd></div><div><dt>Input</dt><dd>6 of 53 frames @ 518×518 crop</dd></div><div><dt>Runtime</dt><dd>289.9 s inference (48.3 s/frame) · 373.6 s run total</dd></div><div><dt>Peak memory</dt><dd>VRAM 4,509.6 MB allocated / 5,700 MB reserved (WDDM spill)</dd></div><div><dt>Hardware</dt><dd>GPU fp16 + SDPA</dd></div><div><dt>Encoding</dt><dd>POINTS primitive · vertex colour · no mesh or texture</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-lingbot-map" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-lingbot">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/lingbot/fine_fence_6f_points.glb</span></div>
+  </div>
 </article><article class="vcard" id="mapanything-fine_fence" style="--accent:#f2a33a">
   <header class="vhead">
     <div>
@@ -137,7 +152,8 @@
 <td>32 of 53 frames</td><td>64,290 faces · 30,229 verts (web copy)</td><td class="num">1,860,948 B</td><td>n/a — pre-existing output (export-only manifest 508.0 s)</td><td>export-only stats: peak RSS 10,000.1 MB / VRAM 592 MB (not comparable)</td><td><span class="st ok">✓ reference</span></td></tr><tr><td><span class="tag" style="--accent:#ff9a72"><span class="dot"></span>OpenMVS</span></td>
 <td>32 of 53 views + SAM2 masks</td><td>11,671 faces · 10,860 verts (GLB; raw PLY 5,854 v)</td><td class="num">474,140 B</td><td>128.1 s MVS chain (122.0 s geometry + 6.0 s develop texture)</td><td>321.1 MB peak WS</td><td><span class="st bad">✕ Partial — 32 of 53 views; poor geometry</span></td></tr><tr><td><span class="tag" style="--accent:#7fd1ae"><span class="dot"></span>DA3-SMALL</span></td>
 <td>12 of 53 views (azimuth-even) @ 504×504, pose-free</td><td>140,000 tris · 71,237 verts (Poisson mesh, not watertight)</td><td class="num">2,820,768 B</td><td>264.8 s inference+export on CPU (+56.1 s Poisson)</td><td>1,952.3 MB peak RSS (CPU)</td><td><span class="st bad">✕ Poor — curved horizontal railing segment</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
-<td>1 masked frame: 039.png (600×600)</td><td>34,752 faces · 17,362 verts (web GLB)</td><td class="num">904,588 B</td><td>457.0 s in-process · 615.8 s wall</td><td>2,645 MB peak RSS (CPU)</td><td><span class="st warn">◐ Partial — lattice reduced to a slab</span></td></tr><tr><td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span></td>
+<td>1 masked frame: 039.png (600×600)</td><td>34,752 faces · 17,362 verts (web GLB)</td><td class="num">904,588 B</td><td>457.0 s in-process · 615.8 s wall</td><td>2,645 MB peak RSS (CPU)</td><td><span class="st warn">◐ Partial — lattice reduced to a slab</span></td></tr><tr><td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map</span></td>
+<td>6 of 53 frames @ 518×518 crop</td><td>272,749 points (POINTS primitive; no mesh)</td><td class="num">4,092,100 B</td><td>289.9 s inference (48.3 s/frame) · 373.6 s run total</td><td>VRAM 4,509.6 MB allocated / 5,700 MB reserved (WDDM spill)</td><td><span class="st warn">◐ OK — 6-frame point cloud</span></td></tr><tr><td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span></td>
 <td>2 of 53 views (indices 17, 45; 180° apart) @ 518×518, masked, no cameras</td><td>148,482 tris · 82,296 verts (2 per-view meshes, not fused)</td><td class="num">4,088,532 B</td><td>39.8 s inference · 228.2 s total (171.7 s model load)</td><td>6,593.1 MB peak WS · VRAM 3,232.4 MiB alloc / 3,516 MiB reserved</td><td><span class="st warn">◐ OK — bleached single sheet</span></td></tr></tbody></table></div>
 </section>
 
@@ -159,6 +175,9 @@
 </div><div class="note" style="--accent:#7cc4ff">
   <h3><span class="dot" aria-hidden="true"></span>TripoSR — Partial — lattice reduced to a slab</h3>
   <p>The two ball-topped posts, upright panel and pierced strip are recognisable, but the ornate lattice is reduced to a thick pale slab with a row of round/oval holes: the raw mesh is watertight with genus 8 (Euler −14, 34,752 faces), so the openings survive as topological handles while the filigree is gone. Colour is mostly pale white-grey with faint green near the centre instead of the dark green metal of the baseline. The baseline viewer is set to a 70° orbit because the baseline reconstruction lies edge-on at 0°; TripoSR&#x27;s own mesh faces the camera (0°).</p>
+</div><div class="note" style="--accent:#c7a2ff">
+  <h3><span class="dot" aria-hidden="true"></span>LingBot-Map — OK — 6-frame point cloud</h3>
+  <p>First 6 consecutive frames (000.png–005.png) of 53 → 100% of pixels pass depth_conf &gt; 1.5 (1,603,819 / 1,609,944); voxel grid diag/512 → 272,749 points. Raw stacked per-frame unprojections (no TSDF/ICP fusion → ghosting between frames); POINTS-only cloud — no mesh, normals or texture.</p>
 </div><div class="note" style="--accent:#f2a33a">
   <h3><span class="dot" aria-hidden="true"></span>MapAnything — OK — bleached single sheet</h3>
   <p>Recognizable diagonal ornamental fence panel with its end post, but bleached pale grey/white (the source is dark green) and only a thin single-side sheet; stray dark shadow/grass blobs sit on the ground plane around it and the second view adds little. Web GLB 4.09 MB (148,482 triangles, 82,296 vertices), unsimplified.</p>
@@ -172,8 +191,8 @@
       <li><b>Source pipeline output:</b> <code>final/object_display.glb</code> (143,364,100 B on disk; 1,951,094 faces, 5,853,282 vertices; 32 views used of 53 source frames).</li>
       <li><b>Export-only stats (not comparable):</b> final/stats.json stage <code>export</code>, runtime 507.956 s, peak RSS 10,000.1 MB, peak VRAM 592 MB.</li>
       <li><b>Baseline web copy used on the hub:</b> <code>triposr/site/baseline/fine_fence.glb</code> — locally built/optimised TripoSR-showcase copy (`build_glb.mjs` / `bake_vcolor.mjs` from the shared tooling); 64,290 faces, 30,229 verts, 1,860,948 B, vertex-colour (COLOR_0), no texture.</li>
-      <li><b>Mirrored results on this page:</b> 5 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, MapAnything).</li>
-      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li></ul></li>
+      <li><b>Mirrored results on this page:</b> 6 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything).</li>
+      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li></ul></li>
     </ul>
   </div>
 </section>

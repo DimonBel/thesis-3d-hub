@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thesis 3D Comparison Hub — 12 scenes, photo → isolated 3D object, five solvers vs the thesis pipeline</title>
-<meta name="description" content="Central comparison hub v2: orbit the thesis photogrammetry baseline next to OpenMVS, DA3-SMALL, TripoSR, LingBot-Map and MapAnything results for 12 scenes, with numbers, coverage matrix and honest findings.">
+<title>Thesis 3D Comparison Hub — 12 scenes, all six objects side by side, five solvers vs the thesis pipeline</title>
+<meta name="description" content="Central comparison hub v3: every one of 12 scenes shows the thesis photogrammetry baseline next to OpenMVS, DA3-SMALL, TripoSR, LingBot-Map and MapAnything results, with numbers, a filled 12×6 coverage matrix and honest findings.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/site.css">
 <script type="module" src="./model-viewer.min.js"></script>
@@ -25,12 +25,12 @@
 <div class="hero">
   <div class="hero-grid">
     <div>
-      <p class="eyebrow">Thesis showcase · central comparison hub · v2</p>
-      <h1>Twelve 3D objects, every available result side by side — with the numbers</h1>
-      <p class="lead">The existing thesis multi-view photogrammetry pipeline (COLMAP 4.2.1 + dense stereo + Poisson + isolation + texture) placed next to five alternatives that were run locally on the same read-only thesis scenes and reviewed side by side: OpenMVS, Depth Anything 3, TripoSR, LingBot-Map and MapAnything. Every scene page orbits the baseline beside every available object and lists inputs, faces/points, size, runtime, memory and status.</p>
+      <p class="eyebrow">Thesis showcase · central comparison hub · v3</p>
+      <h1>Twelve 3D objects, all five solutions side by side with the baseline — and the numbers</h1>
+      <p class="lead">The existing thesis multi-view photogrammetry pipeline (COLMAP 4.2.1 + dense stereo + Poisson + isolation + texture) placed next to five alternatives that were run locally on the same read-only thesis data: OpenMVS, Depth Anything 3, TripoSR, LingBot-Map and MapAnything. Every one of the 12 scene pages now orbits the baseline beside <b>all five</b> solutions, with inputs, faces/points, size, runtime, memory and status on every card and in a per-scene comparison table.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#matrix">Jump to the scene × solution matrix ↓</a>
-        <a class="btn" href="./templeRing.html">templeRing (all 5 solutions) →</a>
+        <a class="btn primary" href="#matrix">Jump to the filled scene × solution matrix ↓</a>
+        <a class="btn" href="./templeRing.html">templeRing →</a>
         <a class="btn" href="./findings.html">Findings &amp; limitations</a>
         <a class="btn" href="./sources.html">Reproduce / sources</a>
       </div>
@@ -43,8 +43,8 @@
     <div class="hero-stats" aria-label="Hub at a glance">
       <div class="stat"><b>12</b><span>scene pages</span></div>
       <div class="stat"><b>5</b><span>alternative solutions</span></div>
-      <div class="stat"><b>61</b><span>mirrored 3D results</span></div>
-      <div class="stat"><b>153 MB</b><span>of GLBs (49 solver + 12 baseline)</span></div>
+      <div class="stat"><b>72</b><span>mirrored 3D results</span></div>
+      <div class="stat"><b>186 MB</b><span>of GLBs (60 solver + 12 baseline)</span></div>
     </div>
   </div>
   <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Read this first — honest framing</h2><p>No ground-truth 3D geometry exists for these scenes, so <b>no accuracy claim</b> is made: Chamfer distance, F-score, PSNR and SSIM were not computed. Everything on this hub is a visual or structural/proxy observation. All runs were local on one machine (Intel Core i3-10100, 16 GB RAM, NVIDIA GTX 1650 SUPER 4 GB; the GPU was used only where stated), December 2026. Input budgets differ sharply across methods (1 frame to full multi-view reconstructions), so comparisons are qualitative.</p></div></div>
@@ -54,7 +54,7 @@
   <div class="section-head">
     <p class="eyebrow">Context</p>
     <h2>What is being compared</h2>
-    <p>The thesis pipeline turns a folder of photos of a place plus one target object into one isolated, textured 3D object. Its pre-existing outputs for all 12 research scenes are the reference here. Each alternative was run by a separate worker project on the same read-only data with its own environment, input budget and hardware path, and its results were extended to additional scenes after the first version of this hub.</p>
+    <p>The thesis pipeline turns a folder of photos of a place plus one target object into one isolated, textured 3D object. Its pre-existing outputs for all 12 research scenes are the reference here. Each alternative was run by a separate worker project on the same read-only data with its own environment, input budget and hardware path; after hub v2 filled the first 49 cells, all five projects added their remaining scenes so that every scene now has a result from every solution.</p>
   </div>
   <div class="cols">
     <div class="panel">
@@ -66,13 +66,13 @@
       </ul>
     </div>
     <div class="panel">
-      <h3>Five alternative solvers, 49 results across 12 scenes</h3>
+      <h3>Five alternative solvers — all 12 scenes each, 60 results</h3>
       <ul>
-        <li><b>OpenMVS v2.4.0 + develop 663dfe4</b> — classical MVS chain on COLMAP poses and masks, 10 scenes. The develop CI build fixes the v2.4.0 TextureMesh corruption; quality still varies strongly by scene.</li>
-        <li><b>Depth Anything 3 (DA3-SMALL)</b> — pose-free feed-forward depth + poses on CPU, 12–16 views, 9 scenes, Poisson meshes.</li>
-        <li><b>TripoSR</b> — single-image generative reconstruction from one masked frame on CPU, all 12 scenes.</li>
-        <li><b>LingBot-Map (fp16)</b> — streaming transformer on 6 frames on the 4 GB GPU, 9 scenes, coloured point clouds only.</li>
-        <li><b>MapAnything (apache)</b> — image-only feed-forward geometry from 2 masked views on the GPU, 9 scenes, per-view colour sheets.</li>
+        <li><b>OpenMVS v2.4.0 + develop 663dfe4</b> — classical MVS chain on COLMAP poses and masks, <b>12/12 scenes</b>. The develop CI build fixes the v2.4.0 TextureMesh corruption; ignatius needed a v2.4.0-geometry + direct develop-TextureMesh workaround and fine_flower ran via the provided calibration JSON. Quality varies strongly by scene.</li>
+        <li><b>Depth Anything 3 (DA3-SMALL)</b> — pose-free feed-forward depth + poses on CPU, 12–16 views, <b>12/12 scenes</b>, Poisson meshes.</li>
+        <li><b>TripoSR</b> — single-image generative reconstruction from one masked frame on CPU, <b>12/12 scenes</b>.</li>
+        <li><b>LingBot-Map (fp16)</b> — streaming transformer on 6 frames on the 4 GB GPU, <b>12/12 scenes</b>, coloured point clouds only.</li>
+        <li><b>MapAnything (apache)</b> — image-only feed-forward geometry from 2 masked views on the GPU, <b>12/12 scenes</b>, per-view colour sheets.</li>
       </ul>
     </div>
   </div>
@@ -81,90 +81,90 @@
 <section id="matrix">
   <div class="section-head">
     <p class="eyebrow">Global coverage matrix</p>
-    <h2>Scene × solution — what exists, and how it came out</h2>
-    <p>Every cell links to the viewer card on that scene's page; hover a cell for its status label. Glyphs summarise the worker's honest quality flag for that scene — see <a href="./findings.html">Findings</a> for the full statements.</p>
+    <h2>Scene × solution — all 72 cells filled, and how each one came out</h2>
+    <p>Every cell links to the viewer card on that scene's page; hover a cell for its status label. Glyphs summarise the worker's honest quality flag for that scene — see <a href="./findings.html">Findings</a> for the full statements. Coverage is now complete: every scene has a baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map and MapAnything result.</p>
   </div>
-  <div class="table-wrap"><table class="fixed matrix2"><colgroup><col style="width:16%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"></colgroup><thead><tr><th>Scene</th><th><span class="dot" style="background:#ffd166"></span> Baseline</th><th><span class="dot" style="background:#ff9a72"></span> OpenMVS</th><th><span class="dot" style="background:#7fd1ae"></span> DA3-SMALL</th><th><span class="dot" style="background:#7cc4ff"></span> TripoSR</th><th><span class="dot" style="background:#c7a2ff"></span> LingBot-Map</th><th><span class="dot" style="background:#f2a33a"></span> MapAnything</th></tr></thead><tbody><tr><td><a href="./templeRing.html" class="mlink"><b>Temple ring</b><small>templeRing · 47 frames</small></a></td><td><a class="mcell y" href="./templeRing.html#baseline">✓<small>64,979 f</small></a></td><td><a class="mcell y" href="./templeRing.html#openmvs-templeRing" title="OK — fixed texture (develop 663dfe4)">✓<small>20,213 f</small></a></td><td><a class="mcell e" href="./templeRing.html#da3-templeRing" title="OK — partial front facade">◐<small>139,999 f</small></a></td><td><a class="mcell e" href="./templeRing.html#triposr-templeRing" title="OK — shallow slab">◐<small>58,600 f</small></a></td><td><a class="mcell e" href="./templeRing.html#lingbot-templeRing" title="OK — partial point cloud">◐<small>219,510 pts</small></a></td><td><a class="mcell e" href="./templeRing.html#mapanything-templeRing" title="OK — one side only">◐<small>219,294 f</small></a></td></tr><tr><td><a href="./dinoRing.html" class="mlink"><b>Dino ring</b><small>dinoRing · 48 frames</small></a></td><td><a class="mcell y" href="./dinoRing.html#baseline">✓<small>64,999 f</small></a></td><td><a class="mcell b" href="./dinoRing.html#openmvs-dinoRing" title="Partial — only 24 of 48 views registered">✕<small>18,790 f</small></a></td><td><a class="mcell b" href="./dinoRing.html#da3-dinoRing" title="Poor — pale rounded lump, plates lost">✕<small>140,000 f</small></a></td><td><a class="mcell e" href="./dinoRing.html#triposr-dinoRing" title="Partial — fused legs, dark smears">◐<small>59,998 f</small></a></td><td><a class="mcell e" href="./dinoRing.html#lingbot-dinoRing" title="OK — 6-frame point cloud">◐<small>270,127 pts</small></a></td><td><a class="mcell e" href="./dinoRing.html#mapanything-dinoRing" title="OK — washed-out single sheet">◐<small>211,999 f</small></a></td></tr><tr><td><a href="./templeSparse.html" class="mlink"><b>Temple sparse</b><small>templeSparse · 16 frames</small></a></td><td><a class="mcell y" href="./templeSparse.html#baseline">✓<small>60,000 f</small></a></td><td><a class="mcell e" href="./templeSparse.html#openmvs-templeSparse" title="OK — sparse ring, unusual intrinsics">◐<small>12,768 f</small></a></td><td><span class="mcell n" title="not run">—<small>not run</small></span></td><td><a class="mcell e" href="./templeSparse.html#triposr-templeSparse" title="Byte-identical to templeRing mesh">◐<small>58,600 f</small></a></td><td><a class="mcell e" href="./templeSparse.html#lingbot-templeSparse" title="OK — starved-host run (2,201 s)">◐<small>238,816 pts</small></a></td><td><span class="mcell n" title="not run">—<small>not run</small></span></td></tr><tr><td><a href="./dinoSparse.html" class="mlink"><b>Dino sparse</b><small>dinoSparse · 16 frames</small></a></td><td><a class="mcell y" href="./dinoSparse.html#baseline">✓<small>60,000 f</small></a></td><td><a class="mcell b" href="./dinoSparse.html#openmvs-dinoSparse" title="Partial — only 6 of 16 views registered">✕<small>10,933 f</small></a></td><td><span class="mcell n" title="not run">—<small>not run</small></span></td><td><a class="mcell e" href="./dinoSparse.html#triposr-dinoSparse" title="Partial — smeared frill and back">◐<small>59,998 f</small></a></td><td><span class="mcell n" title="not run — batch stopped at time-box">—<small>not run — batch stopped at time-box</small></span></td><td><span class="mcell n" title="not run">—<small>not run</small></span></td></tr><tr><td><a href="./bust.html" class="mlink"><b>Bust</b><small>bust · 52 frames</small></a></td><td><a class="mcell y" href="./bust.html#baseline">✓<small>60,000 f</small></a></td><td><a class="mcell e" href="./bust.html#openmvs-bust" title="Reduced — 320×480, part of bust missing">◐<small>43,965 f</small></a></td><td><a class="mcell e" href="./bust.html#da3-bust" title="Partial — lumpy, lower body smeared">◐<small>140,000 f</small></a></td><td><a class="mcell y" href="./bust.html#triposr-bust" title="OK — face reads, hair pale">✓<small>60,000 f</small></a></td><td><a class="mcell e" href="./bust.html#lingbot-bust" title="OK — 6-frame point cloud">◐<small>289,165 pts</small></a></td><td><a class="mcell e" href="./bust.html#mapanything-bust" title="OK — single-side sheets">◐<small>211,998 f</small></a></td></tr><tr><td><a href="./ganesha.html" class="mlink"><b>Ganesha</b><small>ganesha · 55 frames</small></a></td><td><a class="mcell y" href="./ganesha.html#baseline">✓<small>59,996 f</small></a></td><td><a class="mcell b" href="./ganesha.html#openmvs-ganesha" title="Poor — texture mostly unmapped orange fill">✕<small>6,876 f</small></a></td><td><a class="mcell e" href="./ganesha.html#da3-ganesha" title="Partial — blobby silhouette">◐<small>140,000 f</small></a></td><td><a class="mcell b" href="./ganesha.html#triposr-ganesha" title="Poor — blobby seated mass">✕<small>60,000 f</small></a></td><td><a class="mcell e" href="./ganesha.html#lingbot-ganesha" title="OK — 6-frame point cloud">◐<small>254,445 pts</small></a></td><td><a class="mcell e" href="./ganesha.html#mapanything-ganesha" title="OK — low-res single shell">◐<small>49,928 f</small></a></td></tr><tr><td><a href="./fine_dino_skull.html" class="mlink"><b>Fine dino skull</b><small>fine_dino_skull · 66 frames</small></a></td><td><a class="mcell y" href="./fine_dino_skull.html#baseline">✓<small>154,302 f</small></a></td><td><a class="mcell e" href="./fine_dino_skull.html#openmvs-fine_dino_skull" title="Partial — torn skull geometry">◐<small>18,580 f</small></a></td><td><a class="mcell e" href="./fine_dino_skull.html#da3-fine_dino_skull" title="Partial — lumpy skull, teeth lost">◐<small>139,999 f</small></a></td><td><a class="mcell e" href="./fine_dino_skull.html#triposr-fine_dino_skull" title="Partial — softened skull">◐<small>60,000 f</small></a></td><td><a class="mcell e" href="./fine_dino_skull.html#lingbot-fine_dino_skull" title="OK — 6-frame point cloud">◐<small>282,372 pts</small></a></td><td><a class="mcell e" href="./fine_dino_skull.html#mapanything-fine_dino_skull" title="OK — single-side profile">◐<small>175,016 f</small></a></td></tr><tr><td><a href="./fine_fence.html" class="mlink"><b>Fine fence</b><small>fine_fence · 53 frames</small></a></td><td><a class="mcell y" href="./fine_fence.html#baseline">✓<small>64,290 f</small></a></td><td><a class="mcell b" href="./fine_fence.html#openmvs-fine_fence" title="Partial — 32 of 53 views; poor geometry">✕<small>11,671 f</small></a></td><td><a class="mcell b" href="./fine_fence.html#da3-fine_fence" title="Poor — curved horizontal railing segment">✕<small>140,000 f</small></a></td><td><a class="mcell e" href="./fine_fence.html#triposr-fine_fence" title="Partial — lattice reduced to a slab">◐<small>34,752 f</small></a></td><td><span class="mcell n" title="skipped at the time-box">—<small>skipped at the time-box</small></span></td><td><a class="mcell e" href="./fine_fence.html#mapanything-fine_fence" title="OK — bleached single sheet">◐<small>148,482 f</small></a></td></tr><tr><td><a href="./fine_flower.html" class="mlink"><b>Fine flower</b><small>fine_flower · 60 frames</small></a></td><td><a class="mcell y" href="./fine_flower.html#baseline">✓<small>64,884 f</small></a></td><td><span class="mcell n" title="infeasible — no COLMAP sparse model (0/60 poses)">—<small>infeasible — no COLMAP sparse model (0/60 poses)</small></span></td><td><a class="mcell e" href="./fine_flower.html#da3-fine_flower" title="Partial — front blossom cluster">◐<small>140,000 f</small></a></td><td><a class="mcell e" href="./fine_flower.html#triposr-fine_flower" title="Partial — fused spiky blossoms">◐<small>59,998 f</small></a></td><td><a class="mcell e" href="./fine_flower.html#lingbot-fine_flower" title="OK — 6-frame point cloud">◐<small>229,721 pts</small></a></td><td><a class="mcell e" href="./fine_flower.html#mapanything-fine_flower" title="OK — single-side bouquet">◐<small>71,496 f</small></a></td></tr><tr><td><a href="./fine_octopus.html" class="mlink"><b>Fine octopus</b><small>fine_octopus · 51 frames</small></a></td><td><a class="mcell y" href="./fine_octopus.html#baseline">✓<small>60,000 f</small></a></td><td><a class="mcell e" href="./fine_octopus.html#openmvs-fine_octopus" title="OK — reduced resolution 600→480">◐<small>10,109 f</small></a></td><td><a class="mcell b" href="./fine_octopus.html#da3-fine_octopus" title="Poor — elongated lumpy blob">✕<small>139,999 f</small></a></td><td><a class="mcell e" href="./fine_octopus.html#triposr-fine_octopus" title="OK — mantle and arms, fused">◐<small>50,440 f</small></a></td><td><a class="mcell e" href="./fine_octopus.html#lingbot-fine_octopus" title="OK — 6-frame point cloud">◐<small>239,301 pts</small></a></td><td><a class="mcell b" href="./fine_octopus.html#mapanything-fine_octopus" title="Poor — washed-out lacy sheet">✕<small>69,230 f</small></a></td></tr><tr><td><a href="./fine_plant.html" class="mlink"><b>Fine plant</b><small>fine_plant · 45 frames</small></a></td><td><a class="mcell y" href="./fine_plant.html#baseline">✓<small>45,122 f</small></a></td><td><a class="mcell e" href="./fine_plant.html#openmvs-fine_plant" title="OK — low-detail pilot">◐<small>5,436 f</small></a></td><td><a class="mcell b" href="./fine_plant.html#da3-fine_plant" title="Poor — ragged cluster with floaters">✕<small>112,511 f</small></a></td><td><a class="mcell e" href="./fine_plant.html#triposr-fine_plant" title="OK — pot and stand, leaves fused">◐<small>60,000 f</small></a></td><td><a class="mcell e" href="./fine_plant.html#lingbot-fine_plant" title="OK — 6-frame point cloud">◐<small>266,806 pts</small></a></td><td><a class="mcell e" href="./fine_plant.html#mapanything-fine_plant" title="OK — single-side, pale foliage">◐<small>186,238 f</small></a></td></tr><tr><td><a href="./ignatius.html" class="mlink"><b>Ignatius</b><small>ignatius · 66 frames</small></a></td><td><a class="mcell y" href="./ignatius.html#baseline">✓<small>58,120 f</small></a></td><td><span class="mcell n" title="skipped at the time-box (batch stopped after 10 scenes)">—<small>skipped at the time-box (batch stopped after 10 scenes)</small></span></td><td><span class="mcell n" title="not run">—<small>not run</small></span></td><td><a class="mcell e" href="./ignatius.html#triposr-ignatius" title="Coarse — featureless face, fused limbs">◐<small>60,000 f</small></a></td><td><span class="mcell n" title="not run — batch stopped at time-box">—<small>not run — batch stopped at time-box</small></span></td><td><span class="mcell n" title="not run">—<small>not run</small></span></td></tr></tbody></table></div><p class="small muted" style="margin-top:10px">✓ usable / OK &nbsp;·&nbsp; ◐ partial or quality-flagged &nbsp;·&nbsp; ✕ poor / failed recovery &nbsp;·&nbsp; — not run (hover for the reason). Numbers: faces for meshes, points for LingBot-Map; every cell links to the scene page. Coverage: OpenMVS 10/12 · DA3-SMALL 9/12 · TripoSR 12/12 · LingBot-Map 9/12 · MapAnything 9/12.</p>
+  <div class="table-wrap"><table class="fixed matrix2"><colgroup><col style="width:16%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"></colgroup><thead><tr><th>Scene</th><th><span class="dot" style="background:#ffd166"></span> Baseline</th><th><span class="dot" style="background:#ff9a72"></span> OpenMVS</th><th><span class="dot" style="background:#7fd1ae"></span> DA3-SMALL</th><th><span class="dot" style="background:#7cc4ff"></span> TripoSR</th><th><span class="dot" style="background:#c7a2ff"></span> LingBot-Map</th><th><span class="dot" style="background:#f2a33a"></span> MapAnything</th></tr></thead><tbody><tr><td><a href="./templeRing.html" class="mlink"><b>Temple ring</b><small>templeRing · 47 frames</small></a></td><td><a class="mcell y" href="./templeRing.html#baseline" title="Reference — complete 360° web copy">✓<small>64,979 f</small></a></td><td><a class="mcell y" href="./templeRing.html#openmvs-templeRing" title="OK — fixed texture (develop 663dfe4)">✓<small>20,213 f</small></a></td><td><a class="mcell e" href="./templeRing.html#da3-templeRing" title="OK — partial front facade">◐<small>139,999 f</small></a></td><td><a class="mcell e" href="./templeRing.html#triposr-templeRing" title="OK — shallow slab">◐<small>58,600 f</small></a></td><td><a class="mcell e" href="./templeRing.html#lingbot-templeRing" title="OK — partial point cloud">◐<small>219,510 pts</small></a></td><td><a class="mcell e" href="./templeRing.html#mapanything-templeRing" title="OK — one side only">◐<small>219,294 f</small></a></td></tr><tr><td><a href="./dinoRing.html" class="mlink"><b>Dino ring</b><small>dinoRing · 48 frames</small></a></td><td><a class="mcell y" href="./dinoRing.html#baseline" title="Reference — complete 360° web copy">✓<small>64,999 f</small></a></td><td><a class="mcell b" href="./dinoRing.html#openmvs-dinoRing" title="Partial — only 24 of 48 views registered">✕<small>18,790 f</small></a></td><td><a class="mcell b" href="./dinoRing.html#da3-dinoRing" title="Poor — pale rounded lump, plates lost">✕<small>140,000 f</small></a></td><td><a class="mcell e" href="./dinoRing.html#triposr-dinoRing" title="Partial — fused legs, dark smears">◐<small>59,998 f</small></a></td><td><a class="mcell e" href="./dinoRing.html#lingbot-dinoRing" title="OK — 6-frame point cloud">◐<small>270,127 pts</small></a></td><td><a class="mcell e" href="./dinoRing.html#mapanything-dinoRing" title="OK — washed-out single sheet">◐<small>211,999 f</small></a></td></tr><tr><td><a href="./templeSparse.html" class="mlink"><b>Temple sparse</b><small>templeSparse · 16 frames</small></a></td><td><a class="mcell y" href="./templeSparse.html#baseline" title="Reference — complete 360° web copy">✓<small>60,000 f</small></a></td><td><a class="mcell e" href="./templeSparse.html#openmvs-templeSparse" title="OK — sparse ring, unusual intrinsics">◐<small>12,768 f</small></a></td><td><a class="mcell e" href="./templeSparse.html#da3-templeSparse" title="OK — partial facade, ragged walls">◐<small>140,000 f</small></a></td><td><a class="mcell e" href="./templeSparse.html#triposr-templeSparse" title="Byte-identical to templeRing mesh">◐<small>58,600 f</small></a></td><td><a class="mcell e" href="./templeSparse.html#lingbot-templeSparse" title="OK — starved-host run (2,201 s)">◐<small>238,816 pts</small></a></td><td><a class="mcell e" href="./templeSparse.html#mapanything-templeSparse" title="OK — single-side temple front">◐<small>169,734 f</small></a></td></tr><tr><td><a href="./dinoSparse.html" class="mlink"><b>Dino sparse</b><small>dinoSparse · 16 frames</small></a></td><td><a class="mcell y" href="./dinoSparse.html#baseline" title="Reference — complete 360° web copy">✓<small>60,000 f</small></a></td><td><a class="mcell b" href="./dinoSparse.html#openmvs-dinoSparse" title="Partial — only 6 of 16 views registered">✕<small>10,933 f</small></a></td><td><a class="mcell b" href="./dinoSparse.html#da3-dinoSparse" title="Poor — pale rounded lump, plates lost">✕<small>140,000 f</small></a></td><td><a class="mcell e" href="./dinoSparse.html#triposr-dinoSparse" title="Partial — smeared frill and back">◐<small>59,998 f</small></a></td><td><a class="mcell e" href="./dinoSparse.html#lingbot-dinoSparse" title="OK — 6-frame point cloud">◐<small>250,123 pts</small></a></td><td><a class="mcell e" href="./dinoSparse.html#mapanything-dinoSparse" title="OK — torn single-side sheet">◐<small>211,998 f</small></a></td></tr><tr><td><a href="./bust.html" class="mlink"><b>Bust</b><small>bust · 52 frames</small></a></td><td><a class="mcell y" href="./bust.html#baseline" title="Reference — complete 360° web copy">✓<small>60,000 f</small></a></td><td><a class="mcell e" href="./bust.html#openmvs-bust" title="Reduced — 320×480, part of bust missing">◐<small>43,965 f</small></a></td><td><a class="mcell e" href="./bust.html#da3-bust" title="Partial — lumpy, lower body smeared">◐<small>140,000 f</small></a></td><td><a class="mcell y" href="./bust.html#triposr-bust" title="OK — face reads, hair pale">✓<small>60,000 f</small></a></td><td><a class="mcell e" href="./bust.html#lingbot-bust" title="OK — 6-frame point cloud">◐<small>289,165 pts</small></a></td><td><a class="mcell e" href="./bust.html#mapanything-bust" title="OK — single-side sheets">◐<small>211,998 f</small></a></td></tr><tr><td><a href="./ganesha.html" class="mlink"><b>Ganesha</b><small>ganesha · 55 frames</small></a></td><td><a class="mcell y" href="./ganesha.html#baseline" title="Reference — complete 360° web copy">✓<small>59,996 f</small></a></td><td><a class="mcell b" href="./ganesha.html#openmvs-ganesha" title="Poor — texture mostly unmapped orange fill">✕<small>6,876 f</small></a></td><td><a class="mcell e" href="./ganesha.html#da3-ganesha" title="Partial — blobby silhouette">◐<small>140,000 f</small></a></td><td><a class="mcell b" href="./ganesha.html#triposr-ganesha" title="Poor — blobby seated mass">✕<small>60,000 f</small></a></td><td><a class="mcell e" href="./ganesha.html#lingbot-ganesha" title="OK — 6-frame point cloud">◐<small>254,445 pts</small></a></td><td><a class="mcell e" href="./ganesha.html#mapanything-ganesha" title="OK — low-res single shell">◐<small>49,928 f</small></a></td></tr><tr><td><a href="./fine_dino_skull.html" class="mlink"><b>Fine dino skull</b><small>fine_dino_skull · 66 frames</small></a></td><td><a class="mcell y" href="./fine_dino_skull.html#baseline" title="Reference — complete 360° web copy">✓<small>154,302 f</small></a></td><td><a class="mcell e" href="./fine_dino_skull.html#openmvs-fine_dino_skull" title="Partial — torn skull geometry">◐<small>18,580 f</small></a></td><td><a class="mcell e" href="./fine_dino_skull.html#da3-fine_dino_skull" title="Partial — lumpy skull, teeth lost">◐<small>139,999 f</small></a></td><td><a class="mcell e" href="./fine_dino_skull.html#triposr-fine_dino_skull" title="Partial — softened skull">◐<small>60,000 f</small></a></td><td><a class="mcell e" href="./fine_dino_skull.html#lingbot-fine_dino_skull" title="OK — 6-frame point cloud">◐<small>282,372 pts</small></a></td><td><a class="mcell e" href="./fine_dino_skull.html#mapanything-fine_dino_skull" title="OK — single-side profile">◐<small>175,016 f</small></a></td></tr><tr><td><a href="./fine_fence.html" class="mlink"><b>Fine fence</b><small>fine_fence · 53 frames</small></a></td><td><a class="mcell y" href="./fine_fence.html#baseline" title="Reference — complete 360° web copy">✓<small>64,290 f</small></a></td><td><a class="mcell b" href="./fine_fence.html#openmvs-fine_fence" title="Partial — 32 of 53 views; poor geometry">✕<small>11,671 f</small></a></td><td><a class="mcell b" href="./fine_fence.html#da3-fine_fence" title="Poor — curved horizontal railing segment">✕<small>140,000 f</small></a></td><td><a class="mcell e" href="./fine_fence.html#triposr-fine_fence" title="Partial — lattice reduced to a slab">◐<small>34,752 f</small></a></td><td><a class="mcell e" href="./fine_fence.html#lingbot-fine_fence" title="OK — 6-frame point cloud">◐<small>272,749 pts</small></a></td><td><a class="mcell e" href="./fine_fence.html#mapanything-fine_fence" title="OK — bleached single sheet">◐<small>148,482 f</small></a></td></tr><tr><td><a href="./fine_flower.html" class="mlink"><b>Fine flower</b><small>fine_flower · 60 frames</small></a></td><td><a class="mcell y" href="./fine_flower.html#baseline" title="Reference — complete 360° web copy">✓<small>64,884 f</small></a></td><td><a class="mcell e" href="./fine_flower.html#openmvs-fine_flower" title="OK — calibration-only route, clean petal cluster">◐<small>9,812 f</small></a></td><td><a class="mcell e" href="./fine_flower.html#da3-fine_flower" title="Partial — front blossom cluster">◐<small>140,000 f</small></a></td><td><a class="mcell e" href="./fine_flower.html#triposr-fine_flower" title="Partial — fused spiky blossoms">◐<small>59,998 f</small></a></td><td><a class="mcell e" href="./fine_flower.html#lingbot-fine_flower" title="OK — 6-frame point cloud">◐<small>229,721 pts</small></a></td><td><a class="mcell e" href="./fine_flower.html#mapanything-fine_flower" title="OK — single-side bouquet">◐<small>71,496 f</small></a></td></tr><tr><td><a href="./fine_octopus.html" class="mlink"><b>Fine octopus</b><small>fine_octopus · 51 frames</small></a></td><td><a class="mcell y" href="./fine_octopus.html#baseline" title="Reference — complete 360° web copy">✓<small>60,000 f</small></a></td><td><a class="mcell e" href="./fine_octopus.html#openmvs-fine_octopus" title="OK — reduced resolution 600→480">◐<small>10,109 f</small></a></td><td><a class="mcell b" href="./fine_octopus.html#da3-fine_octopus" title="Poor — elongated lumpy blob">✕<small>139,999 f</small></a></td><td><a class="mcell e" href="./fine_octopus.html#triposr-fine_octopus" title="OK — mantle and arms, fused">◐<small>50,440 f</small></a></td><td><a class="mcell e" href="./fine_octopus.html#lingbot-fine_octopus" title="OK — 6-frame point cloud">◐<small>239,301 pts</small></a></td><td><a class="mcell b" href="./fine_octopus.html#mapanything-fine_octopus" title="Poor — washed-out lacy sheet">✕<small>69,230 f</small></a></td></tr><tr><td><a href="./fine_plant.html" class="mlink"><b>Fine plant</b><small>fine_plant · 45 frames</small></a></td><td><a class="mcell y" href="./fine_plant.html#baseline" title="Reference — complete 360° web copy">✓<small>45,122 f</small></a></td><td><a class="mcell e" href="./fine_plant.html#openmvs-fine_plant" title="OK — low-detail pilot">◐<small>5,436 f</small></a></td><td><a class="mcell b" href="./fine_plant.html#da3-fine_plant" title="Poor — ragged cluster with floaters">✕<small>112,511 f</small></a></td><td><a class="mcell e" href="./fine_plant.html#triposr-fine_plant" title="OK — pot and stand, leaves fused">◐<small>60,000 f</small></a></td><td><a class="mcell e" href="./fine_plant.html#lingbot-fine_plant" title="OK — 6-frame point cloud">◐<small>266,806 pts</small></a></td><td><a class="mcell e" href="./fine_plant.html#mapanything-fine_plant" title="OK — single-side, pale foliage">◐<small>186,238 f</small></a></td></tr><tr><td><a href="./ignatius.html" class="mlink"><b>Ignatius</b><small>ignatius · 66 frames</small></a></td><td><a class="mcell y" href="./ignatius.html#baseline" title="Reference — complete 360° web copy">✓<small>58,120 f</small></a></td><td><a class="mcell e" href="./ignatius.html#openmvs-ignatius" title="OK — coarse statue with orange gaps">◐<small>17,666 f</small></a></td><td><a class="mcell e" href="./ignatius.html#da3-ignatius" title="Partial — lumpy statue mass, floaters">◐<small>139,999 f</small></a></td><td><a class="mcell e" href="./ignatius.html#triposr-ignatius" title="Coarse — featureless face, fused limbs">◐<small>60,000 f</small></a></td><td><a class="mcell e" href="./ignatius.html#lingbot-ignatius" title="OK — 6-frame point cloud">◐<small>194,733 pts</small></a></td><td><a class="mcell e" href="./ignatius.html#mapanything-ignatius" title="OK — washed-out seated figure">◐<small>86,754 f</small></a></td></tr></tbody></table></div><p class="small muted" style="margin-top:10px">✓ usable / OK &nbsp;·&nbsp; ◐ partial or quality-flagged &nbsp;·&nbsp; ✕ poor / failed recovery. Numbers: faces for meshes, points for LingBot-Map; hover any cell for its status label and click it to open the viewer card. <b>All 72 cells are filled</b> — 12 scenes × (baseline + 5 solutions).</p>
 </section>
 
 <section id="scenes">
   <div class="section-head">
     <p class="eyebrow">Per-scene comparison pages</p>
-    <h2>Orbit the results side by side</h2>
-    <p>Each scene page shows the baseline web GLB next to every alternative available for that scene, followed by a per-scene comparison table and honest notes.</p>
+    <h2>Orbit all six objects side by side</h2>
+    <p>Each scene page shows the baseline web GLB next to all five alternative results, followed by a per-scene comparison table and honest notes.</p>
   </div>
   <div class="scene-grid"><a class="scene-tile" href="./templeRing.html">
   <span class="idx">SCENE 01</span>
   <h3>Temple ring</h3>
   <p>Stone temple structure (Temple of the Masks); 47 views at 640×480.</p>
   <div class="tfoot"><span>47 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a><a class="scene-tile" href="./dinoRing.html">
   <span class="idx">SCENE 02</span>
   <h3>Dino ring</h3>
   <p>Cream toy dinosaur ring; 48 views at 640×480.</p>
   <div class="tfoot"><span>48 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a><a class="scene-tile" href="./templeSparse.html">
   <span class="idx">SCENE 03</span>
   <h3>Temple sparse</h3>
   <p>Sparse 16-view temple ring (templeSR0001–0016 at 640×480); source data lives in templeSparseRing.</p>
-  <div class="tfoot"><span>16 frames · 3/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tfoot"><span>16 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a><a class="scene-tile" href="./dinoSparse.html">
   <span class="idx">SCENE 04</span>
   <h3>Dino sparse</h3>
   <p>Sparse 16-view dinosaur ring (dinoSR0001–0016 at 640×480); source data lives in dinoSparseRing.</p>
-  <div class="tfoot"><span>16 frames · 2/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7cc4ff" title="TripoSR"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tfoot"><span>16 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a><a class="scene-tile" href="./bust.html">
   <span class="idx">SCENE 05</span>
   <h3>Bust</h3>
   <p>Sculpted bust; 52 photos (47 used) at 1504×2256.</p>
   <div class="tfoot"><span>52 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a><a class="scene-tile" href="./ganesha.html">
   <span class="idx">SCENE 06</span>
   <h3>Ganesha</h3>
   <p>Ganesha figurine; 55 frames at 2176×4608 (the figurine is only ≈9% of the frame).</p>
   <div class="tfoot"><span>55 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a><a class="scene-tile" href="./fine_dino_skull.html">
   <span class="idx">SCENE 07</span>
   <h3>Fine dino skull</h3>
   <p>Dinosaur skull; 66 frames at 900×900.</p>
   <div class="tfoot"><span>66 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a><a class="scene-tile" href="./fine_fence.html">
   <span class="idx">SCENE 08</span>
   <h3>Fine fence</h3>
   <p>Ornamental metal fence panel; 53 frames at 600×600 (32 used by the pipeline).</p>
-  <div class="tfoot"><span>53 frames · 4/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tfoot"><span>53 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a><a class="scene-tile" href="./fine_flower.html">
   <span class="idx">SCENE 09</span>
   <h3>Fine flower</h3>
   <p>Flower bouquet; 60 frames at 1200×800. No COLMAP sparse model exists (calibrated cameras only).</p>
-  <div class="tfoot"><span>60 frames · 4/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tfoot"><span>60 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a><a class="scene-tile" href="./fine_octopus.html">
   <span class="idx">SCENE 10</span>
   <h3>Fine octopus</h3>
   <p>Octopus specimen; 51 frames at 600×600.</p>
   <div class="tfoot"><span>51 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a><a class="scene-tile" href="./fine_plant.html">
   <span class="idx">SCENE 11</span>
   <h3>Fine plant</h3>
   <p>Potted plant on a wooden stand; 45 frames at 450×450.</p>
   <div class="tfoot"><span>45 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a><a class="scene-tile" href="./ignatius.html">
   <span class="idx">SCENE 12</span>
   <h3>Ignatius</h3>
   <p>Seated Ignatius statue on a rock base; 66 frames at 1920×1080 (iter2_coverage run).</p>
-  <div class="tfoot"><span>66 frames · 1/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#7cc4ff" title="TripoSR"></i></span></div>
-  <div class="tgo">Compare scene →</div>
+  <div class="tfoot"><span>66 frames · 5/5 solvers</span><span class="mini-dots" aria-hidden="true"><i style="background:#ffd166" title="Baseline"></i><i style="background:#ff9a72" title="OpenMVS"></i><i style="background:#7fd1ae" title="DA3-SMALL"></i><i style="background:#7cc4ff" title="TripoSR"></i><i style="background:#c7a2ff" title="LingBot-Map"></i><i style="background:#f2a33a" title="MapAnything"></i></span></div>
+  <div class="tgo">Compare all 6 objects →</div>
 </a></div>
 </section>
 
@@ -181,37 +181,37 @@
       <tbody><tr>
 <td><span class="tag" style="--accent:#ff9a72"><span class="dot"></span>OpenMVS v2.4.0 (+ develop 663dfe4 texturing)</span></td>
 <td>PINHOLE-rewritten COLMAP sparse TXT → v2.4.0 geometry (InterfaceCOLMAP → DensifyPointCloud → ReconstructMesh → RefineMesh) → develop CI build 663dfe4 TextureMesh → WebP GLB. Inputs downscaled to max 480 px for most scenes.</td>
-<td>10 scenes completed: templeRing, fine_plant, fine_octopus, templeSparse, dinoSparse, dinoRing, fine_fence, bust, fine_dino_skull, ganesha. ignatius skipped at the time-box; fine_flower infeasible (no COLMAP sparse model).</td>
-<td><span class="pill warn">Texture fixed on develop build · quality varies by scene</span></td>
-<td>10 of 12 scenes · 5,436–43,965 faces · 0.24–1.23 MB GLBs · 57.2–2,508.3 s MVS chain · 106.6–573.5 MB peak WS</td>
+<td>12 of 12 scenes completed: templeRing, fine_plant, fine_octopus, templeSparse, dinoSparse, dinoRing, fine_fence, bust, fine_dino_skull, ganesha, ignatius, fine_flower. ignatius was added with a v2.4.0-geometry + develop-TextureMesh workaround; fine_flower ran via the provided calibration JSON (COLMAP SfM gave 0/60 poses).</td>
+<td><span class="pill warn">Texture fixed on develop build · all 12 scenes · quality varies</span></td>
+<td>12 of 12 scenes · 5,436–43,965 faces · 0.24–1.23 MB GLBs · 57.2–2,508.3 s MVS chain · 106.6–573.5 MB peak WS</td>
 <td><ul class="linklist"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a></li><li><a href="https://github.com/DimonBel/thesis-openmvs-showcase" target="_blank" rel="noopener">GitHub repo ↗</a></li><li><a href="./sources.html#src-openmvs">Upstream sources →</a></li></ul></td>
 </tr><tr>
 <td><span class="tag" style="--accent:#7fd1ae"><span class="dot"></span>Depth Anything 3 (DA3-SMALL)</span></td>
 <td>DA3-SMALL (34.3M parameters), pose-free multi-view depth and camera prediction at 504 px on CPU; thesis masks filter the object points and open3d Poisson turns them into a vertex-colour mesh. Official exports are point cloud / depth NPZ only — the mesh is post-hoc.</td>
-<td>9 scenes × 12 azimuth-even views (templeRing 16 views), 504 px, CPU only. Not run: templeSparse, dinoSparse, ignatius.</td>
-<td><span class="pill warn">OK — partial, coarse surfaces</span></td>
-<td>9 of 12 scenes · 112,511–140,000-tri Poisson meshes · 2.25–2.83 MB · 183.9–564.0 s inference+export (CPU) · 924–1,972 MB peak RSS</td>
+<td>12 of 12 scenes: 12 azimuth-even views each, except templeRing 16 views and the 16-frame sparse scenes templeSparse/dinoSparse 16 views each; 504 px, CPU only.</td>
+<td><span class="pill warn">OK — partial, coarse surfaces on all 12 scenes</span></td>
+<td>12 of 12 scenes · 112,511–140,000 tris · 56,274–71,665 verts · 2.25–2.83 MB · 183.9–676.0 s inference+export (CPU) · 924.3–1,972.5 MB peak RSS</td>
 <td><ul class="linklist"><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a></li><li><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">GitHub repo ↗</a></li><li><a href="./sources.html#src-da3">Upstream sources →</a></li></ul></td>
 </tr><tr>
 <td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
 <td>One masked frame → image tokenizer + triplane transformer → 256³ marching-cubes mesh with per-vertex colour (CPU via a scikit-image marching-cubes shim). Unseen sides are generated from the model prior.</td>
 <td>12 scenes × 1 masked frame each (the complete thesis set), CPU only.</td>
 <td><span class="pill info">OK — single-image (generative) on all 12 scenes</span></td>
-<td>12 of 12 scenes · 34,752–60,000 web faces · 0.90–1.56 MB · 115.0–465.9 s in-process · 2,278–3,700 MB peak RSS</td>
+<td>12 of 12 scenes · 34,752–60,000 web faces · 0.90–1.56 MB · 115.0–465.9 s in-process · 2,277.5–3,699.9 MB peak RSS</td>
 <td><ul class="linklist"><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">Standalone site ↗</a></li><li><a href="https://github.com/DimonBel/thesis-triposr-showcase" target="_blank" rel="noopener">GitHub repo ↗</a></li><li><a href="./sources.html#src-triposr">Upstream sources →</a></li></ul></td>
 </tr><tr>
 <td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map (fp16)</span></td>
 <td>Streaming transformer on 6 consecutive frames (first 6 in natural filename order), community fp16 safetensors checkpoint + SDPA, confidence-filtered depth unprojection (depth_conf &gt; 1.5) to a coloured point cloud — raw stacked per-frame points, no fusion, no mesh.</td>
-<td>9 scenes × 6 frames at 518 px on the GTX 1650 SUPER 4 GB. Not run: fine_fence (skipped at time-box), dinoSparse, ignatius.</td>
-<td><span class="pill warn">OK — partial point clouds, VRAM at the 4 GB limit</span></td>
-<td>9 of 12 scenes · 219,510–289,165 points · 3.29–4.34 MB · 90.8–2,201.1 s inference · VRAM 3,926–4,510 MB alloc / 4,592–5,700 MB reserved</td>
+<td>12 of 12 scenes × 6 frames at 518 px crop on the GTX 1650 SUPER 4 GB (templeRing 6-frame primary first; 11 follow-up scene runs incl. fine_fence, dinoSparse and ignatius).</td>
+<td><span class="pill warn">OK — partial point clouds, VRAM at the 4 GB limit, all 12 scenes</span></td>
+<td>12 of 12 scenes · 194,733–289,165 points · 2.92–4.34 MB · 90.8–2201.1 s inference · VRAM 3,731.0–4,509.6 MB alloc / 4,302–5,700 MB reserved (allocated &gt;4,096 MB on 6/12 scenes, reserved on 12/12)</td>
 <td><ul class="linklist"><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">Standalone site ↗</a></li><li><a href="https://github.com/DimonBel/thesis-lingbot-map" target="_blank" rel="noopener">GitHub repo ↗</a></li><li><a href="./sources.html#src-lingbot">Upstream sources →</a></li></ul></td>
 </tr><tr>
 <td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything (apache)</span></td>
 <td>Meta MapAnything apache checkpoint, image-only (no cameras or poses): 2 masked views roughly opposite each other from camera azimuths, native 518 mapping. Hybrid fp16 backbone + fp32 geometric encoders + fp32 heads was required on the 4 GB GPU; output is one vertex-coloured quad mesh per view (no fusion).</td>
-<td>9 scenes × 2 masked views (≈180° apart), GPU. Not run: templeSparse, dinoSparse, ignatius.</td>
-<td><span class="pill warn">OK — one-sided sheets from 2 views</span></td>
-<td>9 of 12 scenes · 49,928–219,294 tris · 1.32–5.80 MB (5 simplified ≤6 MB) · 26.7–72.3 s inference · 3,733–6,905 MB peak WS</td>
+<td>12 of 12 scenes: 2 masked views ≈180° apart from camera azimuths at native 518 mapping (11 follow-up scene runs plus the templeRing primary).</td>
+<td><span class="pill warn">OK — one-sided sheets from 2 views, all 12 scenes</span></td>
+<td>12 of 12 scenes · 49,928–219,294 tris · 25,662–113,044 verts · 1.32–5.80 MB (3 of 12 simplified ≤6 MB: bust, dinoRing, dinoSparse) · 26.7–72.3 s inference · 174.7–2310.7 s total incl. 132.4–2249.9 s model load · 3,697.5–6,905.1 MB peak WS</td>
 <td><ul class="linklist"><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">Standalone site ↗</a></li><li><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">GitHub repo ↗</a></li><li><a href="./sources.html#src-mapanything">Upstream sources →</a></li></ul></td>
 </tr></tbody>
     </table>
@@ -219,14 +219,14 @@
   <div class="sol-grid"><article class="sol" id="sol-openmvs" style="--accent:#ff9a72">
   <div class="sol-top">
     <div><div class="who">OpenMVS</div><h3>OpenMVS v2.4.0 (+ develop 663dfe4 texturing)</h3></div>
-    <span class="pill warn">Texture fixed on develop build · quality varies by scene</span>
+    <span class="pill warn">Texture fixed on develop build · all 12 scenes · quality varies</span>
   </div>
   <p class="tagline">Classical multi-view-stereo upgrade path, given camera poses</p>
-  <p>The v2.4.0 TextureMesh corruption is fixed by the official develop CI build 663dfe4: re-texturing the same templeRing refined PLY gave a clean 512×1024 atlas in 2.7 s (exit 0). Across 10 scenes the masked geometry is recognisable when the view set is complete, but results stay low-detail (max dimension 480 px, tuned refine): ganesha is mostly unmapped orange fill, fine_fence is poor geometry, bust is reduced/missing parts, fine_dino_skull is torn, fine_plant is a 5,436-face low-detail pilot, and dinoSparse / dinoRing / fine_fence are limited by only 6/16, 24/48 and 32/53 registered views.</p>
+  <p>The v2.4.0 TextureMesh corruption is fixed by the official develop CI build 663dfe4: re-texturing the same templeRing refined PLY gave a clean 512×1024 atlas in 2.7 s (exit 0). All 12 scenes now have an OpenMVS mesh. Quality varies widely: templeRing is recognisable; ganesha is mostly flat orange unmapped fill; ignatius is a coarse column-like statue with orange gaps (17,666 faces vs 58,120 baseline); fine_flower is a clean pink petal cluster from the calibration-only 60-pose route but simpler than the branchy baseline; fine_fence is poor geometry; bust is reduced with missing parts; fine_dino_skull is torn; fine_plant is a 5,436-face low-detail pilot; and dinoSparse (6/16), dinoRing (24/48) and fine_fence (32/53) are limited by partially registered views.</p>
   <ul class="facts">
-    <li><b>Run on</b>10 scenes completed: templeRing, fine_plant, fine_octopus, templeSparse, dinoSparse, dinoRing, fine_fence, bust, fine_dino_skull, ganesha. ignatius skipped at the time-box; fine_flower infeasible (no COLMAP sparse model).</li>
-    <li><b>Measured</b>10 of 12 scenes · 5,436–43,965 faces · 0.24–1.23 MB GLBs · 57.2–2,508.3 s MVS chain · 106.6–573.5 MB peak WS</li>
-    <li><b>Outcome</b>Recognisable geometry where the registered view set is complete; reduced settings and partial COLMAP registration limit detail and coverage.</li>
+    <li><b>Run on</b>12 of 12 scenes completed: templeRing, fine_plant, fine_octopus, templeSparse, dinoSparse, dinoRing, fine_fence, bust, fine_dino_skull, ganesha, ignatius, fine_flower. ignatius was added with a v2.4.0-geometry + develop-TextureMesh workaround; fine_flower ran via the provided calibration JSON (COLMAP SfM gave 0/60 poses).</li>
+    <li><b>Measured</b>12 of 12 scenes · 5,436–43,965 faces · 0.24–1.23 MB GLBs · 57.2–2,508.3 s MVS chain · 106.6–573.5 MB peak WS</li>
+    <li><b>Outcome</b>Recognisable geometry where the registered view set is complete; all 12 scenes now have a result, but reduced settings and partial registration limit detail and coverage.</li>
   </ul>
   <div class="links">
     <a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a>
@@ -236,14 +236,14 @@
 </article><article class="sol" id="sol-da3" style="--accent:#7fd1ae">
   <div class="sol-top">
     <div><div class="who">DA3-SMALL</div><h3>Depth Anything 3 (DA3-SMALL)</h3></div>
-    <span class="pill warn">OK — partial, coarse surfaces</span>
+    <span class="pill warn">OK — partial, coarse surfaces on all 12 scenes</span>
   </div>
   <p class="tagline">Feed-forward any-view depth + camera transformer</p>
-  <p>Pose-free CPU inference selected 12 azimuth-even views (16 for templeRing) and masked object clouds were Poisson-meshed. A few results are recognisable (templeRing front facade, bust figure, ganesha silhouette), but none reaches the baseline: the octopus is an elongated pale lump, the dino ring a pale rounded lump, the fine plant a ragged cluster with floaters, the fence a curved horizontal segment, and fine_flower only the front of the bouquet. 12 of 51 fine_octopus views kept just 217k of 1.83M points under a high 4.29 confidence threshold.</p>
+  <p>Pose-free CPU inference selected 12 azimuth-even views (16 for templeRing, templeSparse and dinoSparse) and masked object clouds were Poisson-meshed. A few results are recognisable (templeRing and templeSparse facades, bust figure, ganesha silhouette), but none reaches the baseline: the octopus is an elongated pale lump, the dino ring and dinoSparse are pale rounded lumps, the fine plant a ragged cluster with floaters, the fence a curved horizontal segment, ignatius a partial lumpy statue-on-pedestal mass with floaters and colour bleeding, and fine_flower only the front of the bouquet. 12 of 51 fine_octopus views kept just 217k of 1.83M points under a high 4.29 confidence threshold.</p>
   <ul class="facts">
-    <li><b>Run on</b>9 scenes × 12 azimuth-even views (templeRing 16 views), 504 px, CPU only. Not run: templeSparse, dinoSparse, ignatius.</li>
-    <li><b>Measured</b>9 of 12 scenes · 112,511–140,000-tri Poisson meshes · 2.25–2.83 MB · 183.9–564.0 s inference+export (CPU) · 924–1,972 MB peak RSS</li>
-    <li><b>Outcome</b>Works on CPU with no cameras given and covers 9 scenes, but shapes are lumpy/blobby and partial — far below the baselines.</li>
+    <li><b>Run on</b>12 of 12 scenes: 12 azimuth-even views each, except templeRing 16 views and the 16-frame sparse scenes templeSparse/dinoSparse 16 views each; 504 px, CPU only.</li>
+    <li><b>Measured</b>12 of 12 scenes · 112,511–140,000 tris · 56,274–71,665 verts · 2.25–2.83 MB · 183.9–676.0 s inference+export (CPU) · 924.3–1,972.5 MB peak RSS</li>
+    <li><b>Outcome</b>Works on CPU with no cameras given and now covers all 12 scenes, but shapes are lumpy/blobby or partial — far below the baselines.</li>
   </ul>
   <div class="links">
     <a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a>
@@ -259,7 +259,7 @@
   <p>All 12 scenes produced a mesh in 2–10 min on CPU. Shapes are recognisable from the fed frame where the object is bulky (bust face, dino skull, octopus mantle, plant pot and stand, ignatius figure), but depth is shallow, thin parts fuse (leaves, fence lattice, flower petals, ganesha limbs), colours drift pale or blotchy, and sides the frame never showed are invented. templeSparse used the same first frame as templeRing and produced a byte-identical mesh.</p>
   <ul class="facts">
     <li><b>Run on</b>12 scenes × 1 masked frame each (the complete thesis set), CPU only.</li>
-    <li><b>Measured</b>12 of 12 scenes · 34,752–60,000 web faces · 0.90–1.56 MB · 115.0–465.9 s in-process · 2,278–3,700 MB peak RSS</li>
+    <li><b>Measured</b>12 of 12 scenes · 34,752–60,000 web faces · 0.90–1.56 MB · 115.0–465.9 s in-process · 2,277.5–3,699.9 MB peak RSS</li>
     <li><b>Outcome</b>Coarse plausible shapes from one view on every scene; unseen sides are generated, not measured.</li>
   </ul>
   <div class="links">
@@ -270,14 +270,14 @@
 </article><article class="sol" id="sol-lingbot" style="--accent:#c7a2ff">
   <div class="sol-top">
     <div><div class="who">LingBot-Map</div><h3>LingBot-Map (fp16)</h3></div>
-    <span class="pill warn">OK — partial point clouds, VRAM at the 4 GB limit</span>
+    <span class="pill warn">OK — partial point clouds, VRAM at the 4 GB limit, all 12 scenes</span>
   </div>
   <p class="tagline">Streaming feed-forward 3D reconstruction transformer (ECCV 2026)</p>
-  <p>Eight multi-scene runs plus templeRing produced 219k–289k-point clouds (POINTS GLB, no normals/texture). Peak VRAM allocated 3,926–4,510 MB against a 4,096 MB card, with 4,592–5,700 MB reserved (WDDM shared-memory spill). Clouds are raw stacked per-frame unprojections with ghosting; coverage is limited to 6 frames. templeSparse took 2,201 s because the host was starved for RAM (~0.4 GB free) — the same 518×392 shape took 90–110 s elsewhere.</p>
+  <p>Twelve runs produced 194,733–289,165-point clouds (POINTS GLB, no normals/texture). Peak VRAM reserved is 4,302–5,700 MB on all 12 scenes (above the 4,096 MB card, WDDM shared-memory spill), with allocated peak above 4,096 MB on 6 of 12 (bust, ganesha, fine_octopus, fine_dino_skull, fine_plant, fine_fence). Clouds are raw stacked per-frame unprojections with ghosting; coverage is limited to 6 frames (of 16–66). templeSparse took 2,201 s because the host was starved for RAM (~0.4 GB free) — the same 518×392 shape took 90–290 s elsewhere; ignatius used every 4th source frame and kept 194,733 points.</p>
   <ul class="facts">
-    <li><b>Run on</b>9 scenes × 6 frames at 518 px on the GTX 1650 SUPER 4 GB. Not run: fine_fence (skipped at time-box), dinoSparse, ignatius.</li>
-    <li><b>Measured</b>9 of 12 scenes · 219,510–289,165 points · 3.29–4.34 MB · 90.8–2,201.1 s inference · VRAM 3,926–4,510 MB alloc / 4,592–5,700 MB reserved</li>
-    <li><b>Outcome</b>Every run returns a coloured 6-frame point cloud; VRAM allocated/reserved exceeds the 4 GB card (WDDM spill) on almost every scene, and without fusion the clouds are ghosted partial shells.</li>
+    <li><b>Run on</b>12 of 12 scenes × 6 frames at 518 px crop on the GTX 1650 SUPER 4 GB (templeRing 6-frame primary first; 11 follow-up scene runs incl. fine_fence, dinoSparse and ignatius).</li>
+    <li><b>Measured</b>12 of 12 scenes · 194,733–289,165 points · 2.92–4.34 MB · 90.8–2201.1 s inference · VRAM 3,731.0–4,509.6 MB alloc / 4,302–5,700 MB reserved (allocated &gt;4,096 MB on 6/12 scenes, reserved on 12/12)</li>
+    <li><b>Outcome</b>Every run returns a coloured 6-frame point cloud; reserved VRAM exceeds the 4 GB card on every scene (WDDM spill), and without fusion the clouds are ghosted partial shells.</li>
   </ul>
   <div class="links">
     <a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">Standalone site ↗</a>
@@ -287,13 +287,13 @@
 </article><article class="sol" id="sol-mapanything" style="--accent:#f2a33a">
   <div class="sol-top">
     <div><div class="who">MapAnything</div><h3>MapAnything (apache)</h3></div>
-    <span class="pill warn">OK — one-sided sheets from 2 views</span>
+    <span class="pill warn">OK — one-sided sheets from 2 views, all 12 scenes</span>
   </div>
   <p class="tagline">Feed-forward multi-view geometry from images only</p>
-  <p>Two opposite masked views per scene gave recognisable one-sided results for bust, fine_plant, fine_fence, fine_flower, dinoRing and others, but the output is two intersecting or unfolded per-view sheets with torn edges, not a closed object; fine_octopus and ganesha are especially weak (lacy white sheet; tiny pastel shell). Five of nine GLBs were quadric-simplified per view to stay ≤6 MB. templeRing, bust and dinoRing took 174–376 s total including 132–285 s of model load per run.</p>
+  <p>Two opposite masked views per scene gave recognisable one-sided results for bust, fine_plant, fine_fence, fine_flower, dinoRing, templeSparse and others, but the output is two intersecting or unfolded per-view sheets with torn edges, not a closed object; fine_octopus and ganesha are especially weak (lacy white sheet; tiny pastel shell), dinoSparse is badly torn and ignatius is a washed-out seated figure seen mainly from behind. Three of twelve GLBs (bust, dinoRing, dinoSparse) were quadric-simplified per view to stay ≤6 MB; the other nine are unsimplified. templeRing, bust and dinoRing took 174–376 s total including 132–285 s of model load per run; fine_flower took 2,310.7 s because of a 2,249.9 s cold model load.</p>
   <ul class="facts">
-    <li><b>Run on</b>9 scenes × 2 masked views (≈180° apart), GPU. Not run: templeSparse, dinoSparse, ignatius.</li>
-    <li><b>Measured</b>9 of 12 scenes · 49,928–219,294 tris · 1.32–5.80 MB (5 simplified ≤6 MB) · 26.7–72.3 s inference · 3,733–6,905 MB peak WS</li>
+    <li><b>Run on</b>12 of 12 scenes: 2 masked views ≈180° apart from camera azimuths at native 518 mapping (11 follow-up scene runs plus the templeRing primary).</li>
+    <li><b>Measured</b>12 of 12 scenes · 49,928–219,294 tris · 25,662–113,044 verts · 1.32–5.80 MB (3 of 12 simplified ≤6 MB: bust, dinoRing, dinoSparse) · 26.7–72.3 s inference · 174.7–2310.7 s total incl. 132.4–2249.9 s model load · 3,697.5–6,905.1 MB peak WS</li>
     <li><b>Outcome</b>Recognisable one-sided colour sheets for most objects; two views do not fuse into closed geometry and colours are washed out.</li>
   </ul>
   <div class="links">
@@ -307,27 +307,27 @@
 <section id="headline">
   <div class="section-head">
     <p class="eyebrow">Headline findings</p>
-    <h2>What the twelve-scene comparison shows</h2>
+    <h2>What the complete twelve-scene comparison shows</h2>
   </div>
   <div class="cols">
     <div class="panel">
       <h3>Worked, with caveats</h3>
       <ul>
-        <li><b>OpenMVS texture is fixed.</b> The official develop CI build 663dfe4 re-textured the same templeRing mesh cleanly (512×1024 atlas, 2.7 s); 10 scenes completed with the fixed pipeline. But quality varies: ganesha is mostly flat orange unmapped fill, fine_fence has poor geometry, dinoSparse (6/16), dinoRing (24/48) and fine_fence (32/53) are limited by registered views, bust is reduced/partial, fine_dino_skull is torn and fine_plant is a 5,436-face low-detail pilot.</li>
-        <li><b>DA3-SMALL</b> ran pose-free on CPU on 9 scenes and produced renderable (if lumpy) Poisson meshes; templeRing's facade, bust's figure and ganesha's silhouette are recognisable, while fine_octopus, fine_plant, dinoRing and fine_fence are poor.</li>
+        <li><b>OpenMVS texture is fixed and all 12 scenes now have a result.</b> The official develop CI build 663dfe4 re-textured the same templeRing mesh cleanly (512×1024 atlas, 2.7 s). But quality varies: ganesha is mostly flat orange unmapped fill; ignatius is a coarse column-like statue with orange gaps (17,666 faces vs baseline); fine_fence has poor geometry; dinoSparse (6/16), dinoRing (24/48) and fine_fence (32/53) are limited by registered views; bust is reduced/partial; fine_dino_skull is torn; fine_plant is a 5,436-face low-detail pilot; fine_flower (calibration-only 60-pose route) is a clean pink petal cluster but simpler than the branchy baseline.</li>
+        <li><b>DA3-SMALL</b> ran pose-free on CPU on all 12 scenes and produced renderable (if lumpy) Poisson meshes; templeRing and templeSparse facades, bust's figure and ganesha's silhouette are recognisable, while fine_octopus, fine_plant, dinoRing, dinoSparse, fine_fence, fine_flower and ignatius are poor or only partial.</li>
         <li><b>TripoSR</b> covered all 12 scenes from one masked frame each in 2–10 min on CPU; bulky objects are recognisable (bust face, dino skull, plant pot and stand, ignatius figure), thin or ornate objects fuse (fence lattice, flower petals, leaves). templeSparse is a byte-identical copy of the templeRing mesh (same first frame).</li>
-        <li><b>LingBot-Map</b> produced a coloured 6-frame point cloud for 9 scenes from the 4 GB GPU, but allocated VRAM reached 3,926–4,510 MB with 4,592–5,700 MB reserved (WDDM spill), and the unfused point clouds ghost between frames.</li>
-        <li><b>MapAnything</b> needed a hybrid fp16/fp32 + fp32-heads setup; 2 opposite masked views gave recognisable one-sided colour sheets for 9 scenes, but not closed geometry — fine_octopus is a washed-out lacy sheet and ganesha a tiny pastel shell.</li>
+        <li><b>LingBot-Map</b> produced a coloured 6-frame point cloud for all 12 scenes from the 4 GB GPU, but peak VRAM reserved is 4,302–5,700 MB on every scene (above the 4,096 MB card, WDDM spill) and the allocated peak exceeds 4,096 MB on 6 of 12 scenes (3,731.0–4,509.6 MB); the unfused point clouds ghost between frames.</li>
+        <li><b>MapAnything</b> needed a hybrid fp16/fp32 + fp32-heads setup; 2 opposite masked views gave recognisable one-sided colour sheets for all 12 scenes, but not closed geometry — fine_octopus is a washed-out lacy sheet, ganesha a tiny pastel shell, dinoSparse badly torn and ignatius a washed-out figure seen mainly from behind/side. 3 of 12 GLBs (bust, dinoRing, dinoSparse) were simplified per view to stay ≤6 MB; the other 9 are unsimplified.</li>
       </ul>
     </div>
     <div class="panel warn">
       <h3>What none of this establishes</h3>
       <ul>
         <li><b>No accuracy metric.</b> No ground-truth geometry exists for these scenes; no Chamfer distance, F-score, PSNR, SSIM or pose error was computed anywhere in this study.</li>
-        <li><b>Not a fair race.</b> Inputs range from 1 frame (TripoSR) through 2 views (MapAnything), 6 frames (LingBot-Map), 12–16 views (DA3), 47 views + masks (OpenMVS) to 16–66 frames (baseline). CPU vs GPU and reduced resolutions differ too.</li>
+        <li><b>Not a fair race.</b> Inputs range from 1 frame (TripoSR) through 2 views (MapAnything), 6 frames (LingBot-Map), 12–16 views (DA3), registered views + masks (OpenMVS) to 16–66 frames (baseline). CPU vs GPU and reduced resolutions differ too.</li>
         <li><b>No shared frame or scale.</b> Each asset is auto-framed by the viewer in its own coordinate frame; nothing is aligned or metric-verified.</li>
-        <li><b>Coverage is uneven.</b> TripoSR ran on all 12 scenes, OpenMVS on 10, DA3 / LingBot-Map / MapAnything on 9 each; ignatius has no alternative result, and OpenMVS could not run fine_flower (no COLMAP sparse model).</li>
-        <li><b>Web copies are simplified references:</b> OpenMVS max dimension 480 px; DA3 Poisson decimated to ≤140k tris; TripoSR decimated to ≤60k faces; MapAnything five GLBs simplified per view to ≤6 MB; LingBot clouds voxel-downsampled; baseline web copies simplified/re-encoded.</li>
+        <li><b>Web copies are simplified references.</b> OpenMVS uses inputs downscaled to max dimension 480 px; DA3 Poisson meshes are decimated to ≤140k tris; TripoSR is decimated to ≤60k faces; MapAnything 3 of 12 GLBs (bust, dinoRing, dinoSparse) are quadric-simplified per view to ≤6 MB, the other 9 are unsimplified; LingBot clouds are voxel-downsampled; baseline web copies are simplified/re-encoded.</li>
+        <li><b>Full coverage does not mean full quality.</b> Every cell in the matrix has a result, but many carry a partial/quality flag (◐) or a poor result (✕) — e.g. OpenMVS ganesha/ignatius/fine_fence/dinoSparse/dinoRing, DA3 fine_octopus/fine_plant/dinoRing/dinoSparse/fine_fence, MapAnything fine_octopus, TripoSR ganesha. The glyphs and status labels report that honestly.</li>
       </ul>
     </div>
   </div>
@@ -338,7 +338,7 @@
   <div class="section-head">
     <p class="eyebrow">Reproduce / sources</p>
     <h2>Everything ran locally — and every record is linked</h2>
-    <p>All inference ran locally on the machine above; nothing was uploaded to a cloud service and no raw input photos or masks are published. Each solution has its own standalone showcase site with commands, logs and extended results, plus a public GitHub repository. The hub mirrors 61 GLBs (153,330,492 B) = 12 baselines + 49 primary solution results, listed in <a href="./manifest.json">manifest.json</a>.</p>
+    <p>All inference ran locally on the machine above; nothing was uploaded to a cloud service and no raw input photos or masks are published. Each solution has its own standalone showcase site with commands, logs and extended results, plus a public GitHub repository. The hub mirrors 72 GLBs (186,123,672 B) = 12 baselines + 60 primary solution results, listed in <a href="./manifest.json">manifest.json</a>.</p>
   </div>
   <div class="table-wrap">
     <table class="mid repro">
@@ -349,7 +349,7 @@
       </tbody>
     </table>
   </div>
-  <p class="small muted" style="margin-top:12px">Hub contents: 61 mirrored GLBs totalling 153,330,492 bytes (153.33 MB); the only hub-specific transformations are HTML/CSS, the manifest, and the 180° X node rotation added to the fine_plant baseline copy so it displays upright. The viewer is the unmodified bundled model-viewer 0.8.2 (<code>model-viewer.min.js</code>, 955,556 B) from <code>_shared</code>; no CDN is used.</p>
+  <p class="small muted" style="margin-top:12px">Hub contents: 72 mirrored GLBs totalling 186,123,672 bytes (186.12 MB); the only hub-specific transformations are HTML/CSS, the manifest, and the 180° X node rotation added to the fine_plant baseline copy so it displays upright. The viewer is the unmodified bundled model-viewer 0.8.2 (<code>model-viewer.min.js</code>, 955,556 B) from <code>_shared</code>; no CDN is used.</p>
 </section>
 </div>
 </main>
