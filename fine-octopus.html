@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine octopus (fine_octopus) — Thesis 3D Hub</title>
+<meta name="description" content="Side-by-side 3D comparison for fine_octopus: thesis pipeline baseline and alternative results, with input counts, sizes, runtimes and honest notes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="module" src="./model-viewer.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Thesis 3D Hub home">
+      <span class="brand-mark" aria-hidden="true">3D</span>
+      <span>Thesis 3D Hub <small>photo → isolated 3D object</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary"><a href="./index.html">Overview</a><a href="./findings.html">Findings</a><a href="./sources.html">Sources &amp; reproduce</a><a class="ext" href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub repo</a></nav>
+  </div>
+</header>
+<div class="scenebar"><div class="wrap"><span class="lbl">Scenes</span><a href="./templeRing.html">templeRing</a><a href="./fine-octopus.html" aria-current="page">fine_octopus</a><a href="./bust.html">bust</a><a href="./ganesha.html">ganesha</a><a href="./fine-plant.html">fine_plant</a><a href="./fine-dino-skull.html">fine_dino_skull</a><a href="./dinoRing.html">dinoRing</a></div></div>
+<main id="main">
+<div class="wrap">
+<div class="pagehead">
+  <div class="crumbs"><a href="./index.html">Overview</a> / Scene 02 · fine_octopus</div>
+  <p class="eyebrow">Scene 02 · fine_octopus</p>
+  <h1>Fine octopus</h1>
+  <p class="lead">Octopus specimen; 51 frames at 600×600.</p>
+  <ul class="chips"><li><b>Baseline:</b> 51 of 51 views · 60,000 faces · 2.93 MB web copy</li><li><b>Viewers:</b> 3 (baseline + 2 alternative cards)</li><li><b>Solutions with a viewer:</b> DA3-SMALL, TripoSR</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer / F-score / PSNR / SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets differ:</b> Baseline: 51 of 51 views + COLMAP 4.2.1 SfM/dense stereo. Alternatives on this page: DA3-SMALL — 12 of 51 views (azimuth-even) @ 504 px, pose-free; TripoSR — 1 masked frame: 000.png (600×600). Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+</div>
+
+<section id="baseline">
+  <div class="section-head">
+    <p class="eyebrow">Reference</p>
+    <h2>Thesis pipeline baseline</h2>
+    <p>Web-optimised copy of the existing pipeline's <code>object_display.glb</code> (167,336 faces, 12,687,280 B source → 60,000 faces, 2,929,320 B web copy). Runtime and memory in the pipeline's <code>final/stats.json</code> come from an export-only step and are not comparable with the solvers below.</p>
+  </div>
+  <article class="vcard feature" id="baseline-fine_octopus" style="--accent:#ffd166">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline (baseline) <span class="sep">·</span> <span class="vrole">Reference · 51 of 51 views</span></div>
+      <h3>Thesis pipeline baseline — 60,000-face web copy</h3>
+    </div>
+    <span class="pill ok">Reference — complete 360° web copy</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/baseline/fine_octopus.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="Multi-view baseline reconstruction of fine_octopus, a textured octopus, in its own frame"></model-viewer></div>
+  <div class="vmeta"><span><b>60,000</b> faces</span><span>·</span><span><b>66,880</b> vertices</span><span>·</span><span><b>2,929,320</b> B</span><span>·</span><span>51 of 51 views</span></div>
+  <div class="vbody">
+    <p class="obs">Complete textured octopus with thinner, darker skin — and a different pose in its own frame than the single-image TripoSR mesh. Not aligned with any alternative output.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>60,000 faces · 66,880 verts (web copy)</dd></div><div><dt>GLB size</dt><dd>2.93 MB (2,929,320 B)</dd></div><div><dt>Input</dt><dd>51 of 51 views</dd></div><div><dt>Runtime</dt><dd>n/a (pre-existing output); final stats.json runtime is export-only (165.3 s) — not comparable</dd></div><div><dt>Hardware</dt><dd>pre-existing pipeline output</dd></div><div><dt>Encoding</dt><dd>texture, WebP baseColor 1024×351</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#baseline">Baseline provenance</a><span class="spacer"></span><span class="muted mono">assets/baseline/fine_octopus.glb</span></div>
+  </div>
+</article>
+</section>
+
+<section id="results">
+  <div class="section-head">
+    <p class="eyebrow">Alternative results</p>
+    <h2>Viewer cards</h2>
+    <p>Each card lists the solution, its input budget, output size, runtime and hardware, followed by the measured size and face/point count.</p>
+  </div>
+  <div class="cards"><article class="vcard" id="da3-fine_octopus-n12az-poisson" style="--accent:#7fd1ae">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Depth Anything 3 (DA3-SMALL) <span class="sep">·</span> <span class="vrole">Pose-free run · post-hoc mesh</span></div>
+      <h3>DA3-SMALL · 12 azimuth-even views → Poisson mesh</h3>
+    </div>
+    <span class="pill warn">OK — partial / noisy</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/da3/fine_octopus_n12az_res504_poisson.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="DA3-SMALL Poisson mesh of fine_octopus from 12 views, an elongated pale lumpy shape without tentacle detail"></model-viewer></div>
+  <div class="vmeta"><span><b>139,999</b> faces</span><span>·</span><span><b>70,187</b> vertices</span><span>·</span><span><b>2,803,956</b> B</span><span>·</span><span>12 of 51 views</span></div>
+  <div class="vbody">
+    <p class="obs">The whole confidence distribution is high for this scene (median 4.57), so DA3&#x27;s percentile rule set the threshold at 4.29 and kept 217,024 of 1,828,916 conf-filtered points; Poisson gave 139,999 tris. Visual: an elongated pale lumpy blob without tentacle detail — clearly below the textured baseline. The 160k-point web cloud GLB is on the standalone site.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>139,999 tris · 70,187 verts (Poisson mesh, not watertight)</dd></div><div><dt>GLB size</dt><dd>2.80 MB (2,803,956 B)</dd></div><div><dt>Input</dt><dd>12 of 51 views (azimuth-even) @ 504 px, pose-free</dd></div><div><dt>Runtime</dt><dd>243.4 s inference+export + 110.6 s Poisson (CPU)</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>vertex colour Poisson mesh (open3d, post-hoc)</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-da3">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/da3/fine_octopus_n12az_res504_poisson.glb</span></div>
+  </div>
+</article><article class="vcard" id="triposr-fine_octopus" style="--accent:#7cc4ff">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>TripoSR <span class="sep">·</span> <span class="vrole">Single-image generative run</span></div>
+      <h3>TripoSR · single masked frame → vertex-colour mesh</h3>
+    </div>
+    <span class="pill info">OK · 1 image (generative)</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/triposr/fine_octopus.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="TripoSR single-image mesh of fine_octopus, mantle and fused upward arm cluster"></model-viewer></div>
+  <div class="vmeta"><span><b>50,440</b> faces</span><span>·</span><span><b>25,218</b> vertices</span><span>·</span><span><b>1,312,812</b> B</span><span>·</span><span>1 masked frame: 000.png</span></div>
+  <div class="vbody">
+    <p class="obs">Mantle and a cluster of upward arms are recognisable, with pale grey-brown colour and faint pink banding. Individual arms are fused and thickened by the 256³ grid; the raw mesh is not watertight (8 components, Euler −1, main shell 99.6%). Two degenerate faces were dropped for the web (50,442 → 50,440).</p>
+    <dl class="facts"><div><dt>Output</dt><dd>50,440 faces · 25,218 verts (web GLB)</dd></div><div><dt>GLB size</dt><dd>1.31 MB (1,312,812 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: 000.png (600×600)</dd></div><div><dt>Runtime</dt><dd>176.3 s in-process · 218.5 s wall · 2,664 MB peak RSS</dd></div><div><dt>Hardware</dt><dd>CPU only (GPU unused)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), no texture</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-triposr-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-triposr">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/triposr/fine_octopus.glb</span></div>
+  </div>
+</article></div>
+</section>
+
+<section id="notes">
+  <div class="section-head">
+    <p class="eyebrow">What the comparison shows</p>
+    <h2>Honest scene notes</h2>
+    <p>Observations copied from the worker projects' records; they are qualitative and do not establish geometric accuracy.</p>
+  </div>
+  <div class="notes"><div class="note" style="--accent:#ffd166">
+  <h3><span class="dot" aria-hidden="true"></span>Baseline — Complete, textured reference</h3>
+  <p>51 views: complete textured octopus. Its pose in the shared frame differs from the single-image TripoSR mesh; nothing on this page is aligned.</p>
+</div><div class="note" style="--accent:#7cc4ff">
+  <h3><span class="dot" aria-hidden="true"></span>TripoSR — Recognisable mantle and arm cluster</h3>
+  <p>One 600×600 frame: mantle and upward arms read; individual arms are fused and thickened, raw mesh is not watertight (8 components), colour pale grey-brown with faint pink banding.</p>
+</div><div class="note" style="--accent:#7fd1ae">
+  <h3><span class="dot" aria-hidden="true"></span>DA3-SMALL — Partial, noisy blob</h3>
+  <p>12 pose-free views of 51 (504×504): the masked object cloud yields 139,999 Poisson tris, but reads as an elongated pale lumpy blob without tentacle detail. Input budgets differ sharply (51 vs 1 vs 12 views), so this is a qualitative comparison only.</p>
+</div></div>
+</section>
+
+<section class="tight" id="not-mirrored">
+  <div class="panel">
+    <h3>Also on the standalone sites (not mirrored in this hub)</h3>
+    <ul><li><b>DA3-SMALL — Web point-cloud GLB (not mirrored):</b> 160,000 points · 2,560,944 B — excluded from the hub size budget; on the standalone site. <a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a></li></ul>
+    <p class="small muted">The hub mirrors a representative selection to stay within a ~60 MB repository budget. See <a href="./sources.html">Sources &amp; reproduce</a> for the full command/result records.</p>
+  </div>
+</section>
+<section class="tight" id="facts">
+  <div class="panel">
+    <h3>Scene facts</h3>
+    <ul>
+      <li><b>Baseline web copy:</b> 60,000 faces · 66,880 vertices · 2,929,320 B (2.93 MB) · WebP baseColor 1024×351 (EXT_texture_webp).</li>
+      <li><b>Baseline source:</b> <code>object_display.glb</code> 12,687,280 B · 167,336 faces · 498,045 vertices; built from 51 of 51 views with COLMAP 4.2.1 + dense stereo + Poisson + isolation + texture.</li>
+      <li><b>Baseline origin on this hub:</b> _shared/baseline/fine_octopus.glb; final/stats.json export-only runtime 165.307 s (not comparable).</li>
+      <li><b>Mirrored results on this page:</b> 3 GLB cards — Baseline, DA3-SMALL, TripoSR.</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Scene navigation"><a class="prev" href="./templeRing.html"><small>← Previous scene</small>Temple ring</a><a class="next" href="./bust.html"><small>Next scene →</small>Bust</a></nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Thesis 3D comparison hub · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div class="flinks">
+      <a href="./index.html">Overview</a>
+      <a href="./findings.html">Findings</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./manifest.json">manifest.json</a>
+      <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

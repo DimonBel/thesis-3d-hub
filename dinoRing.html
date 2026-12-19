@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dino ring (dinoRing) — Thesis 3D Hub</title>
+<meta name="description" content="Side-by-side 3D comparison for dinoRing: thesis pipeline baseline and alternative results, with input counts, sizes, runtimes and honest notes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="module" src="./model-viewer.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Thesis 3D Hub home">
+      <span class="brand-mark" aria-hidden="true">3D</span>
+      <span>Thesis 3D Hub <small>photo → isolated 3D object</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary"><a href="./index.html">Overview</a><a href="./findings.html">Findings</a><a href="./sources.html">Sources &amp; reproduce</a><a class="ext" href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub repo</a></nav>
+  </div>
+</header>
+<div class="scenebar"><div class="wrap"><span class="lbl">Scenes</span><a href="./templeRing.html">templeRing</a><a href="./fine-octopus.html">fine_octopus</a><a href="./bust.html">bust</a><a href="./ganesha.html">ganesha</a><a href="./fine-plant.html">fine_plant</a><a href="./fine-dino-skull.html">fine_dino_skull</a><a href="./dinoRing.html" aria-current="page">dinoRing</a></div></div>
+<main id="main">
+<div class="wrap">
+<div class="pagehead">
+  <div class="crumbs"><a href="./index.html">Overview</a> / Scene 07 · dinoRing</div>
+  <p class="eyebrow">Scene 07 · dinoRing</p>
+  <h1>Dino ring</h1>
+  <p class="lead">Dinosaur ring; 48 frames at 640×480. Shared baseline only — no alternative solution was run on this scene.</p>
+  <ul class="chips"><li><b>Baseline:</b> 48 of 48 views · 64,999 faces · 1.95 MB web copy</li><li><b>Viewers:</b> 1 (baseline only)</li><li class="bad">No alternative solution ran on this scene</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer / F-score / PSNR / SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets differ:</b> Baseline: 48 of 48 views + COLMAP 4.2.1 SfM/dense stereo. No alternative result exists for this scene. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+</div>
+
+<section id="baseline">
+  <div class="section-head">
+    <p class="eyebrow">Reference</p>
+    <h2>Thesis pipeline baseline</h2>
+    <p>Web-optimised copy of the existing pipeline's <code>object_display.glb</code> (675,985 faces, 51,371,308 B source → 64,999 faces, 1,953,964 B web copy). Runtime and memory in the pipeline's <code>final/stats.json</code> come from an export-only step and are not comparable with the solvers below.</p>
+  </div>
+  <article class="vcard feature" id="baseline-dinoRing" style="--accent:#ffd166">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline (baseline) <span class="sep">·</span> <span class="vrole">Reference · 48 of 48 views</span></div>
+      <h3>Thesis pipeline baseline — 64,999-face web copy</h3>
+    </div>
+    <span class="pill ok">Reference — complete 360° web copy</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/baseline/dinoRing.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="Multi-view baseline reconstruction of dinoRing, a cream dinosaur ring, in vertex colour"></model-viewer></div>
+  <div class="vmeta"><span><b>64,999</b> faces</span><span>·</span><span><b>32,578</b> vertices</span><span>·</span><span><b>1,953,964</b> B</span><span>·</span><span>48 of 48 views</span></div>
+  <div class="vbody">
+    <p class="obs">Vertex-colour web copy (same atlas-fragmentation reason as templeRing). The shared-assets notes record that a fast UV-preserving simplification to 65k faces turned the cream dino grey and speckled, so the colour bake was used instead.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>64,999 faces · 32,578 verts (web copy)</dd></div><div><dt>GLB size</dt><dd>1.95 MB (1,953,964 B)</dd></div><div><dt>Input</dt><dd>48 of 48 views</dd></div><div><dt>Runtime</dt><dd>n/a (pre-existing output); final stats.json runtime is export-only (375.6 s) — not comparable</dd></div><div><dt>Hardware</dt><dd>pre-existing pipeline output</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), no texture</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#baseline">Baseline provenance</a><span class="spacer"></span><span class="muted mono">assets/baseline/dinoRing.glb</span></div>
+  </div>
+</article>
+</section>
+
+<section id="results">
+  <div class="section-head">
+    <p class="eyebrow">Alternative results</p>
+    <h2>No alternative result for this scene</h2>
+    <p>The shared baseline set includes this scene, so its page is kept for completeness; none of OpenMVS, DA3-SMALL, TripoSR, LingBot-Map or MapAnything was run on dinoRing in this study.</p>
+  </div>
+  
+</section>
+
+<section id="notes">
+  <div class="section-head">
+    <p class="eyebrow">What the comparison shows</p>
+    <h2>Honest scene notes</h2>
+    <p>Observations copied from the worker projects' records; they are qualitative and do not establish geometric accuracy.</p>
+  </div>
+  <div class="notes"><div class="note" style="--accent:#ffd166">
+  <h3><span class="dot" aria-hidden="true"></span>Baseline — Baseline only</h3>
+  <p>48 views: the shared vertex-colour baseline web copy (64,999 faces, 1.95 MB) is shown for completeness. No OpenMVS, DA3, TripoSR, LingBot-Map or MapAnything run exists for this scene in this study.</p>
+</div></div>
+</section>
+
+<section class="tight" id="facts">
+  <div class="panel">
+    <h3>Scene facts</h3>
+    <ul>
+      <li><b>Baseline web copy:</b> 64,999 faces · 32,578 vertices · 1,953,964 B (1.95 MB) · vertex colour (COLOR_0), no texture — baked from source atlas.</li>
+      <li><b>Baseline source:</b> <code>object_display.glb</code> 51,371,308 B · 675,985 faces · 2,027,961 vertices; built from 48 of 48 views with COLMAP 4.2.1 + dense stereo + Poisson + isolation + texture.</li>
+      <li><b>Baseline origin on this hub:</b> _shared/baseline/dinoRing.glb; final/stats.json export-only runtime 375.642 s (not comparable).</li>
+      <li><b>Mirrored results on this page:</b> 1 GLB card — Baseline.</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Scene navigation"><a class="prev" href="./fine-dino-skull.html"><small>← Previous scene</small>Fine dino skull</a><a class="next" href="./findings.html"><small>Next →</small>Findings &amp; limitations</a></nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Thesis 3D comparison hub · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div class="flinks">
+      <a href="./index.html">Overview</a>
+      <a href="./findings.html">Findings</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./manifest.json">manifest.json</a>
+      <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

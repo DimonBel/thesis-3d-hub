@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bust (bust) — Thesis 3D Hub</title>
+<meta name="description" content="Side-by-side 3D comparison for bust: thesis pipeline baseline and alternative results, with input counts, sizes, runtimes and honest notes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="module" src="./model-viewer.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Thesis 3D Hub home">
+      <span class="brand-mark" aria-hidden="true">3D</span>
+      <span>Thesis 3D Hub <small>photo → isolated 3D object</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary"><a href="./index.html">Overview</a><a href="./findings.html">Findings</a><a href="./sources.html">Sources &amp; reproduce</a><a class="ext" href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub repo</a></nav>
+  </div>
+</header>
+<div class="scenebar"><div class="wrap"><span class="lbl">Scenes</span><a href="./templeRing.html">templeRing</a><a href="./fine-octopus.html">fine_octopus</a><a href="./bust.html" aria-current="page">bust</a><a href="./ganesha.html">ganesha</a><a href="./fine-plant.html">fine_plant</a><a href="./fine-dino-skull.html">fine_dino_skull</a><a href="./dinoRing.html">dinoRing</a></div></div>
+<main id="main">
+<div class="wrap">
+<div class="pagehead">
+  <div class="crumbs"><a href="./index.html">Overview</a> / Scene 03 · bust</div>
+  <p class="eyebrow">Scene 03 · bust</p>
+  <h1>Bust</h1>
+  <p class="lead">Sculpted bust; 52 photos of which 47 were used, 1504×2256 source frames.</p>
+  <ul class="chips"><li><b>Baseline:</b> 47 of 52 photos · 60,000 faces · 2.18 MB web copy</li><li><b>Viewers:</b> 2 (baseline + 1 alternative cards)</li><li><b>Solutions with a viewer:</b> TripoSR</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer / F-score / PSNR / SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets differ:</b> Baseline: 47 of 52 photos + COLMAP 4.2.1 SfM/dense stereo. Alternatives on this page: TripoSR — 1 masked frame: 21.jpg (1504×2256). Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+</div>
+
+<section id="baseline">
+  <div class="section-head">
+    <p class="eyebrow">Reference</p>
+    <h2>Thesis pipeline baseline</h2>
+    <p>Web-optimised copy of the existing pipeline's <code>object_display.glb</code> (160,784 faces, 14,771,624 B source → 60,000 faces, 2,182,604 B web copy). Runtime and memory in the pipeline's <code>final/stats.json</code> come from an export-only step and are not comparable with the solvers below.</p>
+  </div>
+  <article class="vcard feature" id="baseline-bust" style="--accent:#ffd166">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline (baseline) <span class="sep">·</span> <span class="vrole">Reference · 47 of 52 photos</span></div>
+      <h3>Thesis pipeline baseline — 60,000-face web copy</h3>
+    </div>
+    <span class="pill ok">Reference — complete 360° web copy</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/baseline/bust.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="Multi-view baseline reconstruction of bust, a textured sculpted bust with dark hair"></model-viewer></div>
+  <div class="vmeta"><span><b>60,000</b> faces</span><span>·</span><span><b>54,537</b> vertices</span><span>·</span><span><b>2,182,604</b> B</span><span>·</span><span>47 of 52 photos</span></div>
+  <div class="vbody">
+    <p class="obs">Complete textured bust with dark hair and sharper facial features — the direct contrast to the TripoSR card, whose hair comes out pale and whose back of head is skin-toned.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>60,000 faces · 54,537 verts (web copy)</dd></div><div><dt>GLB size</dt><dd>2.18 MB (2,182,604 B)</dd></div><div><dt>Input</dt><dd>47 of 52 photos</dd></div><div><dt>Runtime</dt><dd>n/a (pre-existing output); final stats.json runtime is export-only (459.1 s) — not comparable</dd></div><div><dt>Hardware</dt><dd>pre-existing pipeline output</dd></div><div><dt>Encoding</dt><dd>texture, WebP baseColor 1024×354</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#baseline">Baseline provenance</a><span class="spacer"></span><span class="muted mono">assets/baseline/bust.glb</span></div>
+  </div>
+</article>
+</section>
+
+<section id="results">
+  <div class="section-head">
+    <p class="eyebrow">Alternative results</p>
+    <h2>Viewer cards</h2>
+    <p>Each card lists the solution, its input budget, output size, runtime and hardware, followed by the measured size and face/point count.</p>
+  </div>
+  <div class="cards"><article class="vcard" id="triposr-bust" style="--accent:#7cc4ff">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>TripoSR <span class="sep">·</span> <span class="vrole">Single-image generative run</span></div>
+      <h3>TripoSR · single masked frame → vertex-colour mesh</h3>
+    </div>
+    <span class="pill info">OK · 1 image (generative)</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/triposr/bust.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="TripoSR single-image mesh of the bust, upright face and shoulders with pale hair"></model-viewer></div>
+  <div class="vmeta"><span><b>60,000</b> faces</span><span>·</span><span><b>30,022</b> vertices</span><span>·</span><span><b>1,562,048</b> B</span><span>·</span><span>1 masked frame: 21.jpg</span></div>
+  <div class="vbody">
+    <p class="obs">Face, neck and polo-shirt shoulders read clearly and upright at the right proportions (frame 21.jpg chosen because frame 0 shows the back of the head). Hair comes out pale grey/blue-white instead of dark, the back of the head is skin-toned and features are blurred. Raw mesh 139,196 faces in 13 components (main shell 94.9%), decimated to 60,000 for the web.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>60,000 faces · 30,022 verts (web GLB)</dd></div><div><dt>GLB size</dt><dd>1.56 MB (1,562,048 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: 21.jpg (1504×2256)</dd></div><div><dt>Runtime</dt><dd>322.1 s in-process · 383.0 s wall · 3,700 MB peak RSS</dd></div><div><dt>Hardware</dt><dd>CPU only (GPU unused)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), no texture</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-triposr-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-triposr">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/triposr/bust.glb</span></div>
+  </div>
+</article></div>
+</section>
+
+<section id="notes">
+  <div class="section-head">
+    <p class="eyebrow">What the comparison shows</p>
+    <h2>Honest scene notes</h2>
+    <p>Observations copied from the worker projects' records; they are qualitative and do not establish geometric accuracy.</p>
+  </div>
+  <div class="notes"><div class="note" style="--accent:#ffd166">
+  <h3><span class="dot" aria-hidden="true"></span>Baseline — Complete, textured reference</h3>
+  <p>47 of 52 photos: complete textured bust that keeps dark hair and sharper facial features.</p>
+</div><div class="note" style="--accent:#7cc4ff">
+  <h3><span class="dot" aria-hidden="true"></span>TripoSR — Face reads, colour drifts</h3>
+  <p>One 1504×2256 frame (21.jpg, not the first file which shows the back of the head): face, neck and polo-shirt shoulders read clearly and upright; hair is pale grey/blue-white, the back of the head is skin-toned and features are blurred; 13 raw components.</p>
+</div></div>
+</section>
+
+<section class="tight" id="facts">
+  <div class="panel">
+    <h3>Scene facts</h3>
+    <ul>
+      <li><b>Baseline web copy:</b> 60,000 faces · 54,537 vertices · 2,182,604 B (2.18 MB) · WebP baseColor 1024×354 (EXT_texture_webp).</li>
+      <li><b>Baseline source:</b> <code>object_display.glb</code> 14,771,624 B · 160,784 faces · 480,668 vertices; built from 47 of 52 photos with COLMAP 4.2.1 + dense stereo + Poisson + isolation + texture.</li>
+      <li><b>Baseline origin on this hub:</b> _shared/baseline/bust.glb; final/stats.json export-only runtime 459.129 s (not comparable).</li>
+      <li><b>Mirrored results on this page:</b> 2 GLB cards — Baseline, TripoSR.</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Scene navigation"><a class="prev" href="./fine-octopus.html"><small>← Previous scene</small>Fine octopus</a><a class="next" href="./ganesha.html"><small>Next scene →</small>Ganesha</a></nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Thesis 3D comparison hub · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div class="flinks">
+      <a href="./index.html">Overview</a>
+      <a href="./findings.html">Findings</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./manifest.json">manifest.json</a>
+      <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

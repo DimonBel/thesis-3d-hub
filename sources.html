@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources &amp; reproduce — Thesis 3D Hub</title>
+<meta name="description" content="Reproduce and source record for the thesis 3D comparison hub: standalone sites, repositories, upstream links, local environments and baseline provenance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="module" src="./model-viewer.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Thesis 3D Hub home">
+      <span class="brand-mark" aria-hidden="true">3D</span>
+      <span>Thesis 3D Hub <small>photo → isolated 3D object</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary"><a href="./index.html">Overview</a><a href="./findings.html">Findings</a><a href="./sources.html" aria-current="page">Sources &amp; reproduce</a><a class="ext" href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub repo</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<div class="pagehead">
+  <div class="crumbs"><a href="./index.html">Overview</a> / Sources &amp; reproduce</div>
+  <p class="eyebrow">Reproduce · sources · provenance</p>
+  <h1>Where every number, mesh and link comes from</h1>
+  <p class="lead">All inference ran locally on the author's machine (Windows 10, Intel Core i3-10100 4c/8t, 16 GB RAM, NVIDIA GTX 1650 SUPER 4 GB) in December 2026; nothing was uploaded to a cloud service. Input photographs and masks are not published — only derived meshes, point clouds, logs and measured records.</p>
+  <div class="banner teal" role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>No external CDN, no telemetry</h2><p>The page uses only relative paths and the unmodified bundled Google model-viewer 0.8.2 (<code>model-viewer.min.js</code>, 955,556 B, copied from <code>showcase/_shared</code>). Every external link below is an upstream project reference copied from the worker records; links were checked for HTTP 200 on 2026-12-19, with the single noted exception kept for provenance only.</p></div></div>
+</div>
+
+<section id="baseline">
+  <div class="section-head">
+    <p class="eyebrow">Baseline</p>
+    <h2>Thesis pipeline outputs and shared baseline copies</h2>
+  </div>
+  <div class="panel">
+    <p>The existing thesis pipeline (<code>obj3d-agents</code>, backend <code>photogrammetry_isolated</code>) turns a folder of photos plus one target object into one isolated, textured 3D object: COLMAP 4.2.1 SfM and dense stereo, Poisson meshing, mask/visibility isolation and texture baking, exported as <code>output/scenes/&lt;scene&gt;/final/object_display.glb</code>. Its read-only outputs were not modified or re-run for this hub.</p>
+    <ul>
+      <li><b>templeRing</b> (47 views): source 61,913,056 B / 819,427 faces → web copy 1,952,752 B / 64,979 faces / 32,551 verts, vertex-colour bake (no texture). <code>final/stats.json</code> export-only runtime 374.447 s (not comparable).</li>
+      <li><b>bust</b> (47 of 52 photos): source 14,771,624 B / 160,784 faces → web copy 2,182,604 B / 60,000 faces / 54,537 verts, WebP baseColor 1024×354. Export-only manifest 459.129 s.</li>
+      <li><b>ganesha</b> (55 views): source 25,226,172 B / 342,530 faces → web copy 3,096,844 B / 59,996 faces / 70,850 verts, WebP baseColor 1024×303. Export-only manifest 305.741 s.</li>
+      <li><b>fine_octopus</b> (51 views): source 12,687,280 B / 167,336 faces → web copy 2,929,320 B / 60,000 faces / 66,880 verts, WebP baseColor 1024×351. Export-only manifest 165.307 s.</li>
+      <li><b>fine_plant</b> (45 views): source 4,393,288 B / 45,122 faces → web copy 1,683,068 B / 45,122 faces / 40,608 verts (not decimated), WebP baseColor 1024×382. Export-only manifest 191.161 s.</li>
+      <li><b>fine_dino_skull</b> (66 views): source 65,428,024 B / 866,016 faces → web copy 9,574,656 B / 154,302 faces / 236,720 verts, WebP baseColor 1024×347. Built locally with <code>showcase/_shared/_tooling/build_glb.mjs</code> (target 60k, error tolerance 0.002, simplification stopped at 154,302 faces); source for this hub is <code>showcase/triposr/site/baseline/fine_dino_skull.glb</code>. Export-only manifest 353.306 s.</li>
+      <li><b>dinoRing</b> (48 views): source 51,371,308 B / 675,985 faces → web copy 1,953,964 B / 64,999 faces / 32,578 verts, vertex-colour bake (no texture). Export-only manifest 375.642 s.</li>
+    </ul>
+    <p class="small muted">Sources: <code>showcase/_shared/baseline/baseline.json</code> and <code>baseline/&lt;scene&gt;.glb</code> (six scenes), <code>showcase/triposr/site/baseline/fine_dino_skull.glb</code> (one scene), and the read-only <code>obj3d-agents/output/scenes/&lt;scene&gt;/final/stats.json</code> for view counts and export-only runtimes. Web copies are plain glTF 2.0 binary, no Draco/meshopt/KTX2; the two vertex-colour files were baked because the source atlases fragment into per-corner patches.</p>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="section-head">
+    <p class="eyebrow">Solutions</p>
+    <h2>Standalone sites, repositories and upstream sources</h2>
+    <p>Each card is the reproduce/source record for one solution. The standalone site is the authoritative record (commands, logs, extended results); the hub only mirrors selected GLBs.</p>
+  </div>
+  <div class="src-grid">
+
+  <article class="src" id="src-openmvs" style="--accent:#ff9a72">
+    <h3>OpenMVS v2.4.0</h3>
+    <p class="tagline">Classical MVS upgrade path on COLMAP poses · templeRing · AGPL-3.0</p>
+    <div class="linkrow"><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-openmvs-showcase" target="_blank" rel="noopener">Repo ↗</a></div>
+    <h4>Upstream sources</h4>
+    <ul>
+      <li><a href="https://github.com/cdcseacave/openMVS" target="_blank" rel="noopener">github.com/cdcseacave/openMVS</a> · <a href="https://github.com/cdcseacave/openMVS/wiki" target="_blank" rel="noopener">wiki</a> · <a href="https://github.com/cdcseacave/openMVS/wiki/Modules" target="_blank" rel="noopener">Modules</a> · <a href="https://github.com/cdcseacave/openMVS/wiki/Usage" target="_blank" rel="noopener">Usage</a></li>
+      <li>Prebuilt binary: <a href="https://github.com/cdcseacave/openMVS/releases/tag/v2.4.0" target="_blank" rel="noopener">v2.4.0 release</a>, <code>OpenMVS_Windows_x64.zip</code> (non-CUDA), 22,363,227 B, SHA-256 <code>0c31660c…b2167</code>, build date 20 Jan 2026.</li>
+    </ul>
+    <h4>Local run</h4>
+    <ul>
+      <li>Windows 10 · i3-10100 · 15.8 GB RAM reported · GTX 1650 SUPER 4 GB unused · no CUDA toolkit. Prebuilt binaries only (no rebuild from source).</li>
+      <li>Input: thesis templeRing <code>images/templeR0001..0047.png</code> + COLMAP 4.2.1 sparse model (camera rewritten OPENCV→PINHOLE, zero distortion) + existing SAM2 masks.</li>
+      <li>Reproduce: run <code>scripts/make_pinhole.py</code>, then InterfaceCOLMAP → DensifyPointCloud → ReconstructMesh → RefineMesh → TextureMesh (full command list and 14 texture experiments in the standalone README / <code>results.json</code>).</li>
+    </ul>
+  </article>
+
+  <article class="src" id="src-da3" style="--accent:#7fd1ae">
+    <h3>Depth Anything 3 (DA3-SMALL)</h3>
+    <p class="tagline">Any-view depth + camera transformer · templeRing + fine_octopus · Apache-2.0</p>
+    <div class="linkrow"><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">Repo ↗</a></div>
+    <h4>Upstream sources</h4>
+    <ul>
+      <li>Code: <a href="https://github.com/ByteDance-Seed/Depth-Anything-3" target="_blank" rel="noopener">github.com/ByteDance-Seed/Depth-Anything-3</a> @ <code>3d835ec1a5802d64a8b8b15f817a1ab54809bfe4</code></li>
+      <li>Weights: <a href="https://huggingface.co/depth-anything/DA3-SMALL" target="_blank" rel="noopener">huggingface.co/depth-anything/DA3-SMALL</a> @ revision <code>e08cab65ca0ec38e7826075418411ab90cab4da3</code> (34,299,463 parameters, 137 MB <code>model.safetensors</code>). Larger <a href="https://huggingface.co/depth-anything/DA3-BASE" target="_blank" rel="noopener">DA3-BASE</a> not downloaded.</li>
+      <li>Paper: <a href="https://arxiv.org/abs/2511.10647" target="_blank" rel="noopener">arXiv:2511.10647</a> · Project page: <a href="https://depth-anything-3.github.io" target="_blank" rel="noopener">depth-anything-3.github.io</a> · Demo: <a href="https://huggingface.co/spaces/depth-anything/Depth-Anything-3" target="_blank" rel="noopener">HF Space</a></li>
+    </ul>
+    <h4>Local run</h4>
+    <ul>
+      <li>Own venv, Python 3.12.10, torch 2.9.1+cpu, numpy 1.26.4, open3d 0.20.0, pycolmap 4.2.1, trimesh 5.2.5. CPU only (GPU had ~0.5 GB free).</li>
+      <li>5 runs recorded: templeRing 16-view azimuth-even (primary, published), templeRing 12-view azimuth-even, templeRing 12-view index-even pilot, fine_octopus 12-view azimuth-even, templeRing 16-view pose-conditioned with COLMAP poses + K (published on the standalone site as points only).</li>
+      <li>Commands: <code>select_views.py</code> → <code>run_da3.py --device cpu --res 504</code> → <code>postprocess.py --poisson</code>; full commands in the standalone README and <code>results.json</code>.</li>
+    </ul>
+  </article>
+
+  <article class="src" id="src-triposr" style="--accent:#7cc4ff">
+    <h3>TripoSR</h3>
+    <p class="tagline">Single-image generative reconstruction · 6 scenes × 1 frame · MIT license (code and weights)</p>
+    <div class="linkrow"><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-triposr-showcase" target="_blank" rel="noopener">Repo ↗</a></div>
+    <h4>Upstream sources</h4>
+    <ul>
+      <li>Code: <a href="https://github.com/VAST-AI-Research/TripoSR" target="_blank" rel="noopener">github.com/VAST-AI-Research/TripoSR</a> @ commit <code>107cefdc244c39106fa830359024f6a2f1c78871</code> (unmodified under <code>repo/</code>)</li>
+      <li>Weights: <a href="https://huggingface.co/stabilityai/TripoSR" target="_blank" rel="noopener">huggingface.co/stabilityai/TripoSR</a> @ revision <code>5b521936b01fbe1890f6f9baed0254ab6351c04a</code> (<code>model.ckpt</code> 1,677,246,742 B, SHA-256 <code>429e2c6b…70ee</code>)</li>
+      <li>Paper: <a href="https://arxiv.org/abs/2403.02151" target="_blank" rel="noopener">arXiv:2403.02151</a> · Project page: <a href="https://www.tripo3d.ai/research/triposr" target="_blank" rel="noopener">tripo3d.ai/research/triposr</a> · Announcement: <a href="https://stability.ai/news/triposr-3d-generation" target="_blank" rel="noopener">stability.ai</a></li>
+    </ul>
+    <h4>Local run</h4>
+    <ul>
+      <li>Own venv, Python 3.12.10, torch 2.16.0+cpu, transformers 4.46.3, huggingface-hub 0.26.2, trimesh 5.2.5, fast_simplification 0.2.0, scikit-image 0.26.0. CPU only (4 GB VRAM is below the ≈6 GB stated default requirement).</li>
+      <li>Shims: <code>shims/torchmcubes.py</code> (skimage marching cubes on the same 256³ grid, gradient descent) and <code>shims/rembg.py</code> (unused; inputs come from existing SAM2 masks via <code>prep_input.py</code>).</li>
+      <li>Commands: <code>prep_input.py &lt;scene&gt; &lt;frame&gt;</code> → <code>run_triposr.py</code> (<code>run_all.ps1</code> for all six) → <code>optimize_web.py</code> → <code>build_results.py</code> → <code>build_site.py</code>. Frame inputs: templeRing <code>templeR0001.png</code>, bust <code>21.jpg</code>, ganesha <code>IMG_20230210_154338….jpg</code>, fine_octopus/fine_plant/fine_dino_skull <code>000.png</code>.</li>
+    </ul>
+  </article>
+
+  <article class="src" id="src-lingbot" style="--accent:#c7a2ff">
+    <h3>LingBot-Map (fp16)</h3>
+    <p class="tagline">Streaming feed-forward 3D reconstruction transformer · templeRing · Apache-2.0</p>
+    <div class="linkrow"><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-lingbot-map" target="_blank" rel="noopener">Repo ↗</a></div>
+    <h4>Upstream sources</h4>
+    <ul>
+      <li>Code: <a href="https://github.com/Robbyant/lingbot-map" target="_blank" rel="noopener">github.com/Robbyant/lingbot-map</a> @ snapshot <code>238d9d73725a60b38de36b305494a8464f73dbb6</code> (2026-12-10, fetched as codeload zip after git clone failed)</li>
+      <li>Checkpoint used: <a href="https://huggingface.co/fastforks/lingbot-map-fp16" target="_blank" rel="noopener">huggingface.co/fastforks/lingbot-map-fp16</a> @ revision <code>3fa1caeb3f5b9b29702a7bedf1a14316db98940b</code> (<code>lingbot-map-fp16.safetensors</code> 2,753,462,312 B, SHA-256 <code>b80d4d11…4ddd75</code>; fp16 rounding, no retraining)</li>
+      <li>Base model: <a href="https://huggingface.co/robbyant/lingbot-map" target="_blank" rel="noopener">huggingface.co/robbyant/lingbot-map</a> (fp32 <code>lingbot-map.pt</code> 4,632,303,465 B not downloaded) · Paper: <a href="https://arxiv.org/abs/2604.14141" target="_blank" rel="noopener">arXiv:2604.14141</a> · Project page: <a href="https://technology.robbyant.com/lingbot-map" target="_blank" rel="noopener">technology.robbyant.com/lingbot-map</a></li>
+      <li>Inspected, not used: <a href="https://github.com/ureeey/lingbot-map-rtx4060-8g/commit/eeee84a89cc97c1e39b736b46df4ee315275700b" target="_blank" rel="noopener">low-VRAM fork commit eeee84a</a> · <a href="https://github.com/Asher-1/lingbot-map-ggml" target="_blank" rel="noopener">lingbot-map-ggml</a> (no C++ toolchain on this machine)</li>
+    </ul>
+    <h4>Local run</h4>
+    <ul>
+      <li>Python 3.12.10 + torch 2.9.1+cu126 reused read-only from the thesis venv; extra deps installed into the project (<code>pydeps/</code>: einops 0.8.2, requests 2.34.2). Windows 10 · i3-10100 · 16 GB RAM · GTX 1650 SUPER 4 GB.</li>
+      <li>Load changes for 4 GB: meta-device build + <code>assign=True</code>, recomputed RoPE frequency table, fp32 heads, SDPA instead of FlashInfer, <code>num_scale_frames=2</code>, <code>camera_num_iterations=1</code>, <code>keyframe_interval=1</code> (6 frames) or 2 (12 frames), <code>kv_window=64</code>.</li>
+      <li>Commands: <code>run_lingbot.py --frames 6 … --out work/t6_518</code> → <code>export_pc.py --conf 1.5</code> → <code>camera_basis.py</code> → <code>build_glb.py</code>; 12-frame evidence: <code>--frames 12 --keyframe-interval 2</code> → <code>export_pc.py --conf 1.0</code>.</li>
+    </ul>
+  </article>
+
+  <article class="src" id="src-mapanything" style="--accent:#f2a33a">
+    <h3>Meta MapAnything (apache)</h3>
+    <p class="tagline">Image-only feed-forward multi-view geometry · templeRing · Apache-2.0</p>
+    <div class="linkrow"><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">Repo ↗</a></div>
+    <h4>Upstream sources</h4>
+    <ul>
+      <li>Code: <a href="https://github.com/facebookresearch/map-anything" target="_blank" rel="noopener">github.com/facebookresearch/map-anything</a> @ commit <code>b9e220cd778b8559e8a868a553bc6890e684ae94</code> (package 1.1.4, editable install, unmodified)</li>
+      <li>Weights: <a href="https://huggingface.co/facebook/map-anything-apache" target="_blank" rel="noopener">huggingface.co/facebook/map-anything-apache</a> @ revision <code>00f9c245bbcb60522d1ed7f9e9d88462c6e3f38a</code> (<code>model.safetensors</code> 4,914,062,480 B, F32, SHA-256 <code>fa06c0fd…5201</code>; 1,261.87 M parameters)</li>
+      <li>Other variant <a href="https://huggingface.co/facebook/map-anything" target="_blank" rel="noopener">facebook/map-anything</a> (CC-BY-NC 4.0) not used · Paper: <a href="https://arxiv.org/abs/2509.13414" target="_blank" rel="noopener">arXiv:2509.13414</a> · Project page: <a href="https://map-anything.github.io/" target="_blank" rel="noopener">map-anything.github.io</a> · Demo: <a href="https://huggingface.co/spaces/facebook/map-anything" target="_blank" rel="noopener">HF Space</a></li>
+    </ul>
+    <h4>Local run</h4>
+    <ul>
+      <li>Own venv, Python 3.12.10, torch 2.9.1+cu126, torchvision 0.24.1+cu126, timm 1.0.32, trimesh 5.2.5, rerun-sdk 0.46.1, mapanything 1.1.4; <code>XFORMERS_DISABLED=1</code>, SDPA/eager paths. Windows 10 · i3-10100 · 16 GB RAM · GTX 1650 SUPER 4 GB.</li>
+      <li>Working configuration: meta-device load with 568 keys kept fp16 (DINOv2 encoder, info-sharing, scale token) and 168 keys fp32 (geometric encoders, heads); two in-memory dtype/intrinsics patches; <code>--fp32-heads</code>, masked inputs, image-only.</li>
+      <li>Commands: <code>scripts/run_inference.py --scene templeRing --indices 0,12 --res 518 --inputs masked --fp32-heads --tag templeRing_2v518_hybrid_h32</code> (→ <code>postprocess_from_raw.py</code> after the PNG-save bug) · 4-view runs with <code>--indices 0,4,8,12</code> and <code>--indices 0,12,24,36 --res 392</code> · <code>export_glb.py</code> · <code>build_results.py</code>. Failed attempts A–D and their logs are archived on the standalone site.</li>
+    </ul>
+  </article>
+
+  </div>
+</section>
+
+<section id="hub">
+  <div class="section-head">
+    <p class="eyebrow">This hub</p>
+    <h2>How the comparison hub was built</h2>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <h3>Construction</h3>
+      <ul>
+        <li><b>No re-measurement.</b> Every number on these pages is copied from the worker projects' <code>results.json</code> / <code>README.md</code> and the shared baseline's <code>baseline.json</code>; the hub only copies GLBs, checks their byte sizes and SHA-256, and renders the pages.</li>
+        <li><b>Mirrored selection:</b> 21 GLBs (57.74 MB) — 7 baselines, 2 OpenMVS, 2 DA3 Poisson meshes, 6 TripoSR, 2 LingBot-Map, 2 MapAnything. Not mirrored (kept on the standalone sites): OpenMVS unmasked ablation, DA3 point-cloud GLBs, MapAnything 90°-spaced 4-view GLB — listed under <code>not_mirrored</code> in <code>manifest.json</code>.</li>
+        <li><b>Viewer:</b> Google model-viewer 0.8.2, unmodified bundled copy (955,556 B) from <code>_shared/model-viewer.min.js</code>; each card sets <code>src</code>, <code>camera-controls</code>, <code>touch-action="pan-y"</code>, <code>interaction-prompt="none"</code>, <code>shadow-intensity="0"</code>, <code>exposure</code>, <code>environment-image="neutral"</code> and <code>alt</code>, plus per-asset <code>camera-orbit</code> / <code>field-of-view</code> where the source showcase used one.</li>
+        <li><b>Manifest:</b> <a href="./manifest.json">manifest.json</a> (also at the hub root) records scene, solution, source path, hub asset path, bytes, SHA-256, faces/points, input count, runtime, hardware and status for every mirrored result, plus the <code>not_mirrored</code> list.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Verification</h3>
+      <ul>
+        <li>Every asset byte size is asserted against the source file and the manifest; files are copied unmodified (no re-encoding).</li>
+        <li>Local render check and post-deploy render checks use <code>_shared/screenshot.mjs</code> (headless Edge + SwiftShader) and wait for every <code>&lt;model-viewer&gt;</code> to report <code>loaded</code>.</li>
+        <li>After publishing, the index, all linked pages, <code>manifest.json</code>, <code>model-viewer.min.js</code> and every mirrored GLB are polled until HTTP 200 with matching byte sizes.</li>
+        <li>The hub repository is <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">github.com/DimonBel/thesis-3d-hub</a>, published with GitHub Pages from branch <code>main</code>, path <code>/</code> at <a href="https://dimonbel.github.io/thesis-3d-hub/">https://dimonbel.github.io/thesis-3d-hub/</a>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="github-box"><pre># rebuild the hub on the author's machine (Python 3.12, no third-party packages)
+py -3.12 build\build_hub.py
+
+# publish from site\
+git init &amp;&amp; git branch -M main &amp;&amp; git add -A
+git -c user.email=duma@example.com -c user.name=Duma commit -m "Thesis 3D comparison hub"
+gh repo create DimonBel/thesis-3d-hub --public --source . --push
+gh api -X POST repos/DimonBel/thesis-3d-hub/pages -f "source[branch]=main" -f "source[path]=/"</pre></div>
+</section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Thesis 3D comparison hub · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div class="flinks">
+      <a href="./index.html">Overview</a>
+      <a href="./findings.html">Findings</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./manifest.json">manifest.json</a>
+      <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

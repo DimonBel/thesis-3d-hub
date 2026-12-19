@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings &amp; limitations — Thesis 3D Hub</title>
+<meta name="description" content="Per-solution findings, limitations, measured numbers and coverage matrix for the thesis 3D comparison hub.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="module" src="./model-viewer.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Thesis 3D Hub home">
+      <span class="brand-mark" aria-hidden="true">3D</span>
+      <span>Thesis 3D Hub <small>photo → isolated 3D object</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary"><a href="./index.html">Overview</a><a href="./findings.html" aria-current="page">Findings</a><a href="./sources.html">Sources &amp; reproduce</a><a class="ext" href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub repo</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<div class="pagehead">
+  <div class="crumbs"><a href="./index.html">Overview</a> / Findings &amp; limitations</div>
+  <p class="eyebrow">Findings · limitations · coverage</p>
+  <h1>What worked, what did not, and what cannot be claimed</h1>
+  <p class="lead">Per-solution findings copied from the worker projects' measured records. Visual notes are observations, not accuracy measurements; runtimes were taken on a shared machine and are not a controlled benchmark.</p>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Comparisons are qualitative</h2><p>Input budgets differ: baseline 45–66 frames, OpenMVS 47 views + masks, DA3 12–16 views, TripoSR 1 frame, LingBot-Map 6 frames, MapAnything 2–4 views. Hardware paths differ too (CPU vs GPU, fp16/fp32). No ground truth, no Chamfer/F-score/PSNR/SSIM, no shared alignment or metric scale.</p></div></div>
+</div>
+
+<section id="budget">
+  <div class="section-head">
+    <p class="eyebrow">Input budgets &amp; measured cost</p>
+    <h2>Not a like-for-like race</h2>
+    <p>Each row states what the method consumed and what it cost. "Runtime" is whatever the worker measured: MVS chain wall-clock (OpenMVS), in-process inference (DA3 / TripoSR / LingBot-Map / MapAnything), and may or may not include model load; the baseline metadata is export-only and not comparable.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="fixed budget">
+      <colgroup><col style="width:12%"><col style="width:21%"><col style="width:29%"><col style="width:12%"><col style="width:26%"></colgroup>
+      <thead><tr><th>Solution</th><th>Input budget</th><th>Measured runtime &amp; memory</th><th>Device used</th><th>Outcome in one line</th></tr></thead>
+      <tbody><tr><td><b>Thesis pipeline baseline</b></td><td>45–66 frames of the object (templeRing 47, fine_octopus 51, bust 47 of 52 photos, ganesha 55, fine_plant 45, fine_dino_skull 66, dinoRing 48)</td><td>COLMAP 4.2.1 SfM + dense stereo + Poisson + isolation + texture, upstream (pre-existing)</td><td>GTX 1650 SUPER 4 GB (pre-existing)</td><td>Complete textured meshes (web copies 45k–154k faces)</td></tr><tr><td><b>OpenMVS v2.4.0</b></td><td>47 of 47 views + SAM2 masks (and unmasked ablation)</td><td>Full MVS chain on CPU; 846.6 s masked / 847.1 s unmasked; 560.0 / 568.8 MB peak WS</td><td>CPU-only (GPU unused)</td><td>Masked geometry recognisable; texture output corrupted</td></tr><tr><td><b>DA3-SMALL</b></td><td>12–16 views of 47/51 at 504 px, pose-free</td><td>CPU; templeRing 16v 263.1 s inference+export + 293.5 s Poisson, 1,141.6 MB peak RSS; fine_octopus 12v 243.4 s + 110.6 s, 1,972.5 MB</td><td>CPU-only</td><td>Partial noisy point clouds; lumpy post-hoc Poisson meshes</td></tr><tr><td><b>TripoSR</b></td><td>1 masked frame per scene</td><td>CPU; 115.0–322.1 s in-process (153.3–383.0 s wall); 2,664–3,700 MB peak RSS</td><td>CPU-only (4 GB card below ≈6 GB stated need)</td><td>All 6 scenes; coarse, plausible, partly wrong sides/colour</td></tr><tr><td><b>LingBot-Map (fp16)</b></td><td>6 frames (primary) / 12 frames (evidence), 518×392</td><td>GPU; 90.8 s inference (157.5 s process) for 6 frames; 211.6 s (284.1 s) for 12; 4,072.9 MB peak allocated VRAM, 4,860 MB reserved (WDDM spill)</td><td>GTX 1650 SUPER 4 GB</td><td>Partial 219,510-point facade cloud; 12-frame confidence collapse</td></tr><tr><td><b>MapAnything (apache)</b></td><td>2 masked views @ 518×392 (primary) or 4 @ 392×294, no cameras</td><td>GPU; 2v: 33.8 s inference, 174.7 s total, 6,905 MB peak WS, 3,240 MiB VRAM reserved; 4v: 22.6–41.8 s inference, 100.8–136.9 s total, 7,492 / 5,339 MB peak WS</td><td>GTX 1650 SUPER 4 GB (hybrid fp16/fp32)</td><td>2v one-sided preview; 4v stacked sheets or 4 disconnected shells</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="section-head">
+    <p class="eyebrow">Per solution</p>
+    <h2>Findings &amp; limitations table</h2>
+  </div>
+  <div class="table-wrap">
+    <table class="fixed findings">
+      <colgroup><col style="width:12%"><col style="width:20%"><col style="width:30%"><col style="width:22%"><col style="width:16%"></colgroup>
+      <thead><tr><th>Solution</th><th>What worked</th><th>What didn't / limitations</th><th>Measured numbers</th><th>Honest outcome</th></tr></thead>
+      <tbody><tr>
+<td><span class="tag" style="--accent:#ffd166"><span class="dot"></span>Baseline</span><span class="cell-note">Thesis pipeline (baseline)</span></td>
+<td>Complete 360° reconstructions for all 7 shared scenes; 4 scenes carry WebP baseColor atlases; objects are recognisable and evenly coloured.</td>
+<td>No ground-truth accuracy metric was computed. final/stats.json runtime and memory are export-only builds and are not comparable with solver runs. templeRing and dinoRing web copies are vertex-colour bakes (high-frequency texture detail smoothed). fine_dino_skull web copy is 154,302 faces / 9.57 MB (built locally with the shared tooling).</td>
+<td>Inputs 45–66 views (templeRing 47). Web copies: 45,122–154,302 faces, 1.68–9.57 MB. Source meshes: 45,122–866,016 faces.</td>
+<td><b>Reference target for comparison, not a benchmark.</b></td>
+</tr><tr>
+<td><span class="tag" style="--accent:#ff9a72"><span class="dot"></span>OpenMVS</span><span class="cell-note">OpenMVS v2.4.0</span></td>
+<td>Full CPU chain exits 0 on templeRing; masked geometry recognisable and extents close to the baseline (proxy only); masks remove background shell; 20,213-face GLB at 716 KB.</td>
+<td>TextureMesh output corrupted in every variant tried (default, heuristic/size/thread/format experiments, CUDA prebuilt, v2.3.0 crash); root cause unresolved — no rebuild from source attempted. Needs COLMAP poses rewritten OPENCV→PINHOLE (exact, zero distortion). Only templeRing ran; bust not started. 10% / 9% of depth samples fused (masked / unmasked).</td>
+<td>47 views + masks. Masked: 20,213 faces, 13,760 GLB verts, 716,468 B, 846.6 s MVS chain, 560.0 MB peak WS. Unmasked: 36,699 faces, 1,090,944 B, 847.1 s, 568.8 MB. Web baseline extents 0.943×0.679×0.538 vs masked 0.911×0.672×0.530.</td>
+<td><b>Geometry yes, texture no — not showcase-quality; shown as produced with a separate clay geometry view.</b></td>
+</tr><tr>
+<td><span class="tag" style="--accent:#7fd1ae"><span class="dot"></span>DA3-SMALL</span><span class="cell-note">Depth Anything 3 (DA3-SMALL)</span></td>
+<td>Pose-free multi-view depth + camera prediction on CPU with no camera input; masked object clouds are dense (templeRing 16v: 719,280 pts); open3d Poisson gives renderable meshes (139,999 tris each).</td>
+<td>Partial coverage: sides/back sparse, holes and floaters in the Poisson surface; fine_octopus is an elongated pale lumpy blob. No official mesh/PLY export for DA3-SMALL — mask filtering and Poisson are post-hoc, not official outputs. Pose-free scale is arbitrary. High confidence for fine_octopus set the threshold at 4.29 (217,024 of 1,828,916 pts kept). GPU had ~0.5 GB free → CPU only; machine shared (runtimes contended). Not run: DA3-BASE, &gt;16 views, res &gt;504, GPU, ray-pose.</td>
+<td>templeRing 16v: 263.1 s inference+export (import 68.2 s, load 9.2 s extra), 1,141.6 MB peak RSS, Poisson 293.5 s. fine_octopus 12v: 243.4 s (+ 110.6 s Poisson), 1,972.5 MB peak RSS. Web: 300k-point cloud 4.80 MB + Poisson 2.83 MB (templeRing); 160k-point cloud 2.56 MB + Poisson 2.80 MB (fine_octopus).</td>
+<td><b>Useful supplementary any-view depth baseline on CPU; partial, noisy, clearly below the baseline.</b></td>
+</tr><tr>
+<td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span><span class="cell-note">TripoSR</span></td>
+<td>Runs on CPU for all six scenes in 2.5–6.4 min per image; produces watertight raw meshes for 5 of 6 scenes; recognisable coarse shape from the fed view (bust face, dino skull, plant pot and stand, temple colonnade, octopus mantle).</td>
+<td>Single-image generative: unseen sides are inferred from the prior, not measured. Depth flattened (templeRing ≈0.17 thick vs ≈1.04 wide, back view mirrors the front); parts fuse (octopus arms, ganesha crown/trunk, plant leaves); colours pale or wrong (hair pale, ganesha smeared); raw fine_octopus mesh not watertight (8 components). Upstream shims needed: skimage marching cubes instead of torchmcubes, SAM2 masks instead of rembg; transformers pinned to 4.46.3; raw frame rolled 90° (display +90° Z rotation applied). GPU not attempted.</td>
+<td>1 frame per scene. Raw 50,442–164,056 faces (5 scenes decimated to 60,000; octopus 50,440). Web GLBs 1.31–1.56 MB. In-process 115.0–322.1 s; wall 153.3–383.0 s; peak RSS 2,664–3,700 MB; no VRAM used.</td>
+<td><b>Coarse plausible shapes from one view; supplementary baseline only, not an accurate reconstruction.</b></td>
+</tr><tr>
+<td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map</span><span class="cell-note">LingBot-Map (fp16)</span></td>
+<td>Streaming fp16 inference fits (with WDDM spill) on the 4 GB GPU for 6 frames: 558,902 / 1,218,336 px pass depth_conf &gt; 1.5 → 219,510-point voxel cloud, 3.29 MB GLB; 90.8 s inference (15.1 s/frame).</td>
+<td>Point cloud only (no mesh, normals or texture); covers 6 of 47 frames → partial front facade; background cloth is reconstructed too (no isolation) and world frame is arbitrary/non-metric. VRAM at the card limit: 4,072.9 MB peak allocated, 4,860 MB reserved (12-frame run 4,218.8 / 4,962 MB). 12-frame attempt: depth confidence collapses to its floor ≈1.0 from frame 6, right after the abrupt view change 5→6 → smeared sheets; cause not isolated. Reduced settings: community fp16 checkpoint, SDPA (no FlashInfer/nvcc), 1 camera iteration, 2 scale frames. Host RAM peak not measured. GGUF C++ engine and official fp32 checkpoint not attempted.</td>
+<td>6 frames: 90.8 s inference, 157.5 s process, 219,510 points (3,293,512 B). 12 frames: 211.6 s inference, 284.1 s process, 242,710 points at conf &gt; 1.0 (3,641,516 B, evidence).</td>
+<td><b>Promising partial point-cloud preview at the 4 GB limit; not a complete object reconstruction.</b></td>
+</tr><tr>
+<td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span><span class="cell-note">MapAnything (apache)</span></td>
+<td>2 masked views at 518×392 give the cleanest one-sided temple front (113,367 valid px → 113,044 verts / 219,294 tris, 5.80 MB GLB) in 33.8 s inference after the hybrid fp16/fp32 + fp32-heads fix.</td>
+<td>All-fp16 and fp16-heads attempts produced all-NaN dense outputs; the working configuration is a hybrid with two in-memory dtype/intrinsics patches, so numerics may differ from the all-fp32 reference. Primary run crashed while saving a PNG colormap after raw_forward.pt was written → postprocessed offline. 4-view outputs not fused: arc spacing stacks overlapping sheets with black streaks; 90° spacing gives four disconnected shells. Only 2–4 views on templeRing; no second scene, no alignment/refinement, no accuracy metric. High host RAM (peak WS 5,339–7,492 MB) and 3.1–3.2 GiB VRAM reserved.</td>
+<td>2v: 33.8 s inference, 174.7 s total (132.4 s load), 6,905.1 MB peak WS, 3,240 MiB VRAM reserved, 5,799,216 B GLB. 4v arc: 22.6 s / 100.8 s, 7,491.6 MB peak WS, 5,840,924 B GLB. 4v 90°: 41.8 s / 136.9 s, 5,338.6 MB peak WS, 5,936,788 B GLB (not mirrored).</td>
+<td><b>Not a substitute for COLMAP + MVS in this low-view image-only setting; 2-view result is a one-sided preview.</b></td>
+</tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="coverage">
+  <div class="section-head">
+    <p class="eyebrow">Coverage matrix</p>
+    <h2>Which method ran on which scene</h2>
+    <p>Cell notes show the input budget for single-result cells; "2 cards" means a primary result plus an extra variant/evidence card. Cards are the viewers mirrored on this hub (details in <a href="./manifest.json">manifest.json</a>).</p>
+  </div>
+  <div class="table-wrap">
+    <table class="mid matrix">
+      <thead><tr><th>Scene</th><th><span class="dot" style="background:#ffd166"></span> Baseline</th><th><span class="dot" style="background:#ff9a72"></span> OpenMVS</th><th><span class="dot" style="background:#7fd1ae"></span> DA3-SMALL</th><th><span class="dot" style="background:#7cc4ff"></span> TripoSR</th><th><span class="dot" style="background:#c7a2ff"></span> LingBot-Map</th><th><span class="dot" style="background:#f2a33a"></span> MapAnything</th></tr></thead>
+      <tbody><tr><td><a href="./templeRing.html"><b>templeRing</b></a></td><td class="y">✓<small>47 views</small></td><td class="e">✓<small>2 cards</small></td><td class="e">✓<small>16 of 47 views</small></td><td class="e">✓<small>templeR0001.png</small></td><td class="e">✓<small>2 cards</small></td><td class="e">✓<small>2 cards</small></td></tr><tr><td><a href="./fine-octopus.html"><b>fine_octopus</b></a></td><td class="y">✓<small>51 views</small></td><td class="n">—<small>not run</small></td><td class="e">✓<small>12 of 51 views</small></td><td class="e">✓<small>000.png</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td></tr><tr><td><a href="./bust.html"><b>bust</b></a></td><td class="y">✓<small>47 views</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td><td class="e">✓<small>21.jpg</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td></tr><tr><td><a href="./ganesha.html"><b>ganesha</b></a></td><td class="y">✓<small>55 views</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td><td class="e">✓<small>IMG_20230210_154338….jpg</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td></tr><tr><td><a href="./fine-plant.html"><b>fine_plant</b></a></td><td class="y">✓<small>45 views</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td><td class="e">✓<small>000.png</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td></tr><tr><td><a href="./fine-dino-skull.html"><b>fine_dino_skull</b></a></td><td class="y">✓<small>66 views</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td><td class="e">✓<small>000.png</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td></tr><tr><td><a href="./dinoRing.html"><b>dinoRing</b></a></td><td class="y">✓<small>48 views</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td><td class="n">—<small>not run</small></td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="cross">
+  <div class="section-head">
+    <p class="eyebrow">Cross-cutting limitations</p>
+    <h2>Read every card with these in mind</h2>
+  </div>
+  <div class="cols">
+    <div class="panel warn">
+      <h3>Limits of the evidence</h3>
+      <ul>
+        <li><b>No ground truth.</b> These scenes have no reference 3D geometry; the baseline is itself a reconstruction, not truth. No Chamfer distance, F-score, normal consistency, PSNR, SSIM or pose error was computed anywhere in this study.</li>
+        <li><b>Different input budgets and modalities.</b> One frame (TripoSR) vs 2–4 masked views (MapAnything) vs 6–16 frames (LingBot-Map, DA3) vs 45–66 frames with full COLMAP reconstruction (baseline) vs 47 views + masks (OpenMVS).</li>
+        <li><b>Contended machine.</b> Worker projects ran concurrently on one PC; wall-clock times include contention and differ in what they cover (model load, import, postprocess). Treat them as orders of magnitude only.</li>
+        <li><b>No shared coordinate frame.</b> Each GLB is auto-framed by model-viewer; on-screen size says nothing about metric scale, and no output was aligned to the baseline.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Limits of the web copies</h3>
+      <ul>
+        <li><b>Baseline web copies</b> are simplified and re-encoded: WebP baseColor capped at 1024 px for bust, ganesha, fine_octopus, fine_plant (and fine_dino_skull at 154,302 faces); templeRing and dinoRing are vertex-colour bakes with no texture (high-frequency detail smoothed).</li>
+        <li><b>TripoSR web GLBs</b> are quadric-decimated to ≤60,000 faces (templeRing and fine_octopus keep raw counts) with sRGB→linear vertex colours and a +90° Z display rotation.</li>
+        <li><b>DA3 meshes</b> are not official DA3 exports: they are open3d Poisson fits to masked object points, decimated to 140k triangles, not watertight test results.</li>
+        <li><b>OpenMVS clay GLB</b> is a viewer aid: the OpenMVS texture is corrupted and was replaced by a neutral grey material only for judging geometry.</li>
+        <li><b>LingBot-Map</b> GLBs are POINTS primitives (no mesh, normals or texture), centred/rotated/scaled to an arbitrary basis.</li>
+        <li><b>MapAnything</b> GLBs are one quad mesh per view with vertex colours and a white double-sided material — no fusion, no decimation.</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:16px"><a class="btn" href="./sources.html">Reproduce / sources →</a></p>
+</section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Thesis 3D comparison hub · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div class="flinks">
+      <a href="./index.html">Overview</a>
+      <a href="./findings.html">Findings</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./manifest.json">manifest.json</a>
+      <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
