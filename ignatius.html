@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ignatius (ignatius) — Thesis 3D Hub</title>
+<meta name="description" content="Side-by-side 3D comparison for ignatius: thesis pipeline baseline and every available alternative result, with inputs, geometry counts, size, runtime, memory and honest notes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="module" src="./model-viewer.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Thesis 3D Hub home">
+      <span class="brand-mark" aria-hidden="true">3D</span>
+      <span>Thesis 3D Hub <small>photo → isolated 3D object</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary"><a href="./index.html">Overview</a><a href="./findings.html">Findings</a><a href="./sources.html">Sources &amp; reproduce</a><a class="ext" href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub repo</a></nav>
+  </div>
+</header>
+<div class="scenebar"><div class="wrap"><span class="lbl">Scenes</span><a href="./templeRing.html">Temple ring</a><a href="./dinoRing.html">Dino ring</a><a href="./templeSparse.html">Temple sparse</a><a href="./dinoSparse.html">Dino sparse</a><a href="./bust.html">Bust</a><a href="./ganesha.html">Ganesha</a><a href="./fine_dino_skull.html">Fine dino skull</a><a href="./fine_fence.html">Fine fence</a><a href="./fine_flower.html">Fine flower</a><a href="./fine_octopus.html">Fine octopus</a><a href="./fine_plant.html">Fine plant</a><a href="./ignatius.html" aria-current="page">Ignatius</a></div></div>
+<main id="main">
+<div class="wrap">
+<div class="pagehead">
+  <div class="crumbs"><a href="./index.html">Overview</a> / Scene 12 · ignatius</div>
+  <p class="eyebrow">Scene 12 · ignatius</p>
+  <h1>Ignatius</h1>
+  <p class="lead">Seated Ignatius statue on a rock base; 66 frames at 1920×1080 (iter2_coverage run).</p>
+  <ul class="chips"><li><b>Baseline:</b> 66 views · 58,120 faces · 1.68 MB web copy</li><li><b>Viewers:</b> 2 (baseline + 1 alternative)</li><li><b>With a result here:</b> TripoSR</li><li class="bad">Not run: OpenMVS (skipped at the time-box (batch stopped after 10 scenes)); DA3-SMALL (not run); LingBot-Map (not run — batch stopped at time-box); MapAnything (not run)</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 66 frames; TripoSR: 1 masked frame: 000049.jpg (1920×1080). Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+</div>
+
+<section id="baseline">
+  <div class="section-head">
+    <p class="eyebrow">Reference</p>
+    <h2>Thesis pipeline baseline</h2>
+    <p>Web-optimised copy of the pipeline output: <code>object.glb</code> 5,895,512 B · 58,120 faces · 173,761 vertices from 66 frames → 58,120 faces, 1,677,628 B web copy. Export-only <code>final/stats.json</code> runtime 498.4 s / peak RSS 6,547.8 MB / VRAM 212 MB are not comparable with solver runs.</p>
+  </div>
+  <article class="vcard feature" id="baseline-ignatius" style="--accent:#ffd166">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline (baseline) <span class="sep">·</span> <span class="vrole">Reference · 66 of 66 frames</span></div>
+      <h3>Thesis pipeline baseline — 58,120-face web copy</h3>
+    </div>
+    <span class="pill ok">Reference — complete 360° web copy</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/baseline/ignatius.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="Thesis pipeline baseline reconstruction of Ignatius, web-optimised copy"></model-viewer></div>
+  <div class="vmeta"><span><b>58,120</b> faces · <b>38,260</b> verts</span><span>·</span><span><b>1,677,628</b> B</span><span>·</span><span>66 of 66 frames</span></div>
+  <div class="vbody">
+    <p class="obs">Complete textured seated statue on a rock base (iter2_coverage run, 66 frames, 58,120 faces kept). Not in _shared/baseline: TripoSR worker&#x27;s local WebP copy (1024×603, 1.68 MB); OpenMVS&#x27;s site ships the 5.90 MB source-quality copy instead.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>58,120 faces · 38,260 verts (web copy)</dd></div><div><dt>GLB size</dt><dd>1.68 MB (1,677,628 B)</dd></div><div><dt>Input</dt><dd>66 of 66 frames</dd></div><div><dt>Runtime</dt><dd>n/a — pre-existing output (export-only manifest 498.4 s)</dd></div><div><dt>Peak memory</dt><dd>export-only stats: peak RSS 6,547.8 MB / VRAM 212 MB (not comparable)</dd></div><div><dt>Hardware</dt><dd>pre-existing pipeline output</dd></div><div><dt>Encoding</dt><dd>texture (1024, 603) (WebP baseColor)</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#baseline">Baseline provenance</a><span class="spacer"></span><span class="muted mono">assets/baseline/ignatius.glb</span></div>
+  </div>
+</article>
+</section>
+
+<section id="results">
+  <div class="section-head">
+    <p class="eyebrow">Side by side</p>
+    <h2>Every available object for ignatius</h2>
+    <p>One primary result per solution that ran this scene (1 of 5 alternatives). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
+  </div>
+  <div class="cards"><article class="vcard" id="triposr-ignatius" style="--accent:#7cc4ff">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>TripoSR <span class="sep">·</span> <span class="vrole">Single-image generative run</span></div>
+      <h3>TripoSR · single masked frame → vertex-colour mesh</h3>
+    </div>
+    <span class="pill warn">Coarse — featureless face, fused limbs</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/triposr/ignatius.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="TripoSR single-image mesh of ignatius, Coarse — featureless face, fused limbs"></model-viewer></div>
+  <div class="vmeta"><span><b>60,000</b> faces · <b>29,996</b> verts</span><span>·</span><span><b>1,561,324</b> B</span><span>·</span><span>1 masked frame: 000049.jpg (1920×1080)</span></div>
+  <div class="vbody">
+    <p class="obs">Reads as an upright seated figure on a rock base — head, shoulders, lap and drapery mass come through in the right proportions — but the face is a featureless oval, arms and legs fuse into the robe/body mass, the book and knee detail are gone, and the surface is lumpy. Colours are mostly white/cream plaster-like with brown-green smudges on the abdomen; the green patina and carved rock base of the baseline are reduced to a pale grey base. Raw mesh 66,292 faces, watertight with Euler −4 (genus 3), decimated to 60,000 for the web; peak RSS matched the other runs despite the 1920×1080 input because the network always resizes to 512².</p>
+    <dl class="facts"><div><dt>Output</dt><dd>60,000 faces · 29,996 verts (web GLB)</dd></div><div><dt>GLB size</dt><dd>1.56 MB (1,561,324 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: 000049.jpg (1920×1080)</dd></div><div><dt>Runtime</dt><dd>250.4 s in-process · 376.7 s wall</dd></div><div><dt>Peak memory</dt><dd>3,262 MB peak RSS (CPU)</dd></div><div><dt>Hardware</dt><dd>CPU only (GPU unused)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), sRGB→linear, no texture; matte material</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-triposr-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-triposr">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/triposr/ignatius.glb</span></div>
+  </div>
+</article></div>
+</section>
+
+<section id="table">
+  <div class="section-head">
+    <p class="eyebrow">Numbers</p>
+    <h2>Per-scene comparison table</h2>
+    <p>Values copied from each worker's <code>results.json</code>; "Runtime" means different things per method and includes model load only where stated. Memory columns: host peak working set / RSS, and GPU VRAM where a GPU ran. No metric here is an accuracy score.</p>
+  </div>
+  <div class="table-wrap"><table class="fixed compare"><colgroup><col style="width:11%"><col style="width:15%"><col style="width:17%"><col style="width:9%"><col style="width:18%"><col style="width:17%"><col style="width:13%"></colgroup>
+<thead><tr><th>Object</th><th>Input</th><th>Geometry</th><th class="num">GLB size</th><th>Runtime</th><th>Peak memory</th><th>Status</th></tr></thead>
+<tbody><tr><td><span class="tag" style="--accent:#ffd166"><span class="dot"></span>Baseline</span><span class="cell-note">web copy · locally built/optimised TripoSR-showcase copy</span></td>
+<td>66 of 66 frames</td><td>58,120 faces · 38,260 verts (web copy)</td><td class="num">1,677,628 B</td><td>n/a — pre-existing output (export-only manifest 498.4 s)</td><td>export-only stats: peak RSS 6,547.8 MB / VRAM 212 MB (not comparable)</td><td><span class="st ok">✓ reference</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
+<td>1 masked frame: 000049.jpg (1920×1080)</td><td>60,000 faces · 29,996 verts (web GLB)</td><td class="num">1,561,324 B</td><td>250.4 s in-process · 376.7 s wall</td><td>3,262 MB peak RSS (CPU)</td><td><span class="st warn">◐ Coarse — featureless face, fused limbs</span></td></tr></tbody></table></div>
+</section>
+
+<section id="notes">
+  <div class="section-head">
+    <p class="eyebrow">What the comparison shows</p>
+    <h2>Honest scene notes</h2>
+    <p>Observations from the worker projects' records; qualitative and never a substitute for a geometric accuracy measurement.</p>
+  </div>
+  <div class="notes"><div class="note" style="--accent:#ffd166">
+  <h3><span class="dot" aria-hidden="true"></span>Thesis baseline — reference</h3>
+  <p>Complete textured seated statue on a rock base (iter2_coverage run, 66 frames, 58,120 faces kept). Not in _shared/baseline: TripoSR worker&#x27;s local WebP copy (1024×603, 1.68 MB); OpenMVS&#x27;s site ships the 5.90 MB source-quality copy instead.</p>
+</div><div class="note" style="--accent:#7cc4ff">
+  <h3><span class="dot" aria-hidden="true"></span>TripoSR — Coarse — featureless face, fused limbs</h3>
+  <p>Reads as an upright seated figure on a rock base — head, shoulders, lap and drapery mass come through in the right proportions — but the face is a featureless oval, arms and legs fuse into the robe/body mass, the book and knee detail are gone, and the surface is lumpy. Colours are mostly white/cream plaster-like with brown-green smudges on the abdomen; the green patina and carved rock base of the baseline are reduced to a pale grey base. Raw mesh 66,292 faces, watertight with Euler −4 (genus 3), decimated to 60,000 for the web; peak RSS matched the other runs despite the 1920×1080 input because the network always resizes to 512².</p>
+</div></div>
+</section>
+
+<section class="tight" id="facts">
+  <div class="panel">
+    <h3>Scene facts</h3>
+    <ul>
+      <li><b>Source pipeline output:</b> <code>final/object.glb</code> (5,895,512 B on disk; 58,120 faces, 173,761 vertices; 66 views used of 66 source frames).</li>
+      <li><b>Export-only stats (not comparable):</b> final/stats.json stage <code>export</code>, runtime 498.357 s, peak RSS 6,547.8 MB, peak VRAM 212 MB.</li>
+      <li><b>Baseline web copy used on the hub:</b> <code>triposr/site/baseline/ignatius.glb</code> — locally built/optimised TripoSR-showcase copy (`build_glb.mjs` / `bake_vcolor.mjs` from the shared tooling); 58,120 faces, 38,260 verts, 1,677,628 B, texture:(1024, 603) RGB (WebP baseColor).</li>
+      <li><b>Mirrored results on this page:</b> 2 GLBs (Baseline, TripoSR).</li>
+      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li></ul></li>
+    </ul>
+  </div>
+</section>
+<section class="tight" id="also">
+  <div class="panel">
+    <h3>Also on the standalone sites / notes (not mirrored)</h3>
+    <ul><li><b>OpenMVS — OpenMVS site baseline copy (5.90 MB, 2048×1206 texture):</b> Hub uses the 1.68 MB TripoSR-worker baseline copy (same 58,120 faces, 1024 px texture). <span class="muted">(5,895,512 B)</span> <a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a></li></ul>
+    <p class="small muted">The hub mirrors one primary result per solution per scene to keep the repository around 155 MB. Complete records, logs, extra variants and failure evidence are on the standalone sites linked from <a href="./sources.html">Sources &amp; reproduce</a>.</p>
+  </div>
+</section>
+<nav class="pager" aria-label="Scene navigation"><a class="prev" href="./fine_plant.html"><small>← Previous scene</small>Fine plant</a><a class="next" href="./findings.html"><small>Next →</small>Findings &amp; limitations</a></nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Thesis 3D comparison hub · v2 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div class="flinks">
+      <a href="./index.html">Overview</a>
+      <a href="./findings.html">Findings</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./manifest.json">manifest.json</a>
+      <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

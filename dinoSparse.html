@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dino sparse (dinoSparse) — Thesis 3D Hub</title>
+<meta name="description" content="Side-by-side 3D comparison for dinoSparse: thesis pipeline baseline and every available alternative result, with inputs, geometry counts, size, runtime, memory and honest notes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="module" src="./model-viewer.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Thesis 3D Hub home">
+      <span class="brand-mark" aria-hidden="true">3D</span>
+      <span>Thesis 3D Hub <small>photo → isolated 3D object</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary"><a href="./index.html">Overview</a><a href="./findings.html">Findings</a><a href="./sources.html">Sources &amp; reproduce</a><a class="ext" href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub repo</a></nav>
+  </div>
+</header>
+<div class="scenebar"><div class="wrap"><span class="lbl">Scenes</span><a href="./templeRing.html">Temple ring</a><a href="./dinoRing.html">Dino ring</a><a href="./templeSparse.html">Temple sparse</a><a href="./dinoSparse.html" aria-current="page">Dino sparse</a><a href="./bust.html">Bust</a><a href="./ganesha.html">Ganesha</a><a href="./fine_dino_skull.html">Fine dino skull</a><a href="./fine_fence.html">Fine fence</a><a href="./fine_flower.html">Fine flower</a><a href="./fine_octopus.html">Fine octopus</a><a href="./fine_plant.html">Fine plant</a><a href="./ignatius.html">Ignatius</a></div></div>
+<main id="main">
+<div class="wrap">
+<div class="pagehead">
+  <div class="crumbs"><a href="./index.html">Overview</a> / Scene 04 · dinoSparse</div>
+  <p class="eyebrow">Scene 04 · dinoSparse</p>
+  <h1>Dino sparse</h1>
+  <p class="lead">Sparse 16-view dinosaur ring (dinoSR0001–0016 at 640×480); source data lives in dinoSparseRing.</p>
+  <ul class="chips"><li><b>Baseline:</b> 16 views · 60,000 faces · 3.01 MB web copy</li><li><b>Viewers:</b> 3 (baseline + 2 alternatives)</li><li><b>With a result here:</b> OpenMVS, TripoSR</li><li class="bad">Not run: DA3-SMALL (not run); LingBot-Map (not run — batch stopped at time-box); MapAnything (not run)</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 16 frames; OpenMVS: 6 of 16 views + SAM2 masks; TripoSR: 1 masked frame: dinoSR0001.png (640×480). Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+</div>
+
+<section id="baseline">
+  <div class="section-head">
+    <p class="eyebrow">Reference</p>
+    <h2>Thesis pipeline baseline</h2>
+    <p>Web-optimised copy of the pipeline output: <code>object_display.glb</code> 42,076,392 B · 568,578 faces · 1,705,734 vertices from 16 frames → 60,000 faces, 3,012,564 B web copy. Export-only <code>final/stats.json</code> runtime 388.7 s / peak RSS 8,066.3 MB / VRAM 693 MB are not comparable with solver runs.</p>
+  </div>
+  <article class="vcard feature" id="baseline-dinoSparse" style="--accent:#ffd166">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline (baseline) <span class="sep">·</span> <span class="vrole">Reference · 16 of 16 frames</span></div>
+      <h3>Thesis pipeline baseline — 60,000-face web copy</h3>
+    </div>
+    <span class="pill ok">Reference — complete 360° web copy</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/baseline/dinoSparse.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="Thesis pipeline baseline reconstruction of Dino sparse, web-optimised copy"></model-viewer></div>
+  <div class="vmeta"><span><b>60,000</b> faces · <b>67,916</b> verts</span><span>·</span><span><b>3,012,564</b> B</span><span>·</span><span>16 of 16 frames</span></div>
+  <div class="vbody">
+    <p class="obs">The 16-view sparse-rig dinosaur reconstruction (independent photo set from dinoRing). Web copy built locally by the TripoSR worker (60,000 faces, WebP baseColor 1024×604).</p>
+    <dl class="facts"><div><dt>Output</dt><dd>60,000 faces · 67,916 verts (web copy)</dd></div><div><dt>GLB size</dt><dd>3.01 MB (3,012,564 B)</dd></div><div><dt>Input</dt><dd>16 of 16 frames</dd></div><div><dt>Runtime</dt><dd>n/a — pre-existing output (export-only manifest 388.7 s)</dd></div><div><dt>Peak memory</dt><dd>export-only stats: peak RSS 8,066.3 MB / VRAM 693 MB (not comparable)</dd></div><div><dt>Hardware</dt><dd>pre-existing pipeline output</dd></div><div><dt>Encoding</dt><dd>texture (1024, 604) (WebP baseColor)</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#baseline">Baseline provenance</a><span class="spacer"></span><span class="muted mono">assets/baseline/dinoSparse.glb</span></div>
+  </div>
+</article>
+</section>
+
+<section id="results">
+  <div class="section-head">
+    <p class="eyebrow">Side by side</p>
+    <h2>Every available object for dinoSparse</h2>
+    <p>One primary result per solution that ran this scene (2 of 5 alternatives). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
+  </div>
+  <div class="cards"><article class="vcard" id="openmvs-dinoSparse" style="--accent:#ff9a72">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>OpenMVS v2.4.0 + dev 663dfe4 <span class="sep">·</span> <span class="vrole">Masked MVS chain · primary result</span></div>
+      <h3>OpenMVS · COLMAP poses + masks → textured mesh</h3>
+    </div>
+    <span class="pill bad">Partial — only 6 of 16 views registered</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/openmvs/dinoSparse_fixed.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1.2" environment-image="neutral" camera-orbit="30deg 70deg 120%" field-of-view="30deg" alt="OpenMVS reconstruction of dinoSparse textured with the develop build, Partial — only 6 of 16 views registered"></model-viewer></div>
+  <div class="vmeta"><span><b>10,933</b> faces · <b>6,413</b> verts</span><span>·</span><span><b>287,432</b> B</span><span>·</span><span>6 of 16 views + SAM2 masks</span></div>
+  <div class="vbody">
+    <p class="obs">Only 6/16 views registered (colmap_attempt1_sparse/0; sparse/0 empty) → a partial 10,933-face mesh with develop texture.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>10,933 faces · 6,413 verts (GLB; raw PLY 5,516 v)</dd></div><div><dt>GLB size</dt><dd>0.29 MB (287,432 B)</dd></div><div><dt>Input</dt><dd>6 of 16 views + SAM2 masks</dd></div><div><dt>Runtime</dt><dd>57.2 s MVS chain (49.0 s geometry + 8.2 s develop texture)</dd></div><div><dt>Peak memory</dt><dd>106.6 MB peak WS</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>texture 256×1024) WebP (OpenMVS atlas)</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-openmvs-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-openmvs">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/openmvs/dinoSparse_fixed.glb</span></div>
+  </div>
+</article><article class="vcard" id="triposr-dinoSparse" style="--accent:#7cc4ff">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>TripoSR <span class="sep">·</span> <span class="vrole">Single-image generative run</span></div>
+      <h3>TripoSR · single masked frame → vertex-colour mesh</h3>
+    </div>
+    <span class="pill warn">Partial — smeared frill and back</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/triposr/dinoSparse.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="TripoSR single-image mesh of dinoSparse, Partial — smeared frill and back"></model-viewer></div>
+  <div class="vmeta"><span><b>59,998</b> faces · <b>30,003</b> verts</span><span>·</span><span><b>1,561,492</b> B</span><span>·</span><span>1 masked frame: dinoSR0001.png (640×480)</span></div>
+  <div class="vbody">
+    <p class="obs">Same family of result as dinoRing, from an independent 16-frame photo set (its first frame differs from dinoRing&#x27;s): a squat pale triceratops-like blob with frill, horns and fused legs, upright and facing the camera. Dark grey-brown smears cover much of the frill and back, more heavily than on the dinoRing card. Raw mesh 113,688 faces, watertight with Euler characteristic 4 (genus −1 → 6 components, main shell 99.9%), decimated to 59,998 for the web; the sparse 16-view dinoSparseRing baseline is a clean cream-white toy with distinct frill and legs. Wall-clock is not recorded for this scene: the 40-minute background job timeout killed the first queue while dinoSparse was running, and it was relaunched directly (exit 0); in-process total is 205.3 s and peak RSS 3,577 MB.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>59,998 faces · 30,003 verts (web GLB)</dd></div><div><dt>GLB size</dt><dd>1.56 MB (1,561,492 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: dinoSR0001.png (640×480)</dd></div><div><dt>Runtime</dt><dd>205.3 s in-process · wall not recorded</dd></div><div><dt>Peak memory</dt><dd>3,577 MB peak RSS (CPU)</dd></div><div><dt>Hardware</dt><dd>CPU only (GPU unused)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), sRGB→linear, no texture; matte material</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-triposr-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-triposr">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/triposr/dinoSparse.glb</span></div>
+  </div>
+</article></div>
+</section>
+
+<section id="table">
+  <div class="section-head">
+    <p class="eyebrow">Numbers</p>
+    <h2>Per-scene comparison table</h2>
+    <p>Values copied from each worker's <code>results.json</code>; "Runtime" means different things per method and includes model load only where stated. Memory columns: host peak working set / RSS, and GPU VRAM where a GPU ran. No metric here is an accuracy score.</p>
+  </div>
+  <div class="table-wrap"><table class="fixed compare"><colgroup><col style="width:11%"><col style="width:15%"><col style="width:17%"><col style="width:9%"><col style="width:18%"><col style="width:17%"><col style="width:13%"></colgroup>
+<thead><tr><th>Object</th><th>Input</th><th>Geometry</th><th class="num">GLB size</th><th>Runtime</th><th>Peak memory</th><th>Status</th></tr></thead>
+<tbody><tr><td><span class="tag" style="--accent:#ffd166"><span class="dot"></span>Baseline</span><span class="cell-note">web copy · locally built/optimised TripoSR-showcase copy</span></td>
+<td>16 of 16 frames</td><td>60,000 faces · 67,916 verts (web copy)</td><td class="num">3,012,564 B</td><td>n/a — pre-existing output (export-only manifest 388.7 s)</td><td>export-only stats: peak RSS 8,066.3 MB / VRAM 693 MB (not comparable)</td><td><span class="st ok">✓ reference</span></td></tr><tr><td><span class="tag" style="--accent:#ff9a72"><span class="dot"></span>OpenMVS</span></td>
+<td>6 of 16 views + SAM2 masks</td><td>10,933 faces · 6,413 verts (GLB; raw PLY 5,516 v)</td><td class="num">287,432 B</td><td>57.2 s MVS chain (49.0 s geometry + 8.2 s develop texture)</td><td>106.6 MB peak WS</td><td><span class="st bad">✕ Partial — only 6 of 16 views registered</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
+<td>1 masked frame: dinoSR0001.png (640×480)</td><td>59,998 faces · 30,003 verts (web GLB)</td><td class="num">1,561,492 B</td><td>205.3 s in-process · wall not recorded</td><td>3,577 MB peak RSS (CPU)</td><td><span class="st warn">◐ Partial — smeared frill and back</span></td></tr></tbody></table></div>
+</section>
+
+<section id="notes">
+  <div class="section-head">
+    <p class="eyebrow">What the comparison shows</p>
+    <h2>Honest scene notes</h2>
+    <p>Observations from the worker projects' records; qualitative and never a substitute for a geometric accuracy measurement.</p>
+  </div>
+  <div class="notes"><div class="note" style="--accent:#ffd166">
+  <h3><span class="dot" aria-hidden="true"></span>Thesis baseline — reference</h3>
+  <p>The 16-view sparse-rig dinosaur reconstruction (independent photo set from dinoRing). Web copy built locally by the TripoSR worker (60,000 faces, WebP baseColor 1024×604).</p>
+</div><div class="note" style="--accent:#ff9a72">
+  <h3><span class="dot" aria-hidden="true"></span>OpenMVS — Partial — only 6 of 16 views registered</h3>
+  <p>Only 6/16 views registered (colmap_attempt1_sparse/0; sparse/0 empty) → a partial 10,933-face mesh with develop texture.</p>
+</div><div class="note" style="--accent:#7cc4ff">
+  <h3><span class="dot" aria-hidden="true"></span>TripoSR — Partial — smeared frill and back</h3>
+  <p>Same family of result as dinoRing, from an independent 16-frame photo set (its first frame differs from dinoRing&#x27;s): a squat pale triceratops-like blob with frill, horns and fused legs, upright and facing the camera. Dark grey-brown smears cover much of the frill and back, more heavily than on the dinoRing card. Raw mesh 113,688 faces, watertight with Euler characteristic 4 (genus −1 → 6 components, main shell 99.9%), decimated to 59,998 for the web; the sparse 16-view dinoSparseRing baseline is a clean cream-white toy with distinct frill and legs. Wall-clock is not recorded for this scene: the 40-minute background job timeout killed the first queue while dinoSparse was running, and it was relaunched directly (exit 0); in-process total is 205.3 s and peak RSS 3,577 MB.</p>
+</div></div>
+</section>
+
+<section class="tight" id="facts">
+  <div class="panel">
+    <h3>Scene facts</h3>
+    <ul>
+      <li><b>Source pipeline output:</b> <code>final/object_display.glb</code> (42,076,392 B on disk; 568,578 faces, 1,705,734 vertices; 16 views used of 16 source frames).</li>
+      <li><b>Export-only stats (not comparable):</b> final/stats.json stage <code>export</code>, runtime 388.672 s, peak RSS 8,066.3 MB, peak VRAM 693 MB.</li>
+      <li><b>Baseline web copy used on the hub:</b> <code>triposr/site/baseline/dinoSparse.glb</code> — locally built/optimised TripoSR-showcase copy (`build_glb.mjs` / `bake_vcolor.mjs` from the shared tooling); 60,000 faces, 67,916 verts, 3,012,564 B, texture:(1024, 604) RGB (WebP baseColor).</li>
+      <li><b>Mirrored results on this page:</b> 3 GLBs (Baseline, OpenMVS, TripoSR).</li>
+      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li></ul></li>
+    </ul>
+  </div>
+</section>
+<section class="tight" id="also">
+  <div class="panel">
+    <h3>Also on the standalone sites / notes (not mirrored)</h3>
+    <ul><li><b>OpenMVS — OpenMVS site baseline copy (sloppy mode, 49,249 faces):</b> Hub uses the 60,000-face TripoSR-worker baseline copy for dinoSparse. <span class="muted">(1,207,420 B)</span> <a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a></li></ul>
+    <p class="small muted">The hub mirrors one primary result per solution per scene to keep the repository around 155 MB. Complete records, logs, extra variants and failure evidence are on the standalone sites linked from <a href="./sources.html">Sources &amp; reproduce</a>.</p>
+  </div>
+</section>
+<nav class="pager" aria-label="Scene navigation"><a class="prev" href="./templeSparse.html"><small>← Previous scene</small>Temple sparse</a><a class="next" href="./bust.html"><small>Next scene →</small>Bust</a></nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Thesis 3D comparison hub · v2 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div class="flinks">
+      <a href="./index.html">Overview</a>
+      <a href="./findings.html">Findings</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./manifest.json">manifest.json</a>
+      <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

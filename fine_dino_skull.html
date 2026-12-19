@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine dino skull (fine_dino_skull) — Thesis 3D Hub</title>
+<meta name="description" content="Side-by-side 3D comparison for fine_dino_skull: thesis pipeline baseline and every available alternative result, with inputs, geometry counts, size, runtime, memory and honest notes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="module" src="./model-viewer.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Thesis 3D Hub home">
+      <span class="brand-mark" aria-hidden="true">3D</span>
+      <span>Thesis 3D Hub <small>photo → isolated 3D object</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary"><a href="./index.html">Overview</a><a href="./findings.html">Findings</a><a href="./sources.html">Sources &amp; reproduce</a><a class="ext" href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub repo</a></nav>
+  </div>
+</header>
+<div class="scenebar"><div class="wrap"><span class="lbl">Scenes</span><a href="./templeRing.html">Temple ring</a><a href="./dinoRing.html">Dino ring</a><a href="./templeSparse.html">Temple sparse</a><a href="./dinoSparse.html">Dino sparse</a><a href="./bust.html">Bust</a><a href="./ganesha.html">Ganesha</a><a href="./fine_dino_skull.html" aria-current="page">Fine dino skull</a><a href="./fine_fence.html">Fine fence</a><a href="./fine_flower.html">Fine flower</a><a href="./fine_octopus.html">Fine octopus</a><a href="./fine_plant.html">Fine plant</a><a href="./ignatius.html">Ignatius</a></div></div>
+<main id="main">
+<div class="wrap">
+<div class="pagehead">
+  <div class="crumbs"><a href="./index.html">Overview</a> / Scene 07 · fine_dino_skull</div>
+  <p class="eyebrow">Scene 07 · fine_dino_skull</p>
+  <h1>Fine dino skull</h1>
+  <p class="lead">Dinosaur skull; 66 frames at 900×900.</p>
+  <ul class="chips"><li><b>Baseline:</b> 66 views · 154,302 faces · 9.57 MB web copy</li><li><b>Viewers:</b> 6 (baseline + 5 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 66 frames; OpenMVS: 66 of 66 views + SAM2 masks; DA3-SMALL: 12 of 66 views (azimuth-even) @ 504×504, pose-free; TripoSR: 1 masked frame: 000.png (900×900); LingBot-Map: 6 of 66 frames @ 518×518 crop; MapAnything: 2 of 66 views (indices 29, 39; 180° apart) @ 518×518, masked, no cameras. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+</div>
+
+<section id="baseline">
+  <div class="section-head">
+    <p class="eyebrow">Reference</p>
+    <h2>Thesis pipeline baseline</h2>
+    <p>Web-optimised copy of the pipeline output: <code>object_display.glb</code> 64,795,048 B · 866,016 faces · 2,586,676 vertices from 66 frames → 154,302 faces, 9,574,656 B web copy. Export-only <code>final/stats.json</code> runtime 353.3 s / peak RSS 8,768.4 MB / VRAM 592 MB are not comparable with solver runs.</p>
+  </div>
+  <article class="vcard feature" id="baseline-fine_dino_skull" style="--accent:#ffd166">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline (baseline) <span class="sep">·</span> <span class="vrole">Reference · 66 of 66 frames</span></div>
+      <h3>Thesis pipeline baseline — 154,302-face web copy</h3>
+    </div>
+    <span class="pill ok">Reference — complete 360° web copy</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/baseline/fine_dino_skull.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="Thesis pipeline baseline reconstruction of Fine dino skull, web-optimised copy"></model-viewer></div>
+  <div class="vmeta"><span><b>154,302</b> faces · <b>236,720</b> verts</span><span>·</span><span><b>9,574,656</b> B</span><span>·</span><span>66 of 66 frames</span></div>
+  <div class="vbody">
+    <p class="obs">Complete textured skull with sharp dark-brown bone texture and teeth. Not in _shared/baseline: built locally by the TripoSR worker (`build_glb.mjs --faces 60000 --tex 1024 --quality 82 --error 0.002`); simplification stopped at 154,302 faces (9.57 MB, WebP baseColor 1024×347).</p>
+    <dl class="facts"><div><dt>Output</dt><dd>154,302 faces · 236,720 verts (web copy)</dd></div><div><dt>GLB size</dt><dd>9.57 MB (9,574,656 B)</dd></div><div><dt>Input</dt><dd>66 of 66 frames</dd></div><div><dt>Runtime</dt><dd>n/a — pre-existing output (export-only manifest 353.3 s)</dd></div><div><dt>Peak memory</dt><dd>export-only stats: peak RSS 8,768.4 MB / VRAM 592 MB (not comparable)</dd></div><div><dt>Hardware</dt><dd>pre-existing pipeline output</dd></div><div><dt>Encoding</dt><dd>texture (1024, 347) (WebP baseColor)</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#baseline">Baseline provenance</a><span class="spacer"></span><span class="muted mono">assets/baseline/fine_dino_skull.glb</span></div>
+  </div>
+</article>
+</section>
+
+<section id="results">
+  <div class="section-head">
+    <p class="eyebrow">Side by side</p>
+    <h2>Every available object for fine_dino_skull</h2>
+    <p>One primary result per solution that ran this scene (5 of 5 alternatives). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
+  </div>
+  <div class="cards"><article class="vcard" id="openmvs-fine_dino_skull" style="--accent:#ff9a72">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>OpenMVS v2.4.0 + dev 663dfe4 <span class="sep">·</span> <span class="vrole">Masked MVS chain · primary result</span></div>
+      <h3>OpenMVS · COLMAP poses + masks → textured mesh</h3>
+    </div>
+    <span class="pill warn">Partial — torn skull geometry</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/openmvs/fine_dino_skull_fixed.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1.2" environment-image="neutral" camera-orbit="30deg 70deg 120%" field-of-view="30deg" alt="OpenMVS reconstruction of fine_dino_skull textured with the develop build, Partial — torn skull geometry"></model-viewer></div>
+  <div class="vmeta"><span><b>18,580</b> faces · <b>14,895</b> verts</span><span>·</span><span><b>687,004</b> B</span><span>·</span><span>66 of 66 views + SAM2 masks</span></div>
+  <div class="vbody">
+    <p class="obs">66/66 views at 900→480 px; 18,580 faces; partial/torn skull versus the complete baseline. Logged wall time 2,508 s includes a ~30 min environment pause during ReconstructMesh; the stages themselves total ≈387 s.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>18,580 faces · 14,895 verts (GLB; raw PLY 9,331 v)</dd></div><div><dt>GLB size</dt><dd>0.69 MB (687,004 B)</dd></div><div><dt>Input</dt><dd>66 of 66 views + SAM2 masks</dd></div><div><dt>Runtime</dt><dd>2,508.3 s logged incl. ~30 min host pause (stages ≈387 s)</dd></div><div><dt>Peak memory</dt><dd>573.5 MB peak WS</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>texture 512×1024) WebP (OpenMVS atlas)</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-openmvs-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-openmvs">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/openmvs/fine_dino_skull_fixed.glb</span></div>
+  </div>
+</article><article class="vcard" id="da3-fine_dino_skull" style="--accent:#7fd1ae">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Depth Anything 3 (DA3-SMALL) <span class="sep">·</span> <span class="vrole">Pose-free run · 12 views · post-hoc mesh</span></div>
+      <h3>DA3-SMALL · 12 azimuth-even views → Poisson mesh</h3>
+    </div>
+    <span class="pill warn">Partial — lumpy skull, teeth lost</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/da3/fine_dino_skull_poisson.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="DA3-SMALL Poisson mesh of fine_dino_skull from 12 azimuth-even views, Partial — lumpy skull, teeth lost"></model-viewer></div>
+  <div class="vmeta"><span><b>139,999</b> faces · <b>70,049</b> verts</span><span>·</span><span><b>2,801,748</b> B</span><span>·</span><span>12 of 66 views (azimuth-even) @ 504×504, pose-free</span></div>
+  <div class="vbody">
+    <p class="obs">12 of 66 frames. The skull&#x27;s cranium and snout are recognizable as a lumpy surface; teeth and eye-socket detail are lost. Baseline is the TripoSR showcase&#x27;s locally built copy (9.57 MB, 154,302 faces, 1024×347 texture) reused as instructed, not re-optimised here. Object cloud 378,506 of 1,828,916 full-scene points kept at confidence threshold 1.09; Poisson depth 9, 139,999 tris in 64.4 s.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>139,999 tris · 70,049 verts (Poisson mesh, not watertight)</dd></div><div><dt>GLB size</dt><dd>2.80 MB (2,801,748 B)</dd></div><div><dt>Input</dt><dd>12 of 66 views (azimuth-even) @ 504×504, pose-free</dd></div><div><dt>Runtime</dt><dd>564.0 s inference+export on CPU (+64.4 s Poisson)</dd></div><div><dt>Peak memory</dt><dd>1,582.3 MB peak RSS (CPU)</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>vertex colour Poisson mesh (open3d; post-hoc, not watertight)</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-da3">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/da3/fine_dino_skull_poisson.glb</span></div>
+  </div>
+</article><article class="vcard" id="triposr-fine_dino_skull" style="--accent:#7cc4ff">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>TripoSR <span class="sep">·</span> <span class="vrole">Single-image generative run</span></div>
+      <h3>TripoSR · single masked frame → vertex-colour mesh</h3>
+    </div>
+    <span class="pill warn">Partial — softened skull</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/triposr/fine_dino_skull.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="TripoSR single-image mesh of fine_dino_skull, Partial — softened skull"></model-viewer></div>
+  <div class="vmeta"><span><b>60,000</b> faces · <b>29,980</b> verts</span><span>·</span><span><b>1,560,868</b> B</span><span>·</span><span>1 masked frame: 000.png (900×900)</span></div>
+  <div class="vbody">
+    <p class="obs">A skull-like form with two dark eye sockets, a nasal region and an open lower jaw lined with tooth-like bumps; the snout is shortened and rounded, bone edges are soft, and colour breaks into blurred cream/grey/brown patches instead of the baseline&#x27;s sharp dark-brown bone texture and teeth. The raw mesh (109,654 faces, watertight, 12 components of which the main shell is 99.8%) was decimated to 60,000 for the web. No prebuilt baseline existed for this scene in _shared/baseline (the other five baselines are copies of shared assets), so its comparison GLB was built locally from the scene&#x27;s object_display.glb with the same shared build_glb.mjs flags; quadric simplification stopped at 154,302 faces / 9.57 MB at the 0.002 error tolerance instead of the 60,000-face target.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>60,000 faces · 29,980 verts (web GLB)</dd></div><div><dt>GLB size</dt><dd>1.56 MB (1,560,868 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: 000.png (900×900)</dd></div><div><dt>Runtime</dt><dd>115.0 s in-process · 153.3 s wall</dd></div><div><dt>Peak memory</dt><dd>3,581 MB peak RSS (CPU)</dd></div><div><dt>Hardware</dt><dd>CPU only (GPU unused)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), sRGB→linear, no texture; matte material</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-triposr-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-triposr">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/triposr/fine_dino_skull.glb</span></div>
+  </div>
+</article><article class="vcard" id="lingbot-fine_dino_skull" style="--accent:#c7a2ff">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>LingBot-Map (fp16) <span class="sep">·</span> <span class="vrole">Streaming 6-frame run · point cloud only</span></div>
+      <h3>LingBot-Map fp16 · 6 frames → coloured point cloud</h3>
+    </div>
+    <span class="pill warn">OK — 6-frame point cloud</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/lingbot/fine_dino_skull_6f_points.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="LingBot-Map 6-frame coloured point cloud of fine_dino_skull"></model-viewer></div>
+  <div class="vmeta"><span><b>282,372</b> points</span><span>·</span><span><b>4,236,444</b> B</span><span>·</span><span>6 of 66 frames @ 518×518 crop</span></div>
+  <div class="vbody">
+    <p class="obs">First 6 frames (000.png–005.png) of 66 → 41% of pixels pass depth_conf &gt; 1.5 (652,632 / 1,609,944); voxel grid diag/800 → 282,372 points. Raw stacked per-frame unprojections (no TSDF/ICP fusion → ghosting between frames); POINTS-only cloud — no mesh, normals or texture.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>282,372 points (POINTS primitive; no mesh)</dd></div><div><dt>GLB size</dt><dd>4.24 MB (4,236,444 B)</dd></div><div><dt>Input</dt><dd>6 of 66 frames @ 518×518 crop</dd></div><div><dt>Runtime</dt><dd>279.6 s inference (46.6 s/frame) · 367.3 s run total</dd></div><div><dt>Peak memory</dt><dd>VRAM 4,509.6 MB allocated / 5,700 MB reserved (WDDM spill)</dd></div><div><dt>Hardware</dt><dd>GPU fp16 + SDPA</dd></div><div><dt>Encoding</dt><dd>POINTS primitive · vertex colour · no mesh or texture</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-lingbot-map" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-lingbot">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/lingbot/fine_dino_skull_6f_points.glb</span></div>
+  </div>
+</article><article class="vcard" id="mapanything-fine_dino_skull" style="--accent:#f2a33a">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>MapAnything (apache) <span class="sep">·</span> <span class="vrole">2-view run · image-only</span></div>
+      <h3>MapAnything · 2 opposite masked views → per-view meshes</h3>
+    </div>
+    <span class="pill warn">OK — single-side profile</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/mapanything/fine_dino_skull_2v518.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1.05" environment-image="neutral" alt="MapAnything reconstruction of fine_dino_skull from two opposite masked views, OK — single-side profile"></model-viewer></div>
+  <div class="vmeta"><span><b>175,016</b> faces · <b>90,753</b> verts</span><span>·</span><span><b>4,643,736</b> B</span><span>·</span><span>2 of 66 views (indices 29, 39; 180° apart) @ 518×518, masked, no cameras</span></div>
+  <div class="vbody">
+    <p class="obs">Recognizable side profile of the dinosaur skull from the first view, but very pale and washed-out: a thin single-side sheet with dark holes, ragged jaw edge and floating specks; the opposite view does not form a fused 3D skull. The baseline is a dark, detailed textured skull. Web GLB is 4.64 MB (175,016 triangles, 90,753 vertices); no simplification was needed.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>175,016 tris · 90,753 verts (2 per-view meshes, not fused)</dd></div><div><dt>GLB size</dt><dd>4.64 MB (4,643,736 B)</dd></div><div><dt>Input</dt><dd>2 of 66 views (indices 29, 39; 180° apart) @ 518×518, masked, no cameras</dd></div><div><dt>Runtime</dt><dd>45.1 s inference · 408.9 s total (180.1 s model load)</dd></div><div><dt>Peak memory</dt><dd>5,338.0 MB peak WS · VRAM 3,232.4 MiB alloc / 3,516 MiB reserved</dd></div><div><dt>Hardware</dt><dd>GPU hybrid fp16/fp32</dd></div><div><dt>Encoding</dt><dd>vertex-colour per-view meshes (2), no texture</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-mapanything">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/mapanything/fine_dino_skull_2v518.glb</span></div>
+  </div>
+</article></div>
+</section>
+
+<section id="table">
+  <div class="section-head">
+    <p class="eyebrow">Numbers</p>
+    <h2>Per-scene comparison table</h2>
+    <p>Values copied from each worker's <code>results.json</code>; "Runtime" means different things per method and includes model load only where stated. Memory columns: host peak working set / RSS, and GPU VRAM where a GPU ran. No metric here is an accuracy score.</p>
+  </div>
+  <div class="table-wrap"><table class="fixed compare"><colgroup><col style="width:11%"><col style="width:15%"><col style="width:17%"><col style="width:9%"><col style="width:18%"><col style="width:17%"><col style="width:13%"></colgroup>
+<thead><tr><th>Object</th><th>Input</th><th>Geometry</th><th class="num">GLB size</th><th>Runtime</th><th>Peak memory</th><th>Status</th></tr></thead>
+<tbody><tr><td><span class="tag" style="--accent:#ffd166"><span class="dot"></span>Baseline</span><span class="cell-note">web copy · locally built/optimised TripoSR-showcase copy</span></td>
+<td>66 of 66 frames</td><td>154,302 faces · 236,720 verts (web copy)</td><td class="num">9,574,656 B</td><td>n/a — pre-existing output (export-only manifest 353.3 s)</td><td>export-only stats: peak RSS 8,768.4 MB / VRAM 592 MB (not comparable)</td><td><span class="st ok">✓ reference</span></td></tr><tr><td><span class="tag" style="--accent:#ff9a72"><span class="dot"></span>OpenMVS</span></td>
+<td>66 of 66 views + SAM2 masks</td><td>18,580 faces · 14,895 verts (GLB; raw PLY 9,331 v)</td><td class="num">687,004 B</td><td>2,508.3 s logged incl. ~30 min host pause (stages ≈387 s)</td><td>573.5 MB peak WS</td><td><span class="st warn">◐ Partial — torn skull geometry</span></td></tr><tr><td><span class="tag" style="--accent:#7fd1ae"><span class="dot"></span>DA3-SMALL</span></td>
+<td>12 of 66 views (azimuth-even) @ 504×504, pose-free</td><td>139,999 tris · 70,049 verts (Poisson mesh, not watertight)</td><td class="num">2,801,748 B</td><td>564.0 s inference+export on CPU (+64.4 s Poisson)</td><td>1,582.3 MB peak RSS (CPU)</td><td><span class="st warn">◐ Partial — lumpy skull, teeth lost</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
+<td>1 masked frame: 000.png (900×900)</td><td>60,000 faces · 29,980 verts (web GLB)</td><td class="num">1,560,868 B</td><td>115.0 s in-process · 153.3 s wall</td><td>3,581 MB peak RSS (CPU)</td><td><span class="st warn">◐ Partial — softened skull</span></td></tr><tr><td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map</span></td>
+<td>6 of 66 frames @ 518×518 crop</td><td>282,372 points (POINTS primitive; no mesh)</td><td class="num">4,236,444 B</td><td>279.6 s inference (46.6 s/frame) · 367.3 s run total</td><td>VRAM 4,509.6 MB allocated / 5,700 MB reserved (WDDM spill)</td><td><span class="st warn">◐ OK — 6-frame point cloud</span></td></tr><tr><td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span></td>
+<td>2 of 66 views (indices 29, 39; 180° apart) @ 518×518, masked, no cameras</td><td>175,016 tris · 90,753 verts (2 per-view meshes, not fused)</td><td class="num">4,643,736 B</td><td>45.1 s inference · 408.9 s total (180.1 s model load)</td><td>5,338.0 MB peak WS · VRAM 3,232.4 MiB alloc / 3,516 MiB reserved</td><td><span class="st warn">◐ OK — single-side profile</span></td></tr></tbody></table></div>
+</section>
+
+<section id="notes">
+  <div class="section-head">
+    <p class="eyebrow">What the comparison shows</p>
+    <h2>Honest scene notes</h2>
+    <p>Observations from the worker projects' records; qualitative and never a substitute for a geometric accuracy measurement.</p>
+  </div>
+  <div class="notes"><div class="note" style="--accent:#ffd166">
+  <h3><span class="dot" aria-hidden="true"></span>Thesis baseline — reference</h3>
+  <p>Complete textured skull with sharp dark-brown bone texture and teeth. Not in _shared/baseline: built locally by the TripoSR worker (`build_glb.mjs --faces 60000 --tex 1024 --quality 82 --error 0.002`); simplification stopped at 154,302 faces (9.57 MB, WebP baseColor 1024×347).</p>
+</div><div class="note" style="--accent:#ff9a72">
+  <h3><span class="dot" aria-hidden="true"></span>OpenMVS — Partial — torn skull geometry</h3>
+  <p>66/66 views at 900→480 px; 18,580 faces; partial/torn skull versus the complete baseline. Logged wall time 2,508 s includes a ~30 min environment pause during ReconstructMesh; the stages themselves total ≈387 s.</p>
+</div><div class="note" style="--accent:#7fd1ae">
+  <h3><span class="dot" aria-hidden="true"></span>DA3-SMALL — Partial — lumpy skull, teeth lost</h3>
+  <p>12 of 66 frames. The skull&#x27;s cranium and snout are recognizable as a lumpy surface; teeth and eye-socket detail are lost. Baseline is the TripoSR showcase&#x27;s locally built copy (9.57 MB, 154,302 faces, 1024×347 texture) reused as instructed, not re-optimised here. Object cloud 378,506 of 1,828,916 full-scene points kept at confidence threshold 1.09; Poisson depth 9, 139,999 tris in 64.4 s.</p>
+</div><div class="note" style="--accent:#7cc4ff">
+  <h3><span class="dot" aria-hidden="true"></span>TripoSR — Partial — softened skull</h3>
+  <p>A skull-like form with two dark eye sockets, a nasal region and an open lower jaw lined with tooth-like bumps; the snout is shortened and rounded, bone edges are soft, and colour breaks into blurred cream/grey/brown patches instead of the baseline&#x27;s sharp dark-brown bone texture and teeth. The raw mesh (109,654 faces, watertight, 12 components of which the main shell is 99.8%) was decimated to 60,000 for the web. No prebuilt baseline existed for this scene in _shared/baseline (the other five baselines are copies of shared assets), so its comparison GLB was built locally from the scene&#x27;s object_display.glb with the same shared build_glb.mjs flags; quadric simplification stopped at 154,302 faces / 9.57 MB at the 0.002 error tolerance instead of the 60,000-face target.</p>
+</div><div class="note" style="--accent:#c7a2ff">
+  <h3><span class="dot" aria-hidden="true"></span>LingBot-Map — OK — 6-frame point cloud</h3>
+  <p>First 6 frames (000.png–005.png) of 66 → 41% of pixels pass depth_conf &gt; 1.5 (652,632 / 1,609,944); voxel grid diag/800 → 282,372 points. Raw stacked per-frame unprojections (no TSDF/ICP fusion → ghosting between frames); POINTS-only cloud — no mesh, normals or texture.</p>
+</div><div class="note" style="--accent:#f2a33a">
+  <h3><span class="dot" aria-hidden="true"></span>MapAnything — OK — single-side profile</h3>
+  <p>Recognizable side profile of the dinosaur skull from the first view, but very pale and washed-out: a thin single-side sheet with dark holes, ragged jaw edge and floating specks; the opposite view does not form a fused 3D skull. The baseline is a dark, detailed textured skull. Web GLB is 4.64 MB (175,016 triangles, 90,753 vertices); no simplification was needed.</p>
+</div></div>
+</section>
+
+<section class="tight" id="facts">
+  <div class="panel">
+    <h3>Scene facts</h3>
+    <ul>
+      <li><b>Source pipeline output:</b> <code>final/object_display.glb</code> (64,795,048 B on disk; 866,016 faces, 2,586,676 vertices; 66 views used of 66 source frames).</li>
+      <li><b>Export-only stats (not comparable):</b> final/stats.json stage <code>export</code>, runtime 353.306 s, peak RSS 8,768.4 MB, peak VRAM 592 MB.</li>
+      <li><b>Baseline web copy used on the hub:</b> <code>triposr/site/baseline/fine_dino_skull.glb</code> — locally built/optimised TripoSR-showcase copy (`build_glb.mjs` / `bake_vcolor.mjs` from the shared tooling); 154,302 faces, 236,720 verts, 9,574,656 B, texture:(1024, 347) RGB (WebP baseColor).</li>
+      <li><b>Mirrored results on this page:</b> 6 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything).</li>
+      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li></ul></li>
+    </ul>
+  </div>
+</section>
+<section class="tight" id="also">
+  <div class="panel">
+    <h3>Also on the standalone sites / notes (not mirrored)</h3>
+    <ul><li><b>OpenMVS — OpenMVS site baseline copy (sloppy mode, 59,026 faces):</b> Hub standardises on one baseline per scene; uses the higher-fidelity 154,302-face TripoSR-worker copy instead. <span class="muted">(1,368,544 B)</span> <a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a></li><li><b>DA3-SMALL — DA3 official-format object point cloud (200,000 points):</b> Hub mirrors the Poisson mesh of the same run (primary renderable result); the point-cloud GLB stays on the standalone site. <span class="muted">(3,200,936 B)</span> <a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a></li></ul>
+    <p class="small muted">The hub mirrors one primary result per solution per scene to keep the repository around 155 MB. Complete records, logs, extra variants and failure evidence are on the standalone sites linked from <a href="./sources.html">Sources &amp; reproduce</a>.</p>
+  </div>
+</section>
+<nav class="pager" aria-label="Scene navigation"><a class="prev" href="./ganesha.html"><small>← Previous scene</small>Ganesha</a><a class="next" href="./fine_fence.html"><small>Next scene →</small>Fine fence</a></nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Thesis 3D comparison hub · v2 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div class="flinks">
+      <a href="./index.html">Overview</a>
+      <a href="./findings.html">Findings</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./manifest.json">manifest.json</a>
+      <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bust (bust) — Thesis 3D Hub</title>
-<meta name="description" content="Side-by-side 3D comparison for bust: thesis pipeline baseline and alternative results, with input counts, sizes, runtimes and honest notes.">
+<meta name="description" content="Side-by-side 3D comparison for bust: thesis pipeline baseline and every available alternative result, with inputs, geometry counts, size, runtime, memory and honest notes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/site.css">
 <script type="module" src="./model-viewer.min.js"></script>
@@ -20,37 +20,37 @@
     <nav class="topnav" aria-label="Primary"><a href="./index.html">Overview</a><a href="./findings.html">Findings</a><a href="./sources.html">Sources &amp; reproduce</a><a class="ext" href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub repo</a></nav>
   </div>
 </header>
-<div class="scenebar"><div class="wrap"><span class="lbl">Scenes</span><a href="./templeRing.html">templeRing</a><a href="./fine-octopus.html">fine_octopus</a><a href="./bust.html" aria-current="page">bust</a><a href="./ganesha.html">ganesha</a><a href="./fine-plant.html">fine_plant</a><a href="./fine-dino-skull.html">fine_dino_skull</a><a href="./dinoRing.html">dinoRing</a></div></div>
+<div class="scenebar"><div class="wrap"><span class="lbl">Scenes</span><a href="./templeRing.html">Temple ring</a><a href="./dinoRing.html">Dino ring</a><a href="./templeSparse.html">Temple sparse</a><a href="./dinoSparse.html">Dino sparse</a><a href="./bust.html" aria-current="page">Bust</a><a href="./ganesha.html">Ganesha</a><a href="./fine_dino_skull.html">Fine dino skull</a><a href="./fine_fence.html">Fine fence</a><a href="./fine_flower.html">Fine flower</a><a href="./fine_octopus.html">Fine octopus</a><a href="./fine_plant.html">Fine plant</a><a href="./ignatius.html">Ignatius</a></div></div>
 <main id="main">
 <div class="wrap">
 <div class="pagehead">
-  <div class="crumbs"><a href="./index.html">Overview</a> / Scene 03 · bust</div>
-  <p class="eyebrow">Scene 03 · bust</p>
+  <div class="crumbs"><a href="./index.html">Overview</a> / Scene 05 · bust</div>
+  <p class="eyebrow">Scene 05 · bust</p>
   <h1>Bust</h1>
-  <p class="lead">Sculpted bust; 52 photos of which 47 were used, 1504×2256 source frames.</p>
-  <ul class="chips"><li><b>Baseline:</b> 47 of 52 photos · 60,000 faces · 2.18 MB web copy</li><li><b>Viewers:</b> 2 (baseline + 1 alternative cards)</li><li><b>Solutions with a viewer:</b> TripoSR</li></ul>
-  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer / F-score / PSNR / SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets differ:</b> Baseline: 47 of 52 photos + COLMAP 4.2.1 SfM/dense stereo. Alternatives on this page: TripoSR — 1 masked frame: 21.jpg (1504×2256). Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+  <p class="lead">Sculpted bust; 52 photos (47 used) at 1504×2256.</p>
+  <ul class="chips"><li><b>Baseline:</b> 47 views · 60,000 faces · 2.18 MB web copy</li><li><b>Viewers:</b> 6 (baseline + 5 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 47 frames; OpenMVS: 48 of 52 views + SAM2 masks; DA3-SMALL: 12 of 52 views (azimuth-even) @ 336×504, pose-free; TripoSR: 1 masked frame: 21.jpg (1504×2256); LingBot-Map: 6 of 52 frames @ 518×518 crop; MapAnything: 2 of 52 views (indices 10, 35; 180° apart) @ 336×518, masked, no cameras. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
 </div>
 
 <section id="baseline">
   <div class="section-head">
     <p class="eyebrow">Reference</p>
     <h2>Thesis pipeline baseline</h2>
-    <p>Web-optimised copy of the existing pipeline's <code>object_display.glb</code> (160,784 faces, 14,771,624 B source → 60,000 faces, 2,182,604 B web copy). Runtime and memory in the pipeline's <code>final/stats.json</code> come from an export-only step and are not comparable with the solvers below.</p>
+    <p>Web-optimised copy of the pipeline output: <code>object_display.glb</code> 14,771,624 B · 160,784 faces · 480,668 vertices from 47 frames → 60,000 faces, 2,182,604 B web copy. Export-only <code>final/stats.json</code> runtime 459.1 s / peak RSS 4,841.8 MB / VRAM 620 MB are not comparable with solver runs.</p>
   </div>
   <article class="vcard feature" id="baseline-bust" style="--accent:#ffd166">
   <header class="vhead">
     <div>
-      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline (baseline) <span class="sep">·</span> <span class="vrole">Reference · 47 of 52 photos</span></div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline (baseline) <span class="sep">·</span> <span class="vrole">Reference · 47 of 52 frames</span></div>
       <h3>Thesis pipeline baseline — 60,000-face web copy</h3>
     </div>
     <span class="pill ok">Reference — complete 360° web copy</span>
   </header>
-  <div class="vstage"><model-viewer src="assets/baseline/bust.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="Multi-view baseline reconstruction of bust, a textured sculpted bust with dark hair"></model-viewer></div>
-  <div class="vmeta"><span><b>60,000</b> faces</span><span>·</span><span><b>54,537</b> vertices</span><span>·</span><span><b>2,182,604</b> B</span><span>·</span><span>47 of 52 photos</span></div>
+  <div class="vstage"><model-viewer src="assets/baseline/bust.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="Thesis pipeline baseline reconstruction of Bust, web-optimised copy"></model-viewer></div>
+  <div class="vmeta"><span><b>60,000</b> faces · <b>54,537</b> verts</span><span>·</span><span><b>2,182,604</b> B</span><span>·</span><span>47 of 52 frames</span></div>
   <div class="vbody">
-    <p class="obs">Complete textured bust with dark hair and sharper facial features — the direct contrast to the TripoSR card, whose hair comes out pale and whose back of head is skin-toned.</p>
-    <dl class="facts"><div><dt>Output</dt><dd>60,000 faces · 54,537 verts (web copy)</dd></div><div><dt>GLB size</dt><dd>2.18 MB (2,182,604 B)</dd></div><div><dt>Input</dt><dd>47 of 52 photos</dd></div><div><dt>Runtime</dt><dd>n/a (pre-existing output); final stats.json runtime is export-only (459.1 s) — not comparable</dd></div><div><dt>Hardware</dt><dd>pre-existing pipeline output</dd></div><div><dt>Encoding</dt><dd>texture, WebP baseColor 1024×354</dd></div></dl>
+    <p class="obs">Complete textured bust with dark hair and sharper facial features. Source 1504×2256 photos; web copy 60,000 faces, WebP baseColor 1024×354.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>60,000 faces · 54,537 verts (web copy)</dd></div><div><dt>GLB size</dt><dd>2.18 MB (2,182,604 B)</dd></div><div><dt>Input</dt><dd>47 of 52 frames</dd></div><div><dt>Runtime</dt><dd>n/a — pre-existing output (export-only manifest 459.1 s)</dd></div><div><dt>Peak memory</dt><dd>export-only stats: peak RSS 4,841.8 MB / VRAM 620 MB (not comparable)</dd></div><div><dt>Hardware</dt><dd>pre-existing pipeline output</dd></div><div><dt>Encoding</dt><dd>texture (1024, 354)</dd></div></dl>
     <div class="vlinks"><a href="./sources.html#baseline">Baseline provenance</a><span class="spacer"></span><span class="muted mono">assets/baseline/bust.glb</span></div>
   </div>
 </article>
@@ -58,40 +58,129 @@
 
 <section id="results">
   <div class="section-head">
-    <p class="eyebrow">Alternative results</p>
-    <h2>Viewer cards</h2>
-    <p>Each card lists the solution, its input budget, output size, runtime and hardware, followed by the measured size and face/point count.</p>
+    <p class="eyebrow">Side by side</p>
+    <h2>Every available object for bust</h2>
+    <p>One primary result per solution that ran this scene (5 of 5 alternatives). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
   </div>
-  <div class="cards"><article class="vcard" id="triposr-bust" style="--accent:#7cc4ff">
+  <div class="cards"><article class="vcard" id="openmvs-bust" style="--accent:#ff9a72">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>OpenMVS v2.4.0 + dev 663dfe4 <span class="sep">·</span> <span class="vrole">Masked MVS chain · primary result</span></div>
+      <h3>OpenMVS · COLMAP poses + masks → textured mesh</h3>
+    </div>
+    <span class="pill warn">Reduced — 320×480, part of bust missing</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/openmvs/bust_fixed.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1.2" environment-image="neutral" camera-orbit="30deg 70deg 120%" field-of-view="30deg" alt="OpenMVS reconstruction of bust textured with the develop build, Reduced — 320×480, part of bust missing"></model-viewer></div>
+  <div class="vmeta"><span><b>43,965</b> faces · <b>26,755</b> verts</span><span>·</span><span><b>1,226,528</b> B</span><span>·</span><span>48 of 52 views + SAM2 masks</span></div>
+  <div class="vbody">
+    <p class="obs">48/52 views registered; source 1504×2256 downscaled to 320×480. Clean texture, but part of the bust is missing/simplified versus the complete baseline.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>43,965 faces · 26,755 verts (GLB; raw PLY 22,065 v)</dd></div><div><dt>GLB size</dt><dd>1.23 MB (1,226,528 B)</dd></div><div><dt>Input</dt><dd>48 of 52 views + SAM2 masks</dd></div><div><dt>Runtime</dt><dd>284.8 s MVS chain (276.6 s geometry + 8.2 s develop texture)</dd></div><div><dt>Peak memory</dt><dd>306.1 MB peak WS</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>texture 1024×1024) WebP (OpenMVS atlas)</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-openmvs-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-openmvs">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/openmvs/bust_fixed.glb</span></div>
+  </div>
+</article><article class="vcard" id="da3-bust" style="--accent:#7fd1ae">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Depth Anything 3 (DA3-SMALL) <span class="sep">·</span> <span class="vrole">Pose-free run · 12 views · post-hoc mesh</span></div>
+      <h3>DA3-SMALL · 12 azimuth-even views → Poisson mesh</h3>
+    </div>
+    <span class="pill warn">Partial — lumpy, lower body smeared</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/da3/bust_poisson.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="DA3-SMALL Poisson mesh of bust from 12 azimuth-even views, Partial — lumpy, lower body smeared"></model-viewer></div>
+  <div class="vmeta"><span><b>140,000</b> faces · <b>70,626</b> verts</span><span>·</span><span><b>2,810,988</b> B</span><span>·</span><span>12 of 52 views (azimuth-even) @ 336×504, pose-free</span></div>
+  <div class="vbody">
+    <p class="obs">12 azimuth-even views from 48 calibrated cameras (52 input images in the folder). A person in a white shirt with a face and arm is recognizable in the Poisson mesh, but the surface is lumpy, the lower body is smeared/dark, and stray points trail off; the baseline&#x27;s crisp facial and clothing detail is not reached. Object cloud 925,284 of 1,219,277 full-scene points kept at confidence threshold 1.07; Poisson depth 9, 140,000 tris in 391.8 s.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>140,000 tris · 70,626 verts (Poisson mesh, not watertight)</dd></div><div><dt>GLB size</dt><dd>2.81 MB (2,810,988 B)</dd></div><div><dt>Input</dt><dd>12 of 52 views (azimuth-even) @ 336×504, pose-free</dd></div><div><dt>Runtime</dt><dd>306.4 s inference+export on CPU (+391.8 s Poisson)</dd></div><div><dt>Peak memory</dt><dd>1,087.4 MB peak RSS (CPU)</dd></div><div><dt>Hardware</dt><dd>CPU only</dd></div><div><dt>Encoding</dt><dd>vertex colour Poisson mesh (open3d; post-hoc, not watertight)</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-da3">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/da3/bust_poisson.glb</span></div>
+  </div>
+</article><article class="vcard" id="triposr-bust" style="--accent:#7cc4ff">
   <header class="vhead">
     <div>
       <div class="vwho"><span class="dot" aria-hidden="true"></span>TripoSR <span class="sep">·</span> <span class="vrole">Single-image generative run</span></div>
       <h3>TripoSR · single masked frame → vertex-colour mesh</h3>
     </div>
-    <span class="pill info">OK · 1 image (generative)</span>
+    <span class="pill info">OK — face reads, hair pale</span>
   </header>
-  <div class="vstage"><model-viewer src="assets/triposr/bust.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="TripoSR single-image mesh of the bust, upright face and shoulders with pale hair"></model-viewer></div>
-  <div class="vmeta"><span><b>60,000</b> faces</span><span>·</span><span><b>30,022</b> vertices</span><span>·</span><span><b>1,562,048</b> B</span><span>·</span><span>1 masked frame: 21.jpg</span></div>
+  <div class="vstage"><model-viewer src="assets/triposr/bust.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="TripoSR single-image mesh of bust, OK — face reads, hair pale"></model-viewer></div>
+  <div class="vmeta"><span><b>60,000</b> faces · <b>30,022</b> verts</span><span>·</span><span><b>1,562,048</b> B</span><span>·</span><span>1 masked frame: 21.jpg (1504×2256)</span></div>
   <div class="vbody">
-    <p class="obs">Face, neck and polo-shirt shoulders read clearly and upright at the right proportions (frame 21.jpg chosen because frame 0 shows the back of the head). Hair comes out pale grey/blue-white instead of dark, the back of the head is skin-toned and features are blurred. Raw mesh 139,196 faces in 13 components (main shell 94.9%), decimated to 60,000 for the web.</p>
-    <dl class="facts"><div><dt>Output</dt><dd>60,000 faces · 30,022 verts (web GLB)</dd></div><div><dt>GLB size</dt><dd>1.56 MB (1,562,048 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: 21.jpg (1504×2256)</dd></div><div><dt>Runtime</dt><dd>322.1 s in-process · 383.0 s wall · 3,700 MB peak RSS</dd></div><div><dt>Hardware</dt><dd>CPU only (GPU unused)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), no texture</dd></div></dl>
+    <p class="obs">The face, neck and polo-shirt shoulders read clearly and are upright at the right proportions. The raw mesh has 13 connected components: the main shell holds 94.9% of the faces, plus a 6,572-face secondary shell and small floating fragments. Colour is the weak point: hair comes out pale grey/blue-white instead of dark, the back of the head is a skin-toned patch, and facial features are blurred, whereas the baseline keeps dark hair and sharper features. The source is a 1504×2256 portrait frame, so the face crop itself is detailed.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>60,000 faces · 30,022 verts (web GLB)</dd></div><div><dt>GLB size</dt><dd>1.56 MB (1,562,048 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: 21.jpg (1504×2256)</dd></div><div><dt>Runtime</dt><dd>322.1 s in-process · 383.0 s wall</dd></div><div><dt>Peak memory</dt><dd>3,700 MB peak RSS (CPU)</dd></div><div><dt>Hardware</dt><dd>CPU only (GPU unused)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), sRGB→linear, no texture; matte material</dd></div></dl>
     <div class="vlinks"><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-triposr-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-triposr">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/triposr/bust.glb</span></div>
   </div>
+</article><article class="vcard" id="lingbot-bust" style="--accent:#c7a2ff">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>LingBot-Map (fp16) <span class="sep">·</span> <span class="vrole">Streaming 6-frame run · point cloud only</span></div>
+      <h3>LingBot-Map fp16 · 6 frames → coloured point cloud</h3>
+    </div>
+    <span class="pill warn">OK — 6-frame point cloud</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/lingbot/bust_6f_points.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="LingBot-Map 6-frame coloured point cloud of bust"></model-viewer></div>
+  <div class="vmeta"><span><b>289,165</b> points</span><span>·</span><span><b>4,338,336</b> B</span><span>·</span><span>6 of 52 frames @ 518×518 crop</span></div>
+  <div class="vbody">
+    <p class="obs">First 6 frames in numeric order (0.jpg–5.jpg) of 52 → 51% of pixels pass depth_conf &gt; 1.5 (813,496 / 1,609,944); voxel grid diag/800 → 289,165 points. Raw stacked per-frame unprojections (no TSDF/ICP fusion → ghosting between frames); POINTS-only cloud — no mesh, normals or texture.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>289,165 points (POINTS primitive; no mesh)</dd></div><div><dt>GLB size</dt><dd>4.34 MB (4,338,336 B)</dd></div><div><dt>Input</dt><dd>6 of 52 frames @ 518×518 crop</dd></div><div><dt>Runtime</dt><dd>233.1 s inference (38.8 s/frame) · 348.6 s run total</dd></div><div><dt>Peak memory</dt><dd>VRAM 4,509.6 MB allocated / 5,700 MB reserved (WDDM spill)</dd></div><div><dt>Hardware</dt><dd>GPU fp16 + SDPA</dd></div><div><dt>Encoding</dt><dd>POINTS primitive · vertex colour · no mesh or texture</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-lingbot-map" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-lingbot">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/lingbot/bust_6f_points.glb</span></div>
+  </div>
+</article><article class="vcard" id="mapanything-bust" style="--accent:#f2a33a">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>MapAnything (apache) <span class="sep">·</span> <span class="vrole">2-view run · image-only</span></div>
+      <h3>MapAnything · 2 opposite masked views → per-view meshes</h3>
+    </div>
+    <span class="pill warn">OK — single-side sheets</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/mapanything/bust_2v518.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1.05" environment-image="neutral" alt="MapAnything reconstruction of bust from two opposite masked views, OK — single-side sheets"></model-viewer></div>
+  <div class="vmeta"><span><b>211,998</b> faces · <b>107,441</b> verts</span><span>·</span><span><b>5,554,788</b> B</span><span>·</span><span>2 of 52 views (indices 10, 35; 180° apart) @ 336×518, masked, no cameras</span></div>
+  <div class="vbody">
+    <p class="obs">Two photo-coloured sheets of the same person: the front face and shoulders (view 0) and a back-of-head/oblique view (view 1). At the default front orbit it reads as a convincing head-and-shoulders cut-out; orbiting exposes two intersecting, non-fused sheets with torn shoulder/neck edges rather than a closed bust. The baseline is a complete 3D bust. Web GLB was quadric-simplified from 289,914 to 211,998 triangles (73%) to stay within the 6 MB budget; the PLY keeps all 146,766 valid points.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>211,998 tris · 107,441 verts (2 per-view meshes, not fused)</dd></div><div><dt>GLB size</dt><dd>5.55 MB (5,554,788 B)</dd></div><div><dt>Input</dt><dd>2 of 52 views (indices 10, 35; 180° apart) @ 336×518, masked, no cameras</dd></div><div><dt>Runtime</dt><dd>41.3 s inference · 376.2 s total (284.7 s model load)</dd></div><div><dt>Peak memory</dt><dd>4,083.4 MB peak WS · VRAM 2,993.9 MiB alloc / 3,228 MiB reserved</dd></div><div><dt>Hardware</dt><dd>GPU hybrid fp16/fp32</dd></div><div><dt>Encoding</dt><dd>vertex-colour per-view meshes (2), no texture · simplified ≤6 MB</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-mapanything">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/mapanything/bust_2v518.glb</span></div>
+  </div>
 </article></div>
+</section>
+
+<section id="table">
+  <div class="section-head">
+    <p class="eyebrow">Numbers</p>
+    <h2>Per-scene comparison table</h2>
+    <p>Values copied from each worker's <code>results.json</code>; "Runtime" means different things per method and includes model load only where stated. Memory columns: host peak working set / RSS, and GPU VRAM where a GPU ran. No metric here is an accuracy score.</p>
+  </div>
+  <div class="table-wrap"><table class="fixed compare"><colgroup><col style="width:11%"><col style="width:15%"><col style="width:17%"><col style="width:9%"><col style="width:18%"><col style="width:17%"><col style="width:13%"></colgroup>
+<thead><tr><th>Object</th><th>Input</th><th>Geometry</th><th class="num">GLB size</th><th>Runtime</th><th>Peak memory</th><th>Status</th></tr></thead>
+<tbody><tr><td><span class="tag" style="--accent:#ffd166"><span class="dot"></span>Baseline</span><span class="cell-note">web copy · shared `_shared/baseline` copy</span></td>
+<td>47 of 52 frames</td><td>60,000 faces · 54,537 verts (web copy)</td><td class="num">2,182,604 B</td><td>n/a — pre-existing output (export-only manifest 459.1 s)</td><td>export-only stats: peak RSS 4,841.8 MB / VRAM 620 MB (not comparable)</td><td><span class="st ok">✓ reference</span></td></tr><tr><td><span class="tag" style="--accent:#ff9a72"><span class="dot"></span>OpenMVS</span></td>
+<td>48 of 52 views + SAM2 masks</td><td>43,965 faces · 26,755 verts (GLB; raw PLY 22,065 v)</td><td class="num">1,226,528 B</td><td>284.8 s MVS chain (276.6 s geometry + 8.2 s develop texture)</td><td>306.1 MB peak WS</td><td><span class="st warn">◐ Reduced — 320×480, part of bust missing</span></td></tr><tr><td><span class="tag" style="--accent:#7fd1ae"><span class="dot"></span>DA3-SMALL</span></td>
+<td>12 of 52 views (azimuth-even) @ 336×504, pose-free</td><td>140,000 tris · 70,626 verts (Poisson mesh, not watertight)</td><td class="num">2,810,988 B</td><td>306.4 s inference+export on CPU (+391.8 s Poisson)</td><td>1,087.4 MB peak RSS (CPU)</td><td><span class="st warn">◐ Partial — lumpy, lower body smeared</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
+<td>1 masked frame: 21.jpg (1504×2256)</td><td>60,000 faces · 30,022 verts (web GLB)</td><td class="num">1,562,048 B</td><td>322.1 s in-process · 383.0 s wall</td><td>3,700 MB peak RSS (CPU)</td><td><span class="st info">✓ OK — face reads, hair pale</span></td></tr><tr><td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map</span></td>
+<td>6 of 52 frames @ 518×518 crop</td><td>289,165 points (POINTS primitive; no mesh)</td><td class="num">4,338,336 B</td><td>233.1 s inference (38.8 s/frame) · 348.6 s run total</td><td>VRAM 4,509.6 MB allocated / 5,700 MB reserved (WDDM spill)</td><td><span class="st warn">◐ OK — 6-frame point cloud</span></td></tr><tr><td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span></td>
+<td>2 of 52 views (indices 10, 35; 180° apart) @ 336×518, masked, no cameras</td><td>211,998 tris · 107,441 verts (2 per-view meshes, not fused)</td><td class="num">5,554,788 B</td><td>41.3 s inference · 376.2 s total (284.7 s model load)</td><td>4,083.4 MB peak WS · VRAM 2,993.9 MiB alloc / 3,228 MiB reserved</td><td><span class="st warn">◐ OK — single-side sheets</span></td></tr></tbody></table></div>
 </section>
 
 <section id="notes">
   <div class="section-head">
     <p class="eyebrow">What the comparison shows</p>
     <h2>Honest scene notes</h2>
-    <p>Observations copied from the worker projects' records; they are qualitative and do not establish geometric accuracy.</p>
+    <p>Observations from the worker projects' records; qualitative and never a substitute for a geometric accuracy measurement.</p>
   </div>
   <div class="notes"><div class="note" style="--accent:#ffd166">
-  <h3><span class="dot" aria-hidden="true"></span>Baseline — Complete, textured reference</h3>
-  <p>47 of 52 photos: complete textured bust that keeps dark hair and sharper facial features.</p>
+  <h3><span class="dot" aria-hidden="true"></span>Thesis baseline — reference</h3>
+  <p>Complete textured bust with dark hair and sharper facial features. Source 1504×2256 photos; web copy 60,000 faces, WebP baseColor 1024×354.</p>
+</div><div class="note" style="--accent:#ff9a72">
+  <h3><span class="dot" aria-hidden="true"></span>OpenMVS — Reduced — 320×480, part of bust missing</h3>
+  <p>48/52 views registered; source 1504×2256 downscaled to 320×480. Clean texture, but part of the bust is missing/simplified versus the complete baseline.</p>
+</div><div class="note" style="--accent:#7fd1ae">
+  <h3><span class="dot" aria-hidden="true"></span>DA3-SMALL — Partial — lumpy, lower body smeared</h3>
+  <p>12 azimuth-even views from 48 calibrated cameras (52 input images in the folder). A person in a white shirt with a face and arm is recognizable in the Poisson mesh, but the surface is lumpy, the lower body is smeared/dark, and stray points trail off; the baseline&#x27;s crisp facial and clothing detail is not reached. Object cloud 925,284 of 1,219,277 full-scene points kept at confidence threshold 1.07; Poisson depth 9, 140,000 tris in 391.8 s.</p>
 </div><div class="note" style="--accent:#7cc4ff">
-  <h3><span class="dot" aria-hidden="true"></span>TripoSR — Face reads, colour drifts</h3>
-  <p>One 1504×2256 frame (21.jpg, not the first file which shows the back of the head): face, neck and polo-shirt shoulders read clearly and upright; hair is pale grey/blue-white, the back of the head is skin-toned and features are blurred; 13 raw components.</p>
+  <h3><span class="dot" aria-hidden="true"></span>TripoSR — OK — face reads, hair pale</h3>
+  <p>The face, neck and polo-shirt shoulders read clearly and are upright at the right proportions. The raw mesh has 13 connected components: the main shell holds 94.9% of the faces, plus a 6,572-face secondary shell and small floating fragments. Colour is the weak point: hair comes out pale grey/blue-white instead of dark, the back of the head is a skin-toned patch, and facial features are blurred, whereas the baseline keeps dark hair and sharper features. The source is a 1504×2256 portrait frame, so the face crop itself is detailed.</p>
+</div><div class="note" style="--accent:#c7a2ff">
+  <h3><span class="dot" aria-hidden="true"></span>LingBot-Map — OK — 6-frame point cloud</h3>
+  <p>First 6 frames in numeric order (0.jpg–5.jpg) of 52 → 51% of pixels pass depth_conf &gt; 1.5 (813,496 / 1,609,944); voxel grid diag/800 → 289,165 points. Raw stacked per-frame unprojections (no TSDF/ICP fusion → ghosting between frames); POINTS-only cloud — no mesh, normals or texture.</p>
+</div><div class="note" style="--accent:#f2a33a">
+  <h3><span class="dot" aria-hidden="true"></span>MapAnything — OK — single-side sheets</h3>
+  <p>Two photo-coloured sheets of the same person: the front face and shoulders (view 0) and a back-of-head/oblique view (view 1). At the default front orbit it reads as a convincing head-and-shoulders cut-out; orbiting exposes two intersecting, non-fused sheets with torn shoulder/neck edges rather than a closed bust. The baseline is a complete 3D bust. Web GLB was quadric-simplified from 289,914 to 211,998 triangles (73%) to stay within the 6 MB budget; the PLY keeps all 146,766 valid points.</p>
 </div></div>
 </section>
 
@@ -99,20 +188,27 @@
   <div class="panel">
     <h3>Scene facts</h3>
     <ul>
-      <li><b>Baseline web copy:</b> 60,000 faces · 54,537 vertices · 2,182,604 B (2.18 MB) · WebP baseColor 1024×354 (EXT_texture_webp).</li>
-      <li><b>Baseline source:</b> <code>object_display.glb</code> 14,771,624 B · 160,784 faces · 480,668 vertices; built from 47 of 52 photos with COLMAP 4.2.1 + dense stereo + Poisson + isolation + texture.</li>
-      <li><b>Baseline origin on this hub:</b> _shared/baseline/bust.glb; final/stats.json export-only runtime 459.129 s (not comparable).</li>
-      <li><b>Mirrored results on this page:</b> 2 GLB cards — Baseline, TripoSR.</li>
+      <li><b>Source pipeline output:</b> <code>final/object_display.glb</code> (14,771,624 B on disk; 160,784 faces, 480,668 vertices; 47 views used of 52 source frames).</li>
+      <li><b>Export-only stats (not comparable):</b> final/stats.json stage <code>export</code>, runtime 459.129 s, peak RSS 4,841.8 MB, peak VRAM 620 MB.</li>
+      <li><b>Baseline web copy used on the hub:</b> <code>_shared/baseline/bust.glb</code> — shared `_shared/baseline` copy (web-optimised by the shared-assets worker); 60,000 faces, 54,537 verts, 2,182,604 B, texture:(1024, 354) RGB.</li>
+      <li><b>Mirrored results on this page:</b> 6 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything).</li>
+      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li></ul></li>
     </ul>
   </div>
 </section>
-
-<nav class="pager" aria-label="Scene navigation"><a class="prev" href="./fine-octopus.html"><small>← Previous scene</small>Fine octopus</a><a class="next" href="./ganesha.html"><small>Next scene →</small>Ganesha</a></nav>
+<section class="tight" id="also">
+  <div class="panel">
+    <h3>Also on the standalone sites / notes (not mirrored)</h3>
+    <ul><li><b>DA3-SMALL — DA3 official-format object point cloud (200,000 points):</b> Hub mirrors the Poisson mesh of the same run (primary renderable result); the point-cloud GLB stays on the standalone site. <span class="muted">(3,200,940 B)</span> <a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a></li></ul>
+    <p class="small muted">The hub mirrors one primary result per solution per scene to keep the repository around 155 MB. Complete records, logs, extra variants and failure evidence are on the standalone sites linked from <a href="./sources.html">Sources &amp; reproduce</a>.</p>
+  </div>
+</section>
+<nav class="pager" aria-label="Scene navigation"><a class="prev" href="./dinoSparse.html"><small>← Previous scene</small>Dino sparse</a><a class="next" href="./ganesha.html"><small>Next scene →</small>Ganesha</a></nav>
 </div>
 </main>
 <footer>
   <div class="wrap">
-    <div>Thesis 3D comparison hub · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div>Thesis 3D comparison hub · v2 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
     <div class="flinks">
       <a href="./index.html">Overview</a>
       <a href="./findings.html">Findings</a>

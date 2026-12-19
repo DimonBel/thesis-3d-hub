@@ -135,6 +135,34 @@ table.fixed .pill, table.fixed .tag { white-space: normal; }
 table.glance { min-width: 1000px; }
 table.budget, table.findings { min-width: 1020px; }
 table.repro { min-width: 780px; }
+table.baseprov { min-width: 1020px; }
+table.matrix2 { min-width: 1000px; }
+table.compare { min-width: 1040px; }
+table.notrun { min-width: 680px; }
+
+/* global scene x solution matrix */
+table.matrix2 th { text-align: center; }
+table.matrix2 th:first-child { text-align: left; }
+table.matrix2 td { padding: 6px 7px; text-align: center; vertical-align: middle; }
+table.matrix2 td:first-child { text-align: left; padding: 9px 12px; }
+table.matrix2 .mlink { color: var(--ink); display: block; }
+table.matrix2 .mlink:hover { text-decoration: none; color: var(--sand2); }
+table.matrix2 .mlink small { display: block; font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 400; letter-spacing: .02em; }
+.mcell { display: block; border-radius: 10px; padding: 7px 4px; font-family: var(--mono); font-size: 15px; font-weight: 700; line-height: 1.15; border: 1px solid var(--line); text-decoration: none; min-height: 52px; }
+.mcell small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 2px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+a.mcell:hover { text-decoration: none; filter: brightness(1.16); }
+.mcell.y { color: #b9f1c7; background: rgba(143, 224, 162, .08); border-color: rgba(143, 224, 162, .32); }
+.mcell.e { color: #ffe0a3; background: rgba(255, 209, 102, .08); border-color: rgba(255, 209, 102, .3); }
+.mcell.b { color: #ffb8ad; background: rgba(255, 139, 123, .09); border-color: rgba(255, 139, 123, .34); }
+.mcell.n { color: var(--dim); background: rgba(255, 255, 255, .015); font-weight: 500; font-size: 13px; border-style: dashed; }
+.mcell.n small { color: var(--dim); white-space: normal; overflow: visible; }
+
+/* per-scene comparison table status cell */
+.st { font-family: var(--mono); font-size: 11.5px; line-height: 1.35; display: inline; }
+.st.ok { color: #b9f1c7; } .st.info { color: #bfe5ff; } .st.warn { color: #ffe0a3; } .st.bad { color: #ffb8ad; }
+table.compare td { font-size: 13px; }
+table.compare .tag { white-space: normal; }
+table.compare td:first-child { vertical-align: top; }
 th { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 12px 14px; border-bottom: 1px solid var(--line2); background: rgba(255, 255, 255, .025); white-space: nowrap; vertical-align: bottom; }
 td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--soft); }
 tr:last-child td { border-bottom: 0; }
@@ -170,14 +198,14 @@ tbody tr:hover td { background: rgba(255, 255, 255, .018); }
 .sol .links .minor { color: var(--muted); font-weight: 500; }
 
 /* ---------- scene tiles ---------- */
-.scene-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 18px; }
+.scene-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(218px, 1fr)); gap: 14px; margin-top: 18px; }
 .scene-tile { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 14px; color: var(--ink); transition: border-color .15s ease, transform .15s ease, background .15s ease; }
 .scene-tile:hover { text-decoration: none; border-color: var(--sand); background: var(--panel2); transform: translateY(-2px); }
 .scene-tile .idx { font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: .1em; }
 .scene-tile h3 { font-family: var(--serif); font-size: 1.28rem; margin: 4px 0 6px; }
 .scene-tile p { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; flex: 1; }
-.scene-tile .tfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--sand2); border-top: 1px solid var(--line); padding-top: 10px; }
-.scene-tile .tfoot span { color: var(--muted); }
+.scene-tile .tfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 9px; flex-wrap: wrap; }
+.scene-tile .tgo { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--sand2); margin-top: 7px; }
 .mini-dots { display: inline-flex; gap: 4px; align-items: center; }
 .mini-dots i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
