@@ -28,8 +28,8 @@
   <p class="eyebrow">Scene 11 · fine_plant</p>
   <h1>Fine plant</h1>
   <p class="lead">Potted plant on a wooden stand; 45 frames at 450×450.</p>
-  <ul class="chips"><li><b>Baseline:</b> 45 views · 45,122 faces · 1.68 MB web copy</li><li><b>Viewers:</b> 6 (baseline + 5 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything</li></ul>
-  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 45 frames; OpenMVS: 45 of 45 views + SAM2 masks; DA3-SMALL: 12 of 45 views (azimuth-even) @ 504×504, pose-free; TripoSR: 1 masked frame: 000.png (450×450); LingBot-Map: 6 of 45 frames @ 518×518 crop; MapAnything: 2 of 45 views (indices 2, 13; 180° apart) @ 518×518, masked, no cameras. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+  <ul class="chips"><li><b>Baseline:</b> 45 views · 45,122 faces · 1.68 MB web copy</li><li><b>Viewers:</b> 7 (baseline + 6 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything, FLiTo</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 45 frames; OpenMVS: 45 of 45 views + SAM2 masks; DA3-SMALL: 12 of 45 views (azimuth-even) @ 504×504, pose-free; TripoSR: 1 masked frame: 000.png (450×450); LingBot-Map: 6 of 45 frames @ 518×518 crop; MapAnything: 2 of 45 views (indices 2, 13; 180° apart) @ 518×518, masked, no cameras; FLiTo: 1 masked frame: 000.png (518×518 RGBA). Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
 </div>
 
 <section id="baseline">
@@ -60,7 +60,7 @@
   <div class="section-head">
     <p class="eyebrow">Side by side</p>
     <h2>Every available object for fine_plant</h2>
-    <p>One primary result per solution — all five alternatives ran this scene (5 of 5). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
+    <p>One primary result per solution — all 6 alternatives ran this scene (6 of 6). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
   </div>
   <div class="cards"><article class="vcard" id="openmvs-fine_plant" style="--accent:#ff9a72">
   <header class="vhead">
@@ -137,6 +137,21 @@
     <dl class="facts"><div><dt>Output</dt><dd>186,238 tris · 103,860 verts (2 per-view meshes, not fused)</dd></div><div><dt>GLB size</dt><dd>5.15 MB (5,145,396 B)</dd></div><div><dt>Input</dt><dd>2 of 45 views (indices 2, 13; 180° apart) @ 518×518, masked, no cameras</dd></div><div><dt>Runtime</dt><dd>72.3 s inference · 356.7 s total (262.3 s model load)</dd></div><div><dt>Peak memory</dt><dd>5,795.1 MB peak WS · VRAM 3,232.4 MiB alloc / 3,516 MiB reserved</dd></div><div><dt>Hardware</dt><dd>GPU hybrid fp16/fp32</dd></div><div><dt>Encoding</dt><dd>vertex-colour per-view meshes (2), no texture</dd></div></dl>
     <div class="vlinks"><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-mapanything">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/mapanything/fine_plant_2v518.glb</span></div>
   </div>
+</article><article class="vcard" id="flito-fine_plant" style="--accent:#f472b6">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Apple FLiTo · 1-step <span class="sep">·</span> <span class="vrole">Single-image generative run · Colab Tesla T4</span></div>
+      <h3>FLiTo 1-step · single masked frame → SDF mesh</h3>
+    </div>
+    <span class="pill ok">Strong all round</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/flito/fine_plant.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="FLiTo single-image SDF mesh of fine_plant — Strong all round"></model-viewer></div>
+  <div class="vmeta"><span><b>120,000</b> faces · <b>59,941</b> verts</span><span>·</span><span><b>3,118,740</b> B</span><span>·</span><span>1 masked frame: 000.png (518×518 RGBA)</span></div>
+  <div class="vbody">
+    <p class="obs">Standout result: the potted Monstera on its wooden stand — individual variegated leaves, grey-white pot, four brown legs with white-dipped feet — is consistent from the front, side and back. Far more legible than the melted multi-view fine_plant baseline. The back view shows one slightly odd crossing leg and leaf undersides are flat blobs, but the silhouette is right from all three angles.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>120,000 faces · 59,941 verts (web GLB; raw Colab mesh 345,168 faces)</dd></div><div><dt>GLB size</dt><dd>3.12 MB (3,118,740 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: 000.png (518×518 RGBA)</dd></div><div><dt>Runtime</dt><dd>1.38 s 1-step gen + 3.00 s SDF mesh decode (7.1 s end-to-end HTTP)</dd></div><div><dt>Peak memory</dt><dd>not instrumented (Colab free Tesla T4: 16 GB VRAM, 12 GB system RAM, 2 vCPU)</dd></div><div><dt>Hardware</dt><dd>Colab free Tesla T4 16 GB (fp16, xformers)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), smooth normals, no texture · decimated ≤120k faces</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-flito-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-flito-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-flito">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/flito/fine_plant.glb</span></div>
+  </div>
 </article></div>
 </section>
 
@@ -154,7 +169,8 @@
 <td>12 of 45 views (azimuth-even) @ 504×504, pose-free</td><td>112,511 tris · 56,274 verts (Poisson mesh, not watertight)</td><td class="num">2,251,488 B</td><td>564.0 s inference+export on CPU (+37.8 s Poisson)</td><td>1,590.8 MB peak RSS (CPU)</td><td><span class="st bad">✕ Poor — ragged cluster with floaters</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
 <td>1 masked frame: 000.png (450×450)</td><td>60,000 faces · 29,987 verts (web GLB)</td><td class="num">1,561,068 B</td><td>133.3 s in-process · 208.4 s wall</td><td>3,221 MB peak RSS (CPU)</td><td><span class="st warn">◐ OK — pot and stand, leaves fused</span></td></tr><tr><td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map</span></td>
 <td>6 of 45 frames @ 518×518 crop</td><td>266,806 points (POINTS primitive; no mesh)</td><td class="num">4,002,952 B</td><td>164.6 s inference (27.4 s/frame) · 248.6 s run total</td><td>VRAM 4,509.6 MB allocated / 5,700 MB reserved (WDDM spill)</td><td><span class="st warn">◐ OK — 6-frame point cloud</span></td></tr><tr><td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span></td>
-<td>2 of 45 views (indices 2, 13; 180° apart) @ 518×518, masked, no cameras</td><td>186,238 tris · 103,860 verts (2 per-view meshes, not fused)</td><td class="num">5,145,396 B</td><td>72.3 s inference · 356.7 s total (262.3 s model load)</td><td>5,795.1 MB peak WS · VRAM 3,232.4 MiB alloc / 3,516 MiB reserved</td><td><span class="st warn">◐ OK — single-side, pale foliage</span></td></tr></tbody></table></div>
+<td>2 of 45 views (indices 2, 13; 180° apart) @ 518×518, masked, no cameras</td><td>186,238 tris · 103,860 verts (2 per-view meshes, not fused)</td><td class="num">5,145,396 B</td><td>72.3 s inference · 356.7 s total (262.3 s model load)</td><td>5,795.1 MB peak WS · VRAM 3,232.4 MiB alloc / 3,516 MiB reserved</td><td><span class="st warn">◐ OK — single-side, pale foliage</span></td></tr><tr><td><span class="tag" style="--accent:#f472b6"><span class="dot"></span>FLiTo</span></td>
+<td>1 masked frame: 000.png (518×518 RGBA)</td><td>120,000 faces · 59,941 verts (web GLB; raw Colab mesh 345,168 faces)</td><td class="num">3,118,740 B</td><td>1.38 s 1-step gen + 3.00 s SDF mesh decode (7.1 s end-to-end HTTP)</td><td>not instrumented (Colab free Tesla T4: 16 GB VRAM, 12 GB system RAM, 2 vCPU)</td><td><span class="st ok">✓ Strong all round</span></td></tr></tbody></table></div>
 </section>
 
 <section id="notes">
@@ -181,6 +197,9 @@
 </div><div class="note" style="--accent:#f2a33a">
   <h3><span class="dot" aria-hidden="true"></span>MapAnything — OK — single-side, pale foliage</h3>
   <p>MapAnything gives an upright, recognisable potted plant on its wooden stand, but the foliage is pale and lacy, the whole surface is a single thin sheet with torn edges, and black scraps float below and to the right. Web GLB 5.15 MB (186,238 triangles, 103,860 vertices), unsimplified.</p>
+</div><div class="note" style="--accent:#f472b6">
+  <h3><span class="dot" aria-hidden="true"></span>FLiTo — Strong all round</h3>
+  <p>Standout result: the potted Monstera on its wooden stand — individual variegated leaves, grey-white pot, four brown legs with white-dipped feet — is consistent from the front, side and back. Far more legible than the melted multi-view fine_plant baseline. The back view shows one slightly odd crossing leg and leaf undersides are flat blobs, but the silhouette is right from all three angles.</p>
 </div></div>
 </section>
 
@@ -191,11 +210,12 @@
       <li><b>Source pipeline output:</b> <code>final/object_display.glb</code> (4,393,288 B on disk; 45,122 faces, 134,457 vertices; 45 views used of 45 source frames).</li>
       <li><b>Export-only stats (not comparable):</b> final/stats.json stage <code>export</code>, runtime 191.161 s, peak RSS 9,728.5 MB, peak VRAM 592 MB.</li>
       <li><b>Baseline web copy used on the hub:</b> <code>_shared/baseline/fine_plant.glb</code> — shared `_shared/baseline` copy (web-optimised by the shared-assets worker); 45,122 faces, 40,608 verts, 1,683,096 B, texture:(1024, 382) RGB.</li>
-      <li><b>Mirrored results on this page:</b> 6 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything).</li>
-      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li></ul></li>
+      <li><b>Mirrored results on this page:</b> 7 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything, FLiTo).</li>
+      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li><li><a href="https://dimonbel.github.io/thesis-flito-showcase/" target="_blank" rel="noopener">FLiTo standalone site ↗</a> · <a href="./sources.html#src-flito">source record</a></li></ul></li>
     </ul>
   </div>
 </section>
+
 <section class="tight" id="also">
   <div class="panel">
     <h3>Also on the standalone sites / notes (not mirrored)</h3>
@@ -208,11 +228,12 @@
 </main>
 <footer>
   <div class="wrap">
-    <div>Thesis 3D comparison hub · v3 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div>Thesis 3D comparison hub · v4 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
     <div class="flinks">
       <a href="./index.html">Overview</a>
       <a href="./findings.html">Findings</a>
       <a href="./sources.html">Sources</a>
+      <a href="./colab-upgrades.html">Colab upgrades</a>
       <a href="./manifest.json">manifest.json</a>
       <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
     </div>

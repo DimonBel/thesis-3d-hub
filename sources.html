@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sources &amp; reproduce — Thesis 3D Hub v3</title>
-<meta name="description" content="Reproduce and source record for the 12-scene, 72-card thesis 3D comparison hub: per-scene baseline provenance, standalone sites, repositories, upstream links and local environments.">
+<title>Sources &amp; reproduce — Thesis 3D Hub v4</title>
+<meta name="description" content="Reproduce and source record for the 12-scene, 12×7 thesis 3D comparison hub with FLiTo and the Colab T4 upgrade runs: per-scene baseline provenance, standalone sites, repositories, upstream links and licences.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/site.css">
 <script type="module" src="./model-viewer.min.js"></script>
@@ -24,9 +24,9 @@
 <div class="wrap">
 <div class="pagehead">
   <div class="crumbs"><a href="./index.html">Overview</a> / Sources &amp; reproduce</div>
-  <p class="eyebrow">Reproduce · sources · provenance · v3</p>
+  <p class="eyebrow">Reproduce · sources · provenance · v4</p>
   <h1>Where every number, mesh and link comes from</h1>
-  <p class="lead">All inference ran locally on the author's machine (Windows 10, Intel Core i3-10100 4c/8t, 16 GB RAM, NVIDIA GTX 1650 SUPER 4 GB) in December 2026; nothing was uploaded to a cloud service. Input photographs and masks are not published — only derived meshes, point clouds, logs and measured records.</p>
+  <p class="lead">Local inference ran on the author's machine (Windows 10, Intel Core i3-10100 4c/8t, 16 GB RAM, NVIDIA GTX 1650 SUPER 4 GB); Apple FLiTo and the Colab T4 upgrade runs (DA3-LARGE-1.1, LingBot-Map 16 frames, MapAnything 8 views) ran in the author's own free Google Colab session on a Tesla T4 (16 GB VRAM, 12 GB RAM) in December 2026. No raw input photographs or masks are published — only derived meshes, point clouds, logs and measured records.</p>
   <div class="banner teal" role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>No external CDN, no telemetry</h2><p>The hub uses only relative paths and the unmodified bundled Google model-viewer 0.8.2 (<code>model-viewer.min.js</code>, 955,556 B, copied from <code>showcase/_shared</code>). Every external link below is an upstream project reference copied from the worker records; links are checked for HTTP 200 by <code>build/link_check.py</code> after each deployment.</p></div></div>
 </div>
 
@@ -34,7 +34,7 @@
   <div class="section-head">
     <p class="eyebrow">Baseline</p>
     <h2>Per-scene baseline provenance (12 scenes)</h2>
-    <p>The existing thesis pipeline (<code>obj3d-agents</code>, backend <code>photogrammetry_isolated</code>) turns a folder of photos plus one target object into one isolated, textured 3D object: COLMAP 4.2.1 SfM and dense stereo, Poisson meshing, mask/visibility isolation, texture bake and export. Its read-only outputs were not modified or re-run for this hub. Six web copies come from the shared <code>_shared/baseline</code> set (prepared by the shared-assets worker with the shared tooling); the other six are the local copies built/optimised by the TripoSR-showcase worker from the same pipeline outputs. The hub standardises on one baseline per scene: where other showcases ship their own baseline variants (OpenMVS ships sloppy-mode copies for templeSparse, dinoSparse, fine_fence, fine_flower and a 59,026-face fine_dino_skull copy, plus the 5.90 MB source-quality ignatius copy; MapAnything ships a 7.0 MB fine_flower copy), those are listed in <code>manifest.json → not_mirrored</code> and stay on the standalone sites.</p>
+    <p>The existing thesis pipeline (<code>obj3d-agents</code>, backend <code>photogrammetry_isolated</code>) turns a folder of photos plus one target object into one isolated, textured 3D object: COLMAP 4.2.1 SfM and dense stereo, Poisson meshing, mask/visibility isolation, texture bake and export. Its read-only outputs were not modified or re-run for this hub. Six web copies come from the shared <code>_shared/baseline</code> set (prepared by the shared-assets worker with the shared tooling); the other six are the local copies built/optimised by the TripoSR-showcase worker from the same pipeline outputs (the FLiTo showcase ships byte-identical copies of the same twelve baselines). The hub standardises on one baseline per scene: where other showcases ship their own baseline variants (OpenMVS ships sloppy-mode copies for templeSparse, dinoSparse, fine_fence, fine_flower and a 59,026-face fine_dino_skull copy, plus the 5.90 MB source-quality ignatius copy; MapAnything ships a 7.0 MB fine_flower copy), those are listed in <code>manifest.json → not_mirrored</code> and stay on the standalone sites.</p>
   </div>
   <div class="table-wrap">
     <table class="fixed baseprov">
@@ -120,7 +120,7 @@
   <div class="section-head">
     <p class="eyebrow">Solutions</p>
     <h2>Standalone sites, repositories and upstream sources</h2>
-    <p>Each card is the reproduce/source record for one solution as it stands after the full 12-scene coverage extension. The standalone site is the authoritative record (commands, logs, extended results); the hub only mirrors selected GLBs.</p>
+    <p>Each card is the reproduce/source record for one solution as it stands after the full 12-scene coverage extension and the FLiTo/Colab additions. The standalone site is the authoritative record (commands, logs, extended results); the hub only mirrors selected GLBs.</p>
   </div>
   <div class="src-grid">
 
@@ -140,25 +140,31 @@
       <li>Per scene: <code>scripts/prepare_scene.py</code> (pycolmap → PINHOLE TXT, registered images + masks, downscale to max 480) → v2.4.0 geometry (InterfaceCOLMAP → DensifyPointCloud → ReconstructMesh → RefineMesh <code>--resolution-level 1 --scales 1 --max-face-area 32</code>) → develop 663dfe4 InterfaceCOLMAP + TextureMesh → <code>obj_to_glb.py</code> → <code>build_glb.mjs --faces 0 --tex 1024 --quality 86</code>. <code>fine_plant</code> ran the full develop chain as pilot.</li>
       <li><b>ignatius follow-up (66/66 views, 480×270):</b> v2.4.0 geometry (8,835 v / 17,666 faces); the develop InterfaceCOLMAP hung reading the 19.8 MB images.txt (killed at 180 s), so the fixed develop TextureMesh ran directly on the v2.4.0 <code>scene.mvs</code> (61.63 s) with a clean 512×1024 atlas. Result: coarse column-like statue with orange gaps; <code>models/ignatius_clay.glb</code> is an unreferenced fallback.</li>
       <li><b>fine_flower calibration-only route (60/60, 480×320):</b> COLMAP SfM gave 0/60 poses and 0 sparse points. <code>scripts/build_calibrated_scene.py</code> converted the provided <code>camera_models.json</code> (60 PINHOLE world_to_cam poses, K fx=fy=1400 at 1200×800) to a COLMAP TXT, scaled 0.4, masks as <code>&lt;stem&gt;.mask.png</code>, empty <code>points3D.txt</code>; Densify ran with <code>--estimate-roi 0 --crop-to-roi 0</code> (63,370 dense points) → 9,812 faces, clean 256×1024 atlas of pink petals.</li>
-      <li>Per-scene commands, logs and the 14 texture experiments are on the standalone site / README. The site index now has 12 scenes / 24 viewers; baselines there: shared copies for the six <code>_shared</code> scenes; sloppy-mode local copies for fine_dino_skull, fine_fence, templeSparse, dinoSparse, fine_flower; ignatius copied from <code>iter2_coverage/final/object.glb</code>.</li>
+      <li>Per-scene commands, logs and the 14 texture experiments are on the standalone site / README. The site index has 12 scenes / 24 viewers; baselines there: shared copies for the six <code>_shared</code> scenes; sloppy-mode local copies for fine_dino_skull, fine_fence, templeSparse, dinoSparse, fine_flower; ignatius copied from <code>iter2_coverage/final/object.glb</code>.</li>
     </ul>
   </article>
 
   <article class="src" id="src-da3" style="--accent:#7fd1ae">
-    <h3>Depth Anything 3 (DA3-SMALL)</h3>
-    <p class="tagline">Any-view depth + camera transformer · 12 scenes · Apache-2.0</p>
-    <div class="linkrow"><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">Repo ↗</a><a href="https://dimonbel.github.io/thesis-depth-anything-3/scenes.html" target="_blank" rel="noopener">Scenes page ↗</a></div>
+    <h3>Depth Anything 3 (DA3-SMALL) + DA3-LARGE-1.1 on Colab</h3>
+    <p class="tagline">Any-view depth + camera transformer · 12 scenes locally (SMALL) + templeRing upgrade on Colab (LARGE-1.1) · Apache-2.0 / CC BY-NC 4.0</p>
+    <div class="linkrow"><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">Repo ↗</a><a href="https://dimonbel.github.io/thesis-depth-anything-3/colab.html" target="_blank" rel="noopener">Colab T4 upgrade page ↗</a></div>
     <h4>Upstream sources</h4>
     <ul>
       <li>Code: <a href="https://github.com/ByteDance-Seed/Depth-Anything-3" target="_blank" rel="noopener">github.com/ByteDance-Seed/Depth-Anything-3</a> @ <code>3d835ec1a5802d64a8b8b15f817a1ab54809bfe4</code></li>
-      <li>Weights: <a href="https://huggingface.co/depth-anything/DA3-SMALL" target="_blank" rel="noopener">huggingface.co/depth-anything/DA3-SMALL</a> @ revision <code>e08cab65ca0ec38e7826075418411ab90cab4da3</code> (34,299,463 parameters, 137 MB <code>model.safetensors</code>). Larger <a href="https://huggingface.co/depth-anything/DA3-BASE" target="_blank" rel="noopener">DA3-BASE</a> not downloaded.</li>
+      <li>Local weights: <a href="https://huggingface.co/depth-anything/DA3-SMALL" target="_blank" rel="noopener">huggingface.co/depth-anything/DA3-SMALL</a> @ revision <code>e08cab65ca0ec38e7826075418411ab90cab4da3</code> (34,299,463 parameters, 137 MB <code>model.safetensors</code>, Apache-2.0). Larger <a href="https://huggingface.co/depth-anything/DA3-BASE" target="_blank" rel="noopener">DA3-BASE</a> not downloaded locally.</li>
+      <li>Colab upgrade weights: <a href="https://huggingface.co/depth-anything/DA3-LARGE-1.1" target="_blank" rel="noopener">huggingface.co/depth-anything/DA3-LARGE-1.1</a> @ revision <code>0e109ae307c5982f319a67cf6f9f99ccdc0ec97c</code> (410,941,767 parameters, 1.64 GB weights, <b>CC BY-NC 4.0 — research / non-commercial use</b>).</li>
       <li>Paper: <a href="https://arxiv.org/abs/2511.10647" target="_blank" rel="noopener">arXiv:2511.10647</a> · Project page: <a href="https://depth-anything-3.github.io" target="_blank" rel="noopener">depth-anything-3.github.io</a> · Demo: <a href="https://huggingface.co/spaces/depth-anything/Depth-Anything-3" target="_blank" rel="noopener">HF Space</a></li>
     </ul>
     <h4>Local run</h4>
     <ul>
       <li>Own venv, Python 3.12.10, torch 2.9.1+cpu, numpy 1.26.4, open3d 0.20.0, pycolmap 4.2.1, trimesh 5.2.5. CPU only (GPU had ~0.5 GB free); torch.set_num_threads(3), two inference jobs at a time on the shared CPU.</li>
       <li>15 runs recorded for 12 scenes: templeRing 16-view primary, templeRing 12-view azimuth-even, templeRing 12-view index-even pilot, templeRing 16-view pose-conditioned (COLMAP poses+K), fine_octopus 12-view, plus 10 extended scenes (bust, ganesha, fine_dino_skull, fine_plant, dinoRing, fine_fence, fine_flower, ignatius at 12 azimuth-even views; templeSparse and dinoSparse at all 16 frames). Site ships 24 DA3 GLBs (points + Poisson per scene).</li>
-      <li>Commands: <code>select_views.py</code> → <code>run_da3.py --device cpu --res 504 --export-format mini_npz-glb</code> → <code>postprocess.py --poisson</code>; full commands and per-run records in the standalone README / <code>results.json</code>. Official exports: 500k-point full-scene GLB + mini_npz (depth/conf/extrinsics/intrinsics); the object Poisson mesh is post-hoc.</li>
+      <li>Commands: <code>select_views.py</code> → <code>run_da3.py --device cpu --res 504 --export-format mini_npz-glb</code> → <code>postprocess.py --poisson</code>; full commands and per-run records in the standalone README / <code>results.json</code>. Official exports: 500k-point full-scene GLB + mini_npz; the object Poisson mesh is post-hoc.</li>
+    </ul>
+    <h4>Colab T4 upgrade (DA3-LARGE-1.1, templeRing)</h4>
+    <ul>
+      <li>Run on a Colab Tesla T4 (16 GB VRAM), torch 2.9.1+cu128 + xformers 0.0.33.post2, DA3's own predicted poses. DA3's DINOv2 attention needed a broadcast fix (it materialised a B×heads×N×N mask and OOM'd at 16+ views); 8 views @ 504 and 12 views @ 420 then fit 16 GB.</li>
+      <li>8 views @ 504: 11.33 s inference+export, 11,098 MB VRAM allocated / 11,170 MB reserved, 356,338 object pts → 140,000-tri Poisson (151.8 s local). 12 views @ 420: 13.86 s, 12,272 MB / 12,490 MB, 380,804 pts → 140,000 tris (215.2 s local). Mirrored on the hub's <a href="./colab-upgrades.html">colab-upgrades.html</a>; point-cloud GLBs (250,000 pts, 4.00 MB each) and the full record are on the <a href="https://dimonbel.github.io/thesis-depth-anything-3/colab.html" target="_blank" rel="noopener">standalone Colab page ↗</a>.</li>
     </ul>
   </article>
 
@@ -180,9 +186,27 @@
     </ul>
   </article>
 
+  <article class="src" id="src-flito" style="--accent:#f472b6">
+    <h3>Apple FLiTo (1-step)</h3>
+    <p class="tagline">Fast single-image 3D generation via image supervision · 12 scenes × 1 frame · Colab Tesla T4 · Apple ML research licence (non-commercial)</p>
+    <div class="linkrow"><a href="https://dimonbel.github.io/thesis-flito-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-flito-showcase" target="_blank" rel="noopener">Repo ↗</a></div>
+    <h4>Upstream sources</h4>
+    <ul>
+      <li>Code: <a href="https://github.com/apple-aiml-research/ml-flito" target="_blank" rel="noopener">github.com/apple-aiml-research/ml-flito</a> @ commit <code>8eb704e8fc34c09b86e939cfe105ced95a1cb78c</code> (tested)</li>
+      <li>Weights: <a href="https://huggingface.co/apple/FLiTo" target="_blank" rel="noopener">huggingface.co/apple/FLiTo</a> @ revision <code>b84cb6fe868b9724c27b9c832dccd743c9af7d9a</code> — <b>Apple Machine Learning Research Model License (apple-amlr: research / non-commercial only)</b>. The demo's default background remover BRIA RMBG-2.0 is also non-commercial; the DINOv2 image encoder is Apache-2.0. The upstream README / model card still carry a placeholder arXiv link (TODO(release)), so no arXiv link is given.</li>
+      <li>Project page: <a href="https://apple-aiml-research.github.io/ml-flito/" target="_blank" rel="noopener">apple-aiml-research.github.io/ml-flito</a></li>
+    </ul>
+    <h4>Local / Colab run</h4>
+    <ul>
+      <li>Google Colab free Tesla T4 (16 GB VRAM, 12 GB system RAM, 2 vCPU); upstream pixi environment <code>infer</code> (Linux, Python 3.11, PyTorch 2.9.1, CUDA 12.8), demo <code>demos/flito/fastapi_flito_demo.py --checkpoint_url flito_1step</code> driven over HTTP from the local workstation. Patches for Turing: <code>ATTN_BACKEND=xformers</code> + xformers 0.0.33.post2, fp16 autocast instead of bf16, mmap <code>torch.load</code> of the 4.06 GB checkpoint, torch.compile disabled, pytorch3d built from source (~55 min).</li>
+      <li>Pipeline: one masked 518×518 RGBA frame (12% bbox margin; same frame + mask as the TripoSR showcase) → <code>flito_1step.ckpt</code> (iteration 170k, 1-step generator distilled from the MeanFlow LiTo teacher) → LiTo latent tokens → SDF mesh decoder (<code>lito_new_ft_voxel.ckpt</code> voxel cells → TRELLIS sparse head → FlexiCubes) → vertex-coloured GLB. Only the 1-step generator ran; 4-step generators, teachers, PBR mesh and training were not run. 3DGS .ply splats (39–166 MB) were generated on Colab but never downloaded or published.</li>
+      <li>After a 35.9 s first-request warm-up (templeRing), 1-step generation took 1.09–2.23 s + SDF mesh decode 2.07–4.68 s per scene (5.7–9.6 s end-to-end HTTP). Web GLBs: 114,854–120,000 faces (3.11–3.68 MB), vertex-coloured, meshoptimizer-decimated from raw Colab meshes of 114,854–758,978 faces. Quality notes and the per-scene honest observations are on every hub card and on the standalone site.</li>
+    </ul>
+  </article>
+
   <article class="src" id="src-lingbot" style="--accent:#c7a2ff">
     <h3>LingBot-Map (fp16)</h3>
-    <p class="tagline">Streaming feed-forward 3D reconstruction transformer · 12 scenes · Apache-2.0</p>
+    <p class="tagline">Streaming feed-forward 3D reconstruction transformer · 12 scenes locally + 16-frame Colab T4 upgrade · Apache-2.0</p>
     <div class="linkrow"><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-lingbot-map" target="_blank" rel="noopener">Repo ↗</a><a href="https://dimonbel.github.io/thesis-lingbot-map/scenes.html" target="_blank" rel="noopener">Scenes page ↗</a></div>
     <h4>Upstream sources</h4>
     <ul>
@@ -195,13 +219,18 @@
     <ul>
       <li>Python 3.12.10 + torch 2.9.1+cu126 reused read-only from the thesis venv; extra deps in the project (<code>pydeps/</code>: einops 0.8.2, requests 2.34.2). Windows 10 · i3-10100 · 16 GB RAM · GTX 1650 SUPER 4 GB.</li>
       <li>Load changes for 4 GB: meta-device build + <code>assign=True</code>, recomputed RoPE frequency table, fp32 heads, SDPA instead of FlashInfer, <code>num_scale_frames=2</code>, <code>camera_num_iterations=1</code>, <code>keyframe_interval=1</code>, <code>kv_window=64</code>.</li>
-      <li>Commands: <code>python run_scene.py &lt;scene&gt;</code> → <code>run_lingbot.py --frames 6 --image-size 518 …</code> → <code>export_pc.py --conf 1.5</code> → <code>camera_basis.py</code> → <code>build_glb.py --mode points</code>. 12 scenes: templeRing (6-frame primary first) + bust, ganesha, fine_octopus, fine_dino_skull, fine_plant, dinoRing, fine_flower, templeSparse, fine_fence, dinoSparse, ignatius (every 4th source frame). The 12-frame templeRing confidence-collapse evidence GLB stays on the standalone site.</li>
+      <li>Commands: <code>python run_scene.py &lt;scene&gt;</code> → <code>run_lingbot.py --frames 6 --image-size 518 …</code> → <code>export_pc.py --conf 1.5</code> → <code>camera_basis.py</code> → <code>build_glb.py --mode points</code>. 12 scenes: templeRing (6-frame primary first) + bust, ganesha, fine_octopus, fine_dino_skull, fine_plant, dinoRing, fine_flower, templeSparse, fine_fence, dinoSparse, ignatius (every 4th source frame).</li>
+    </ul>
+    <h4>Colab T4 upgrade (16 frames, templeRing)</h4>
+    <ul>
+      <li>Same fp16 checkpoint and flags on a Colab Tesla T4 (16 GB VRAM, 12 GB RAM; torch 2.9.1+cu128, Python 3.11.16) over 16 consecutive frames (templeR0001–0016): 21.4 s inference (1.34 s/frame, ~11× faster than the local 4 GB card), 87.6 s process, 5,539.7 MB VRAM allocated / 7,046 MB reserved with <b>no WDDM spill</b>, 269,356 points (voxel diag/512).</li>
+      <li>The depth-confidence collapse at frame 6 (templeR0006) persists on the T4: conf &gt; 1.5 keeps 563,661 px versus 558,902 for the local 6-frame run (+0.9%), so the extra 10 frames add almost no trusted geometry. Mirrored on the hub's <a href="./colab-upgrades.html">colab-upgrades.html</a>; the 16-frame PLY, per-frame evidence and full record are at <a href="https://dimonbel.github.io/thesis-lingbot-map/#colab" target="_blank" rel="noopener">the standalone Colab section ↗</a>.</li>
     </ul>
   </article>
 
   <article class="src" id="src-mapanything" style="--accent:#f2a33a">
     <h3>Meta MapAnything (apache)</h3>
-    <p class="tagline">Image-only feed-forward multi-view geometry · 12 scenes · Apache-2.0</p>
+    <p class="tagline">Image-only feed-forward multi-view geometry · 12 scenes locally + 8-view Colab T4 upgrade · Apache-2.0</p>
     <div class="linkrow"><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">Repo ↗</a></div>
     <h4>Upstream sources</h4>
     <ul>
@@ -213,7 +242,12 @@
     <ul>
       <li>Own venv, Python 3.12.10, torch 2.9.1+cu126, torchvision 0.24.1+cu126, timm 1.0.32, trimesh 5.2.5, rerun-sdk 0.46.1, mapanything 1.1.4; <code>XFORMERS_DISABLED=1</code>, SDPA/eager paths. Windows 10 · i3-10100 · 16 GB RAM · GTX 1650 SUPER 4 GB.</li>
       <li>Working configuration: meta-device load with 568 keys fp16 (DINOv2 encoder, info-sharing, scale token) and 168 keys fp32 (geometric encoders, heads); two in-memory dtype/intrinsics patches; <code>--fp32-heads</code>, masked inputs, image-only. All-fp16 / fp16-heads attempts produced all-NaN dense outputs (failed attempts A–D in <code>results.json</code>).</li>
-      <li>Commands: <code>scripts/run_inference.py --scene &lt;scene&gt; --indices &lt;i0,i1&gt; --inputs masked --fp32-heads --tag &lt;scene&gt;_2v518_hybrid_h32</code> (2 opposite views chosen from camera azimuths per scene; templeRing indices 0,12) → <code>export_glb.py</code> → <code>build_results.py</code>. 12 scenes: templeRing (2-view primary + 4-view arc and 90°-spaced variants on the standalone site) and 11 follow-up 2-view scenes (bust, ganesha, fine_dino_skull, fine_octopus, fine_plant, dinoRing, fine_fence, fine_flower, templeSparse, dinoSparse, ignatius). 3 of 12 GLBs (bust, dinoRing, dinoSparse) are quadric-simplified per view to stay ≤6 MB.</li>
+      <li>Commands: <code>scripts/run_inference.py --scene &lt;scene&gt; --indices &lt;i0,i1&gt; --inputs masked --fp32-heads --tag &lt;scene&gt;_2v518_hybrid_h32</code> (2 opposite views chosen from camera azimuths per scene; templeRing indices 0,12) → <code>export_glb.py</code> → <code>build_results.py</code>. 12 scenes: templeRing + 11 follow-up 2-view scenes. 3 of 12 GLBs (bust, dinoRing, dinoSparse) are quadric-simplified per view to stay ≤6 MB.</li>
+    </ul>
+    <h4>Colab T4 upgrade (8 views @ 518, templeRing)</h4>
+    <ul>
+      <li>Same hybrid recipe on a Colab Tesla T4 (16 GB class, 13.6 GB RAM; torch 2.9.1+cu128, Python 3.11.18) with 8 azimuth-even views chosen by a max–min gap DP (indices 0, 1, 4, 27, 33, 42, 45, 46; azimuth gaps 39.65–51.84°, RMS deviation 3.9°). 8.9 s inference, 124.1 s total including 49.9 s weight download and 32.1 s model load; peak RAM 5,029.6 MB; VRAM 3,535.1 MiB allocated / 4,312 MiB reserved.</li>
+      <li>438,415 valid pixels → 148,876 verts / 284,725 tris (simplified per view from 850,906 tris to stay ≤8 MB); GLB 7,593,932 B. Mirrored on the hub's <a href="./colab-upgrades.html">colab-upgrades.html</a>; the 8-view PLY, depth maps and full record are at <a href="https://dimonbel.github.io/thesis-map-anything/#colab" target="_blank" rel="noopener">the standalone Colab section ↗</a>.</li>
     </ul>
   </article>
 
@@ -230,17 +264,17 @@
       <h3>Construction</h3>
       <ul>
         <li><b>No re-measurement.</b> Every number is read by <code>build/build_hub.py</code> from the worker projects' <code>results.json</code> / <code>README.md</code> and <code>_shared/baseline/baseline.json</code> (plus read-only <code>final/stats.json</code> for the baseline source facts); the hub copies GLBs, asserts byte sizes and records SHA-256.</li>
-        <li><b>Mirrored selection:</b> 72 GLBs (186.12 MB) = 12 baselines + 60 primary solution results (OpenMVS 12, DA3 12, TripoSR 12, LingBot-Map 12, MapAnything 12). Not mirrored (kept on the standalone sites, listed under <code>not_mirrored</code> in <a href="./manifest.json">manifest.json</a>): OpenMVS's old corrupted templeRing outputs, ignatius clay fallback and its own sloppy-mode/source baseline variants; the 12 DA3 point-cloud GLBs; the LingBot 12-frame evidence GLB; MapAnything's two 4-view templeRing variants and two baseline variants.</li>
-        <li><b>Viewer:</b> Google model-viewer 0.8.2, unmodified bundled copy (955,556 B) from <code>_shared/model-viewer.min.js</code>; each card sets <code>src</code>, <code>camera-controls</code>, <code>touch-action="pan-y"</code>, <code>interaction-prompt="none"</code>, <code>shadow-intensity="0"</code>, <code>exposure</code>, <code>environment-image="neutral"</code> and <code>alt</code>, plus per-asset <code>camera-orbit</code>/<code>field-of-view</code> reused from the source showcase (OpenMVS 30°/70°/120% + 30° FOV; TripoSR orbits incl. 180° for ganesha; MapAnything templeRing 0°/72° auto).</li>
-        <li><b>Manifests:</b> the local build manifest (<code>hub/manifest.json</code>) records absolute source paths; the published <a href="./manifest.json">manifest.json</a> replaces local filesystem paths with logical showcase-relative identifiers (e.g. <code>showcase/openmvs/site/models/templeRing_fixed.glb</code>), with identical bytes/SHA-256 and per-scene baseline provenance. 71 of the 72 mirrored GLBs are byte-identical to their source files; <code>assets/baseline/fine_plant.glb</code> adds the +28 B rotation node.</li>
+        <li><b>Mirrored selection:</b> 88 GLBs (241.41 MB) = 12 baselines + 72 primary scene results (OpenMVS, DA3, TripoSR, LingBot-Map, MapAnything and FLiTo, 12 each) + 4 Colab T4 upgrade results (DA3-LARGE-1.1 8v and 12v Poisson, LingBot-Map 16-frame cloud, MapAnything 8-view meshes). Not mirrored (kept on the standalone sites, listed under <code>not_mirrored</code> in <a href="./manifest.json">manifest.json</a>): OpenMVS's old corrupted templeRing outputs, ignatius clay fallback and its own baseline variants; the 12 DA3-SMALL point-cloud GLBs and the 2 DA3-LARGE point-cloud GLBs; the LingBot-Map 12-frame evidence cloud and 16-frame PLY; MapAnything's two 4-view templeRing variants, its 8-view PLY and two baseline variants; FLiTo's 3DGS splat PLYs and raw Colab GLBs (never published).</li>
+        <li><b>Viewer:</b> Google model-viewer 0.8.2, unmodified bundled copy (955,556 B) from <code>_shared/model-viewer.min.js</code>; each card sets <code>src</code>, <code>camera-controls</code>, <code>touch-action="pan-y"</code>, <code>interaction-prompt="none"</code>, <code>shadow-intensity="0"</code>, <code>exposure</code>, <code>environment-image="neutral"</code> and <code>alt</code>, plus per-asset <code>camera-orbit</code>/<code>field-of-view</code> reused from the source showcase (OpenMVS 30°/70°/120% + 30° FOV; TripoSR orbits incl. 180° for ganesha; FLiTo 0°/75°/105%; MapAnything templeRing 0°/72° auto, including the Colab 8-view card).</li>
+        <li><b>Manifests:</b> the local build manifest (<code>hub/manifest.json</code>) records absolute source paths; the published <a href="./manifest.json">manifest.json</a> replaces local filesystem paths with logical showcase-relative identifiers (e.g. <code>showcase/flito/site/models/templeRing.glb</code>), with identical bytes/SHA-256 and per-scene baseline provenance. It lists the 84 scene-card results under <code>items</code> and the 4 Colab upgrades under <code>colab_upgrades</code>. 87 of the 88 mirrored GLBs are byte-identical to their source files; <code>assets/baseline/fine_plant.glb</code> adds the +28 B rotation node.</li>
       </ul>
     </div>
     <div class="panel">
       <h3>Verification</h3>
       <ul>
         <li>Every asset byte size is asserted against the source file and recorded with its SHA-256; files are copied unmodified except the single fine_plant baseline rotation.</li>
-        <li><code>build/check_viewers.mjs</code> scrolls a page in headless Edge (SwiftShader) and waits for every <code>&lt;model-viewer&gt;</code> to report <code>loaded === true</code> — expected 72/72 cards across the 12 scene pages.</li>
-        <li><code>build/check_overflow.mjs</code> measures page-level horizontal overflow at 390 and 430 px on all 18 HTML pages in headless Edge.</li>
+        <li><code>build/check_viewers.mjs</code> scrolls a page in headless Edge (SwiftShader) and waits for every <code>&lt;model-viewer&gt;</code> to report <code>loaded === true</code> — 84/84 cards across the 12 scene pages (7 per page) plus 5/5 on <code>colab-upgrades.html</code>.</li>
+        <li><code>build/check_overflow.mjs</code> measures page-level horizontal overflow at 390 and 430 px on all 19 HTML pages in headless Edge.</li>
         <li><code>build/verify_live.py</code> compares the live site against the local tree (HTTP status, byte size, SHA-256 for every page and asset); <code>build/link_check.py</code> checks every external link.</li>
         <li>Live site: <a href="https://dimonbel.github.io/thesis-3d-hub/">https://dimonbel.github.io/thesis-3d-hub/</a> · repo <a href="https://github.com/DimonBel/thesis-3d-hub">https://github.com/DimonBel/thesis-3d-hub</a> (GitHub Pages, branch <code>main</code>, path <code>/</code>).</li>
       </ul>
@@ -252,18 +286,19 @@ py -3.12 build\verify_live.py
 py -3.12 build\link_check.py
 
 # publish from site\
-git add -A &amp;&amp; git commit -m "Hub v3: all 12 scenes x 6 series, review fixes"
+git add -A &amp;&amp; git commit -m "Hub v4: FLiTo (12x7), Colab T4 upgrades, review follow-ups"
 git push origin main</pre></div>
 </section>
 </div>
 </main>
 <footer>
   <div class="wrap">
-    <div>Thesis 3D comparison hub · v3 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div>Thesis 3D comparison hub · v4 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
     <div class="flinks">
       <a href="./index.html">Overview</a>
       <a href="./findings.html">Findings</a>
       <a href="./sources.html">Sources</a>
+      <a href="./colab-upgrades.html">Colab upgrades</a>
       <a href="./manifest.json">manifest.json</a>
       <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
     </div>

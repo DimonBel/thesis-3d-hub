@@ -28,8 +28,8 @@
   <p class="eyebrow">Scene 06 · ganesha</p>
   <h1>Ganesha</h1>
   <p class="lead">Ganesha figurine; 55 frames at 2176×4608 (the figurine is only ≈9% of the frame).</p>
-  <ul class="chips"><li><b>Baseline:</b> 55 views · 59,996 faces · 3.10 MB web copy</li><li><b>Viewers:</b> 6 (baseline + 5 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything</li></ul>
-  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 55 frames; OpenMVS: 55 of 55 views + SAM2 masks; DA3-SMALL: 12 of 55 views (azimuth-even) @ 238×504, pose-free; TripoSR: 1 masked frame: IMG_20230210_154338_jpg.rf.ea7cf1b875e67b6f0945a18a5445fb56.jpg (2176×4608); LingBot-Map: 6 of 55 frames @ 518×518 crop; MapAnything: 2 of 55 views (indices 1, 21; 180° apart) @ 252×518, masked, no cameras. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+  <ul class="chips"><li><b>Baseline:</b> 55 views · 59,996 faces · 3.10 MB web copy</li><li><b>Viewers:</b> 7 (baseline + 6 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything, FLiTo</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 55 frames; OpenMVS: 55 of 55 views + SAM2 masks; DA3-SMALL: 12 of 55 views (azimuth-even) @ 238×504, pose-free; TripoSR: 1 masked frame: IMG_20230210_154338_jpg.rf.ea7cf1b875e67b6f0945a18a5445fb56.jpg (2176×4608); LingBot-Map: 6 of 55 frames @ 518×518 crop; MapAnything: 2 of 55 views (indices 1, 21; 180° apart) @ 252×518, masked, no cameras; FLiTo: 1 masked frame: IMG_20230210_154338_jpg.rf.ea7cf1b875e67b6f0945a18a5445fb56.jpg (518×518 RGBA). Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
 </div>
 
 <section id="baseline">
@@ -60,7 +60,7 @@
   <div class="section-head">
     <p class="eyebrow">Side by side</p>
     <h2>Every available object for ganesha</h2>
-    <p>One primary result per solution — all five alternatives ran this scene (5 of 5). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
+    <p>One primary result per solution — all 6 alternatives ran this scene (6 of 6). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
   </div>
   <div class="cards"><article class="vcard" id="openmvs-ganesha" style="--accent:#ff9a72">
   <header class="vhead">
@@ -137,6 +137,21 @@
     <dl class="facts"><div><dt>Output</dt><dd>49,928 tris · 25,662 verts (2 per-view meshes, not fused)</dd></div><div><dt>GLB size</dt><dd>1.32 MB (1,320,124 B)</dd></div><div><dt>Input</dt><dd>2 of 55 views (indices 1, 21; 180° apart) @ 252×518, masked, no cameras</dd></div><div><dt>Runtime</dt><dd>26.7 s inference · 537.8 s total (314.7 s model load)</dd></div><div><dt>Peak memory</dt><dd>3,733.3 MB peak WS · VRAM 2,884.3 MiB alloc / 3,130 MiB reserved</dd></div><div><dt>Hardware</dt><dd>GPU hybrid fp16/fp32</dd></div><div><dt>Encoding</dt><dd>vertex-colour per-view meshes (2), no texture</dd></div></dl>
     <div class="vlinks"><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-mapanything">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/mapanything/ganesha_2v518.glb</span></div>
   </div>
+</article><article class="vcard" id="flito-ganesha" style="--accent:#f472b6">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Apple FLiTo · 1-step <span class="sep">·</span> <span class="vrole">Single-image generative run · Colab Tesla T4</span></div>
+      <h3>FLiTo 1-step · single masked frame → SDF mesh</h3>
+    </div>
+    <span class="pill ok">Strong front · compressed depth</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/flito/ganesha.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="FLiTo single-image SDF mesh of ganesha — Strong front · compressed depth"></model-viewer></div>
+  <div class="vmeta"><span><b>119,998</b> faces · <b>59,988</b> verts</span><span>·</span><span><b>3,120,608</b> B</span><span>·</span><span>1 masked frame: IMG_20230210_154338_jpg.rf.ea7cf1b875e67b6f0945a18a5445fb56.jpg (518×518 RGBA)</span></div>
+  <div class="vbody">
+    <p class="obs">One of the best results: crown, four arms, trunk, pink/green/white paint and the turquoise base are all in the right places and colours, closely matching the baseline from the front. In profile it is visibly thinner — compressed towards a relief with a flat grey slab behind it — and the back is invented (smeared crown, a grey bar across the back). The figure occupies only ~9% of the source frame, which makes the fidelity notable.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>119,998 faces · 59,988 verts (web GLB; raw Colab mesh 758,978 faces)</dd></div><div><dt>GLB size</dt><dd>3.12 MB (3,120,608 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: IMG_20230210_154338_jpg.rf.ea7cf1b875e67b6f0945a18a5445fb56.jpg (518×518 RGBA)</dd></div><div><dt>Runtime</dt><dd>2.23 s 1-step gen + 4.68 s SDF mesh decode (9.6 s end-to-end HTTP)</dd></div><div><dt>Peak memory</dt><dd>not instrumented (Colab free Tesla T4: 16 GB VRAM, 12 GB system RAM, 2 vCPU)</dd></div><div><dt>Hardware</dt><dd>Colab free Tesla T4 16 GB (fp16, xformers)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), smooth normals, no texture · decimated ≤120k faces</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-flito-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-flito-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-flito">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/flito/ganesha.glb</span></div>
+  </div>
 </article></div>
 </section>
 
@@ -154,7 +169,8 @@
 <td>12 of 55 views (azimuth-even) @ 238×504, pose-free</td><td>140,000 tris · 70,756 verts (Poisson mesh, not watertight)</td><td class="num">2,813,072 B</td><td>257.6 s inference+export on CPU (+87.7 s Poisson)</td><td>924.3 MB peak RSS (CPU)</td><td><span class="st warn">◐ Partial — blobby silhouette</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
 <td>1 masked frame: IMG_20230210_154338_jpg.rf.ea7cf1b875e67b6f0945a18a5445fb56.jpg (2176×4608)</td><td>60,000 faces · 30,006 verts (web GLB)</td><td class="num">1,561,600 B</td><td>179.3 s in-process · 284.5 s wall</td><td>2,862 MB peak RSS (CPU)</td><td><span class="st bad">✕ Poor — blobby seated mass</span></td></tr><tr><td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map</span></td>
 <td>6 of 55 frames @ 518×518 crop</td><td>254,445 points (POINTS primitive; no mesh)</td><td class="num">3,817,540 B</td><td>240.6 s inference (40.1 s/frame) · 424.3 s run total</td><td>VRAM 4,509.6 MB allocated / 5,700 MB reserved (WDDM spill)</td><td><span class="st warn">◐ OK — 6-frame point cloud</span></td></tr><tr><td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span></td>
-<td>2 of 55 views (indices 1, 21; 180° apart) @ 252×518, masked, no cameras</td><td>49,928 tris · 25,662 verts (2 per-view meshes, not fused)</td><td class="num">1,320,124 B</td><td>26.7 s inference · 537.8 s total (314.7 s model load)</td><td>3,733.3 MB peak WS · VRAM 2,884.3 MiB alloc / 3,130 MiB reserved</td><td><span class="st warn">◐ OK — low-res single shell</span></td></tr></tbody></table></div>
+<td>2 of 55 views (indices 1, 21; 180° apart) @ 252×518, masked, no cameras</td><td>49,928 tris · 25,662 verts (2 per-view meshes, not fused)</td><td class="num">1,320,124 B</td><td>26.7 s inference · 537.8 s total (314.7 s model load)</td><td>3,733.3 MB peak WS · VRAM 2,884.3 MiB alloc / 3,130 MiB reserved</td><td><span class="st warn">◐ OK — low-res single shell</span></td></tr><tr><td><span class="tag" style="--accent:#f472b6"><span class="dot"></span>FLiTo</span></td>
+<td>1 masked frame: IMG_20230210_154338_jpg.rf.ea7cf1b875e67b6f0945a18a5445fb56.jpg (518×518 RGBA)</td><td>119,998 faces · 59,988 verts (web GLB; raw Colab mesh 758,978 faces)</td><td class="num">3,120,608 B</td><td>2.23 s 1-step gen + 4.68 s SDF mesh decode (9.6 s end-to-end HTTP)</td><td>not instrumented (Colab free Tesla T4: 16 GB VRAM, 12 GB system RAM, 2 vCPU)</td><td><span class="st ok">✓ Strong front · compressed depth</span></td></tr></tbody></table></div>
 </section>
 
 <section id="notes">
@@ -181,6 +197,9 @@
 </div><div class="note" style="--accent:#f2a33a">
   <h3><span class="dot" aria-hidden="true"></span>MapAnything — OK — low-res single shell</h3>
   <p>The small statue occupies only about 10% of each 518×252 input frame (11,197 + 14,558 valid px). MapAnything outputs a small, washed-out pastel shell of the seated figure with frayed, spiky edges along the top and sides, floating black specks, and no legible face or trunk at the default orbit; orbiting shows it is essentially one thin sheet, far from a closed statue. The baseline shows the complete, saturated figure with front detail.</p>
+</div><div class="note" style="--accent:#f472b6">
+  <h3><span class="dot" aria-hidden="true"></span>FLiTo — Strong front · compressed depth</h3>
+  <p>One of the best results: crown, four arms, trunk, pink/green/white paint and the turquoise base are all in the right places and colours, closely matching the baseline from the front. In profile it is visibly thinner — compressed towards a relief with a flat grey slab behind it — and the back is invented (smeared crown, a grey bar across the back). The figure occupies only ~9% of the source frame, which makes the fidelity notable.</p>
 </div></div>
 </section>
 
@@ -191,11 +210,12 @@
       <li><b>Source pipeline output:</b> <code>final/object_display.glb</code> (25,226,172 B on disk; 342,530 faces, 1,024,488 vertices; 55 views used of 55 source frames).</li>
       <li><b>Export-only stats (not comparable):</b> final/stats.json stage <code>export</code>, runtime 305.741 s, peak RSS 10,235.8 MB, peak VRAM 606 MB.</li>
       <li><b>Baseline web copy used on the hub:</b> <code>_shared/baseline/ganesha.glb</code> — shared `_shared/baseline` copy (web-optimised by the shared-assets worker); 59,996 faces, 70,850 verts, 3,096,844 B, texture:(1024, 303) RGB.</li>
-      <li><b>Mirrored results on this page:</b> 6 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything).</li>
-      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li></ul></li>
+      <li><b>Mirrored results on this page:</b> 7 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything, FLiTo).</li>
+      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li><li><a href="https://dimonbel.github.io/thesis-flito-showcase/" target="_blank" rel="noopener">FLiTo standalone site ↗</a> · <a href="./sources.html#src-flito">source record</a></li></ul></li>
     </ul>
   </div>
 </section>
+
 <section class="tight" id="also">
   <div class="panel">
     <h3>Also on the standalone sites / notes (not mirrored)</h3>
@@ -208,11 +228,12 @@
 </main>
 <footer>
   <div class="wrap">
-    <div>Thesis 3D comparison hub · v3 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div>Thesis 3D comparison hub · v4 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
     <div class="flinks">
       <a href="./index.html">Overview</a>
       <a href="./findings.html">Findings</a>
       <a href="./sources.html">Sources</a>
+      <a href="./colab-upgrades.html">Colab upgrades</a>
       <a href="./manifest.json">manifest.json</a>
       <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
     </div>

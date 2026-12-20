@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>templeRing Colab T4 upgrades — DA3-LARGE-1.1, LingBot-Map 16f, MapAnything 8v — Thesis 3D Hub</title>
+<meta name="description" content="Colab Tesla T4 upgrade runs on templeRing: DA3-LARGE-1.1 8v/12v Poisson meshes, LingBot-Map 16-frame point cloud and MapAnything 8-view meshes beside the 47-view baseline, with numbers and honest notes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="module" src="./model-viewer.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Thesis 3D Hub home">
+      <span class="brand-mark" aria-hidden="true">3D</span>
+      <span>Thesis 3D Hub <small>photo → isolated 3D object</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary"><a href="./index.html">Overview</a><a href="./findings.html">Findings</a><a href="./sources.html">Sources &amp; reproduce</a><a class="ext" href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub repo</a></nav>
+  </div>
+</header>
+<div class="scenebar"><div class="wrap"><span class="lbl">Scenes</span><a href="./templeRing.html" aria-current="page">Temple ring</a><a href="./dinoRing.html">Dino ring</a><a href="./templeSparse.html">Temple sparse</a><a href="./dinoSparse.html">Dino sparse</a><a href="./bust.html">Bust</a><a href="./ganesha.html">Ganesha</a><a href="./fine_dino_skull.html">Fine dino skull</a><a href="./fine_fence.html">Fine fence</a><a href="./fine_flower.html">Fine flower</a><a href="./fine_octopus.html">Fine octopus</a><a href="./fine_plant.html">Fine plant</a><a href="./ignatius.html">Ignatius</a></div></div>
+<main id="main">
+<div class="wrap">
+<div class="pagehead">
+  <div class="crumbs"><a href="./index.html">Overview</a> / <a href="./templeRing.html">templeRing</a> / Colab T4 upgrades</div>
+  <p class="eyebrow">Special page · templeRing · Colab T4 upgrades</p>
+  <h1>templeRing on a Colab Tesla T4: larger model, more views</h1>
+  <p class="lead">Three solutions were re-run on a free Google Colab Tesla T4 (16 GB VRAM, 12 GB RAM, 2 vCPU) with more views and/or a larger checkpoint: DA3-LARGE-1.1 (8 views @ 504 and 12 views @ 420 px), LingBot-Map (16 frames) and MapAnything (8 views @ 518 px). These are hardware/checkpoint upgrade probes on templeRing, <b>not part of the 12 × 7 scene comparison</b>; timings and memory are Colab-measured where stated and are not comparable with the local runs on the GTX 1650 SUPER 4 GB / i3-10100.</p>
+  <ul class="chips">
+    <li><b>Baseline:</b> 47 views · 64,979 faces · 1.95 MB web copy</li>
+    <li><b>Viewers:</b> 5 (baseline + 4 Colab-upgraded results)</li>
+    <li><b>Upgraded:</b> DA3-LARGE-1.1 8v &amp; 12v · LingBot-Map 16f · MapAnything 8v</li>
+    <li class="bad">No ground-truth accuracy claims</li>
+  </ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — Colab T4 upgrade probes, not a like-for-like race</h2><p>No ground-truth geometry exists for this scene, so no accuracy metric is claimed. Input budgets and hardware differ from the local runs: <b>DA3-LARGE-1.1</b> has 410.9M parameters (CC BY-NC 4.0) versus local DA3-SMALL 34.3M (Apache-2.0); <b>LingBot-Map</b> used 16 frames on a T4 with no WDDM spill; <b>MapAnything</b> used 8 azimuth-even views at 518 px on a T4. Inference/export times and peak VRAM for DA3-LARGE are Colab-measured; Poisson postprocessing ran locally on the Colab output. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+</div>
+
+<section id="baseline">
+  <div class="section-head">
+    <p class="eyebrow">Reference</p>
+    <h2>Thesis pipeline baseline</h2>
+    <p>The same 47-view web baseline copy as on the templeRing scene page (64,979 faces, 1,952,752 B, vertex-colour bake; export-only stats, not comparable).</p>
+  </div>
+  <article class="vcard feature" id="colab-baseline-templeRing" style="--accent:#ffd166">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline (baseline) <span class="sep">·</span> <span class="vrole">Reference · 47 views (same web copy as the scene page)</span></div>
+      <h3>Thesis pipeline baseline — 64,979-face web copy</h3>
+    </div>
+    <span class="pill ok">Reference — complete 360° web copy</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/baseline/templeRing.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="Thesis pipeline baseline reconstruction of Temple ring, web-optimised copy"></model-viewer></div>
+  <div class="vmeta"><span><b>64,979</b> faces · <b>32,551</b> verts</span><span>·</span><span><b>1,952,752</b> B</span><span>·</span><span>47 of 47 frames</span></div>
+  <div class="vbody">
+    <p class="obs">Complete, evenly coloured temple with the same openings and visible surface detail. Web copy is a 64,979-face vertex-colour bake (source atlas fragments into per-corner patches), so high-frequency texture detail is smoothed.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>64,979 faces · 32,551 verts (web copy)</dd></div><div><dt>GLB size</dt><dd>1.95 MB (1,952,752 B)</dd></div><div><dt>Input</dt><dd>47 of 47 frames</dd></div><div><dt>Runtime</dt><dd>n/a — pre-existing output (export-only manifest 374.4 s)</dd></div><div><dt>Peak memory</dt><dd>export-only stats: peak RSS 8,219.1 MB / VRAM 650 MB (not comparable)</dd></div><div><dt>Hardware</dt><dd>pre-existing pipeline output</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), no texture</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#baseline">Baseline provenance</a><span class="spacer"></span><span class="muted mono">assets/baseline/templeRing.glb</span></div>
+  </div>
+</article>
+</section>
+
+<section id="results">
+  <div class="section-head">
+    <p class="eyebrow">Colab T4 upgrades</p>
+    <h2>Four upgraded results beside the baseline</h2>
+    <p>Two DA3-LARGE-1.1 Poisson meshes, the 16-frame LingBot-Map point cloud and the 8-view MapAnything per-view meshes. One primary upgraded result per configuration; point-cloud GLBs for DA3-LARGE and the PLYs stay on the standalone upgrade pages.</p>
+  </div>
+  <div class="cards"><article class="vcard" id="colab-da3-large-n8" style="--accent:#7fd1ae">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Depth Anything 3 · DA3-LARGE-1.1 <span class="sep">·</span> <span class="vrole">Colab T4 upgrade · 8 views · CC BY-NC 4.0</span></div>
+      <h3>DA3-LARGE-1.1 · 8 views @ 504 on Colab T4 → Poisson mesh</h3>
+    </div>
+    <span class="pill warn">Colab — denser, split into two pieces</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/colab/da3_large_n8_poisson.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="DA3-LARGE-1.1 Poisson mesh of templeRing from 8 views on a Colab T4 — split into two disconnected pieces"></model-viewer></div>
+  <div class="vmeta"><span><b>140,000</b> faces · <b>71,293</b> verts</span><span>·</span><span><b>2,821,660</b> B</span><span>·</span><span>8 of 47 views @ 504×378 (processed 504×378), pose-free</span></div>
+  <div class="vbody">
+    <p class="obs">DA3-LARGE-1.1 (410,941,767 parameters, 1.64 GB weights, CC BY-NC 4.0; DA3&#x27;s own predicted poses, no COLMAP input) with 356,338 object points of 775,369 filtered (conf ≥ 1.05) → Poisson 140,000 tris. Facade with bars and doorway openings reads clearly and is denser and far less speckled than the local DA3-SMALL cloud, but the reconstruction splits into two disconnected pieces — a detached upper bar/arch floating above the main facade block — with ragged edges and floaters; the Poisson mesh repeats the same split.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>140,000 tris · 71,293 verts (Poisson mesh, not watertight)</dd></div><div><dt>GLB size</dt><dd>2.82 MB (2,821,660 B)</dd></div><div><dt>Input</dt><dd>8 of 47 views @ 504×378 (processed 504×378), pose-free</dd></div><div><dt>Runtime</dt><dd>11.33 s inference+export on Colab T4 (+151.8 s Poisson, post total 158.8 s)</dd></div><div><dt>Peak memory</dt><dd>11,098 MB peak VRAM allocated / 11,170 MB reserved (Colab-measured; host RAM not recorded)</dd></div><div><dt>Hardware</dt><dd>Colab Tesla T4 16 GB</dd></div><div><dt>Encoding</dt><dd>vertex colour Poisson mesh (open3d; post-hoc, not watertight)</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-depth-anything-3/colab.html#large-n8" target="_blank" rel="noopener">Colab upgrade page ↗</a><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-da3">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/colab/da3_large_n8_poisson.glb</span></div>
+  </div>
+</article><article class="vcard" id="colab-da3-large-n12" style="--accent:#7fd1ae">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Depth Anything 3 · DA3-LARGE-1.1 <span class="sep">·</span> <span class="vrole">Colab T4 upgrade · 12 views · CC BY-NC 4.0</span></div>
+      <h3>DA3-LARGE-1.1 · 12 views @ 420 on Colab T4 → Poisson mesh</h3>
+    </div>
+    <span class="pill warn">Colab — most complete DA3, lumpy</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/colab/da3_large_n12_poisson.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="DA3-LARGE-1.1 Poisson mesh of templeRing from 12 views on a Colab T4 — most complete DA3 result, lumpy with floaters"></model-viewer></div>
+  <div class="vmeta"><span><b>140,000</b> faces · <b>71,289</b> verts</span><span>·</span><span><b>2,821,596</b> B</span><span>·</span><span>12 of 47 views @ 420×322 (processed 420×322), pose-free</span></div>
+  <div class="vbody">
+    <p class="obs">DA3-LARGE-1.1 (410,941,767 parameters, 1.64 GB weights, CC BY-NC 4.0; DA3&#x27;s own predicted poses, no COLMAP input) with 380,804 object points of 768,504 filtered (conf ≥ 1.05) → Poisson 140,000 tris. The most complete DA3 result on the Colab page: facade, doorway openings and a side wall mass read clearly in one connected main body; a detached upper sheet floats above-left and a flap sticks out on the right; the Poisson mesh is lumpy with holes and floaters and the 420 px processing softens detail. Still far from the 47-view baseline.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>140,000 tris · 71,289 verts (Poisson mesh, not watertight)</dd></div><div><dt>GLB size</dt><dd>2.82 MB (2,821,596 B)</dd></div><div><dt>Input</dt><dd>12 of 47 views @ 420×322 (processed 420×322), pose-free</dd></div><div><dt>Runtime</dt><dd>13.86 s inference+export on Colab T4 (+215.2 s Poisson, post total 219.6 s)</dd></div><div><dt>Peak memory</dt><dd>12,272 MB peak VRAM allocated / 12,490 MB reserved (Colab-measured; host RAM not recorded)</dd></div><div><dt>Hardware</dt><dd>Colab Tesla T4 16 GB</dd></div><div><dt>Encoding</dt><dd>vertex colour Poisson mesh (open3d; post-hoc, not watertight)</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-depth-anything-3/colab.html#large-n12" target="_blank" rel="noopener">Colab upgrade page ↗</a><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-da3">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/colab/da3_large_n12_poisson.glb</span></div>
+  </div>
+</article><article class="vcard" id="colab-lingbot-16f" style="--accent:#c7a2ff">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>LingBot-Map (fp16) <span class="sep">·</span> <span class="vrole">Colab T4 upgrade · 16 frames · point cloud only</span></div>
+      <h3>LingBot-Map fp16 · 16 frames on Colab T4 → coloured point cloud</h3>
+    </div>
+    <span class="pill warn">Colab — no spill, but confidence collapse persists</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/colab/lingbot_templeRing_16f_colabT4_points.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="LingBot-Map 16-frame coloured point cloud of templeRing from a Colab Tesla T4"></model-viewer></div>
+  <div class="vmeta"><span><b>269,356</b> points</span><span>·</span><span><b>4,041,200</b> B</span><span>·</span><span>16 of 47 frames (templeR0001–0016) @ 518×392 crop</span></div>
+  <div class="vbody">
+    <p class="obs">16 consecutive frames (templeR0001–0016), same fp16 checkpoint and flags as the local 6-frame run. 563,661 of 3,248,896 px (17.3%) pass depth_conf &gt; 1.5 → voxel diag/512 → 269,356 points. On the T4 there is no WDDM spill and inference is ~11× faster per frame than on the local 4 GB card (1.34 vs 15.14 s/frame), but the depth-confidence collapse at frame 6 (templeR0006) persists: conf &gt; 1.5 keeps 563,661 px versus 558,902 for the local 6-frame run (+0.9%), so the extra 10 frames add almost no trusted geometry. The cause is not isolated (abrupt view change between frames 5 and 6 versus reduced settings).</p>
+    <dl class="facts"><div><dt>Output</dt><dd>269,356 points (POINTS primitive; no mesh)</dd></div><div><dt>GLB size</dt><dd>4.04 MB (4,041,200 B)</dd></div><div><dt>Input</dt><dd>16 of 47 frames (templeR0001–0016) @ 518×392 crop</dd></div><div><dt>Runtime</dt><dd>21.4 s inference (1.34 s/frame, ~11× faster than local) · 87.6 s process</dd></div><div><dt>Peak memory</dt><dd>VRAM 5,539.7 MB allocated / 7,046 MB reserved (no WDDM spill; T4 total 14,912.7 MB) · 3,563.4 MB peak host RAM</dd></div><div><dt>Hardware</dt><dd>Colab Tesla T4 16 GB (no spill)</dd></div><div><dt>Encoding</dt><dd>POINTS primitive · vertex colour · no mesh or texture</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-lingbot-map/#colab" target="_blank" rel="noopener">Colab upgrade section ↗</a><a href="https://github.com/DimonBel/thesis-lingbot-map" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-lingbot">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/colab/lingbot_templeRing_16f_colabT4_points.glb</span></div>
+  </div>
+</article><article class="vcard" id="colab-mapanything-8v" style="--accent:#f2a33a">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>MapAnything (apache) <span class="sep">·</span> <span class="vrole">Colab T4 upgrade · 8 views · image-only</span></div>
+      <h3>MapAnything apache · 8 views @ 518 on Colab T4 → per-view meshes</h3>
+    </div>
+    <span class="pill warn">Colab — fuller, still unfused per-view sheets</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/colab/mapanything_templeRing_8v518.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1.05" environment-image="neutral" camera-orbit="0deg 72deg auto" alt="MapAnything reconstruction of templeRing from 8 views on a Colab Tesla T4 — fuller but ragged per-view sheets"></model-viewer></div>
+  <div class="vmeta"><span><b>284,725</b> faces · <b>148,876</b> verts</span><span>·</span><span><b>7,593,932</b> B</span><span>·</span><span>8 of 47 views (indices 0, 1, 4, 27, 33, 42, 45, 46; azimuth gaps 39.7–51.8°) @ 518×392, masked, no cameras</span></div>
+  <div class="vbody">
+    <p class="obs">Eight azimuth-even views chosen by a max–min gap DP (indices 0, 1, 4, 27, 33, 42, 45, 46; RMS gap deviation 3.9°). 438,415 valid pixels across the 8 views → 148,876 verts / 284,725 tris (quadric-simplified per view from 850,906 tris to stay ≤8 MB). Eight views give a visibly fuller, taller reconstruction than the local 2-view result — three tiers of columns and more mass on the right at the default front orbit, with side/back structure the 2-view sheet lacks. However the surface is pale/overexposed, the perimeter ragged and spiky, black gaps show through the colonnade, and floating shards/overlapping per-view sheets remain; it is still not a watertight fused mesh and is less clean than the 47-view baseline. Visual judgement only.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>284,725 tris · 148,876 verts (8 per-view meshes, not fused)</dd></div><div><dt>GLB size</dt><dd>7.59 MB (7,593,932 B)</dd></div><div><dt>Input</dt><dd>8 of 47 views (indices 0, 1, 4, 27, 33, 42, 45, 46; azimuth gaps 39.7–51.8°) @ 518×392, masked, no cameras</dd></div><div><dt>Runtime</dt><dd>8.9 s inference · 124.1 s total incl. 49.9 s download + 32.1 s model load (+5.6 s postprocess, 7.5 s export)</dd></div><div><dt>Peak memory</dt><dd>5,029.6 MB peak host RAM (ru_maxrss; sampled 4,965.4 MB) · VRAM 3,535.1 MiB allocated / 4,312 MiB reserved</dd></div><div><dt>Hardware</dt><dd>Colab Tesla T4 16 GB (hybrid fp16/fp32)</dd></div><div><dt>Encoding</dt><dd>vertex-colour per-view meshes (8), no texture · simplified ≤8 MB</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-map-anything/#colab" target="_blank" rel="noopener">Colab upgrade section ↗</a><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-mapanything">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/colab/mapanything_templeRing_8v518.glb</span></div>
+  </div>
+</article></div>
+</section>
+
+<section id="table">
+  <div class="section-head">
+    <p class="eyebrow">Numbers</p>
+    <h2>Colab T4 upgrades — comparison table</h2>
+    <p>Copied from the worker projects' <code>results.json</code> Colab sections. "Runtime" is inference (+ export) on the Colab T4 where marked; Poisson/SDF-free steps are stated separately. Baseline metadata is export-only and not comparable.</p>
+  </div>
+  <div class="table-wrap"><table class="fixed compare"><colgroup><col style="width:11%"><col style="width:15%"><col style="width:17%"><col style="width:9%"><col style="width:18%"><col style="width:17%"><col style="width:13%"></colgroup>
+<thead><tr><th>Object</th><th>Input</th><th>Geometry</th><th class="num">GLB size</th><th>Runtime</th><th>Peak memory</th><th>Status</th></tr></thead>
+<tbody><tr><td><span class="tag" style="--accent:#ffd166"><span class="dot"></span>Baseline</span><span class="cell-note">47-view web copy</span></td>
+<td>47 of 47 frames</td><td>64,979 faces · 32,551 verts (web copy)</td><td class="num">1,952,752 B</td><td>n/a — pre-existing output (export-only manifest 374.4 s)</td><td>export-only stats: peak RSS 8,219.1 MB / VRAM 650 MB (not comparable)</td><td><span class="st ok">✓ reference</span></td></tr><tr><td><span class="tag" style="--accent:#7fd1ae"><span class="dot"></span>DA3-LARGE-1.1</span><span class="cell-note">Colab T4 upgrade · 8 views · CC BY-NC 4.0</span></td>
+<td>8 of 47 views @ 504×378 (processed 504×378), pose-free</td><td>140,000 tris · 71,293 verts (Poisson mesh, not watertight)</td><td class="num">2,821,660 B</td><td>11.33 s inference+export on Colab T4 (+151.8 s Poisson, post total 158.8 s)</td><td>11,098 MB peak VRAM allocated / 11,170 MB reserved (Colab-measured; host RAM not recorded)</td><td><span class="st warn">◐ Colab — denser, split into two pieces</span></td></tr><tr><td><span class="tag" style="--accent:#7fd1ae"><span class="dot"></span>DA3-LARGE-1.1</span><span class="cell-note">Colab T4 upgrade · 12 views · CC BY-NC 4.0</span></td>
+<td>12 of 47 views @ 420×322 (processed 420×322), pose-free</td><td>140,000 tris · 71,289 verts (Poisson mesh, not watertight)</td><td class="num">2,821,596 B</td><td>13.86 s inference+export on Colab T4 (+215.2 s Poisson, post total 219.6 s)</td><td>12,272 MB peak VRAM allocated / 12,490 MB reserved (Colab-measured; host RAM not recorded)</td><td><span class="st warn">◐ Colab — most complete DA3, lumpy</span></td></tr><tr><td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map</span><span class="cell-note">Colab T4 upgrade · 16 frames · point cloud only</span></td>
+<td>16 of 47 frames (templeR0001–0016) @ 518×392 crop</td><td>269,356 points (POINTS primitive; no mesh)</td><td class="num">4,041,200 B</td><td>21.4 s inference (1.34 s/frame, ~11× faster than local) · 87.6 s process</td><td>VRAM 5,539.7 MB allocated / 7,046 MB reserved (no WDDM spill; T4 total 14,912.7 MB) · 3,563.4 MB peak host RAM</td><td><span class="st warn">◐ Colab — no spill, but confidence collapse persists</span></td></tr><tr><td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span><span class="cell-note">Colab T4 upgrade · 8 views · image-only</span></td>
+<td>8 of 47 views (indices 0, 1, 4, 27, 33, 42, 45, 46; azimuth gaps 39.7–51.8°) @ 518×392, masked, no cameras</td><td>284,725 tris · 148,876 verts (8 per-view meshes, not fused)</td><td class="num">7,593,932 B</td><td>8.9 s inference · 124.1 s total incl. 49.9 s download + 32.1 s model load (+5.6 s postprocess, 7.5 s export)</td><td>5,029.6 MB peak host RAM (ru_maxrss; sampled 4,965.4 MB) · VRAM 3,535.1 MiB allocated / 4,312 MiB reserved</td><td><span class="st warn">◐ Colab — fuller, still unfused per-view sheets</span></td></tr></tbody></table></div>
+</section>
+
+<section id="notes">
+  <div class="section-head">
+    <p class="eyebrow">What the upgrade runs show</p>
+    <h2>Honest notes</h2>
+    <p>Observations from the worker projects' records; qualitative and never a substitute for a geometric accuracy measurement.</p>
+  </div>
+  <div class="notes"><div class="note" style="--accent:#ffd166">
+  <h3><span class="dot" aria-hidden="true"></span>Thesis baseline — reference</h3>
+  <p>Complete, evenly coloured temple with the same openings and visible surface detail. Web copy is a 64,979-face vertex-colour bake (source atlas fragments into per-corner patches), so high-frequency texture detail is smoothed.</p>
+</div><div class="note" style="--accent:#7fd1ae">
+  <h3><span class="dot" aria-hidden="true"></span>DA3-LARGE-1.1 — Colab — denser, split into two pieces</h3>
+  <p>DA3-LARGE-1.1 (410,941,767 parameters, 1.64 GB weights, CC BY-NC 4.0; DA3&#x27;s own predicted poses, no COLMAP input) with 356,338 object points of 775,369 filtered (conf ≥ 1.05) → Poisson 140,000 tris. Facade with bars and doorway openings reads clearly and is denser and far less speckled than the local DA3-SMALL cloud, but the reconstruction splits into two disconnected pieces — a detached upper bar/arch floating above the main facade block — with ragged edges and floaters; the Poisson mesh repeats the same split.</p>
+</div><div class="note" style="--accent:#7fd1ae">
+  <h3><span class="dot" aria-hidden="true"></span>DA3-LARGE-1.1 — Colab — most complete DA3, lumpy</h3>
+  <p>DA3-LARGE-1.1 (410,941,767 parameters, 1.64 GB weights, CC BY-NC 4.0; DA3&#x27;s own predicted poses, no COLMAP input) with 380,804 object points of 768,504 filtered (conf ≥ 1.05) → Poisson 140,000 tris. The most complete DA3 result on the Colab page: facade, doorway openings and a side wall mass read clearly in one connected main body; a detached upper sheet floats above-left and a flap sticks out on the right; the Poisson mesh is lumpy with holes and floaters and the 420 px processing softens detail. Still far from the 47-view baseline.</p>
+</div><div class="note" style="--accent:#c7a2ff">
+  <h3><span class="dot" aria-hidden="true"></span>LingBot-Map — Colab — no spill, but confidence collapse persists</h3>
+  <p>16 consecutive frames (templeR0001–0016), same fp16 checkpoint and flags as the local 6-frame run. 563,661 of 3,248,896 px (17.3%) pass depth_conf &gt; 1.5 → voxel diag/512 → 269,356 points. On the T4 there is no WDDM spill and inference is ~11× faster per frame than on the local 4 GB card (1.34 vs 15.14 s/frame), but the depth-confidence collapse at frame 6 (templeR0006) persists: conf &gt; 1.5 keeps 563,661 px versus 558,902 for the local 6-frame run (+0.9%), so the extra 10 frames add almost no trusted geometry. The cause is not isolated (abrupt view change between frames 5 and 6 versus reduced settings).</p>
+</div><div class="note" style="--accent:#f2a33a">
+  <h3><span class="dot" aria-hidden="true"></span>MapAnything — Colab — fuller, still unfused per-view sheets</h3>
+  <p>Eight azimuth-even views chosen by a max–min gap DP (indices 0, 1, 4, 27, 33, 42, 45, 46; RMS gap deviation 3.9°). 438,415 valid pixels across the 8 views → 148,876 verts / 284,725 tris (quadric-simplified per view from 850,906 tris to stay ≤8 MB). Eight views give a visibly fuller, taller reconstruction than the local 2-view result — three tiers of columns and more mass on the right at the default front orbit, with side/back structure the 2-view sheet lacks. However the surface is pale/overexposed, the perimeter ragged and spiky, black gaps show through the colonnade, and floating shards/overlapping per-view sheets remain; it is still not a watertight fused mesh and is less clean than the 47-view baseline. Visual judgement only.</p>
+</div></div>
+</section>
+
+<section class="tight" id="details">
+  <div class="cols">
+    <div class="panel">
+      <h3>What ran on the Colab T4</h3>
+      <ul>
+        <li><b>Hardware:</b> Google Colab free Tesla T4 (16 GB VRAM class, ~14.9 GiB reported; 12–13.6 GB host RAM, 2 vCPU). No WDDM spill on the T4 for any of these runs.</li>
+        <li><b>DA3-LARGE-1.1</b>: <code>depth-anything/DA3-LARGE-1.1</code> @ <code>0e109ae307c5982f319a67cf6f9f99ccdc0ec97c</code> — 410,941,767 parameters, 1.64 GB weights, CC BY-NC 4.0 (LARGE family — non-commercial / research use). Its DINOv2 attention needed a broadcast fix for the 16 GB card; 8 views @ 504 (11.33 s inference+export, 11,098 MB VRAM allocated) and 12 views @ 420 (13.86 s, 12,272 MB) fit; 16+ views did not.</li>
+        <li><b>LingBot-Map</b>: same fp16 checkpoint (fastforks/lingbot-map-fp16 rev 3fa1caeb) and flags as the local 6-frame run, over 16 frames on the T4: 21.4 s inference (1.34 s/frame), 5,539.7 MB VRAM allocated / 7,046 MB reserved, no spill. The frame-6 depth-confidence collapse persists (conf &gt; 1.5 keeps 563,661 px vs 558,902 for the local 6-frame run, +0.9%).</li>
+        <li><b>MapAnything</b>: hybrid fp16/fp32 + fp32-heads recipe with 8 masked views (indices 0, 1, 4, 27, 33, 42, 45, 46) chosen by a max–min azimuth-gap DP; 8.9 s inference, 124.1 s total including a 49.9 s weight download and 32.1 s load; 438,415 valid pixels; GLB simplified per view to ≤8 MB (284,725 tris from 850,906).</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Upgrade pages, not-mirrored files, and caveats</h3>
+      <ul>
+        <li><b>Standalone upgrade pages:</b> <a href="https://dimonbel.github.io/thesis-depth-anything-3/colab.html" target="_blank" rel="noopener">DA3 colab.html ↗</a> (#large-n8, #large-n12; includes the two 250,000-point GLBs, 4.00 MB each) · <a href="https://dimonbel.github.io/thesis-lingbot-map/#colab" target="_blank" rel="noopener">LingBot-Map §Colab T4 16-frame ↗</a> (includes the 16-frame PLY) · <a href="https://dimonbel.github.io/thesis-map-anything/#colab" target="_blank" rel="noopener">MapAnything §Colab 8-view ↗</a> (includes the 8-view PLY and depth maps).</li>
+        <li><b>Mirrored here:</b> 4 upgraded GLBs (17,278,388 B) on top of the 84 scene-card GLBs; the baseline is the existing shared templeRing baseline asset (not duplicated). Not mirrored: DA3-LARGE point-cloud GLBs (2 × 4.00 MB), LingBot 16-frame PLY, MapAnything 8-view PLY — listed in <code>manifest.json → not_mirrored</code>.</li>
+        <li><b>Not like-for-like:</b> different hardware (T4 16 GB vs local GTX 1650 SUPER 4 GB), model size (DA3-LARGE 0.35B vs SMALL 0.08B), view counts (8/12/16 vs 2/6/12–16) and resolutions; timings are not a controlled speed comparison.</li>
+        <li><b>Same honesty rules:</b> DA3-LARGE is CC BY-NC 4.0 (research / non-commercial); DA3 meshes are post-hoc open3d Poisson fits, not official DA3 exports; LingBot is a POINTS-only cloud; MapAnything 8-view output is still unfused per-view sheets, not a watertight mesh. No ground-truth accuracy metric exists or is claimed.</li>
+        <li><b>Sources / licences:</b> see <a href="./sources.html#src-da3">DA3</a>, <a href="./sources.html#src-lingbot">LingBot-Map</a> and <a href="./sources.html#src-mapanything">MapAnything</a> on the Sources page; Colab additions are also noted on the <a href="./findings.html">Findings</a> page.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Page navigation">
+  <a class="prev" href="./templeRing.html"><small>← Back to the scene</small>templeRing — all seven series</a>
+  <a class="next" href="./findings.html"><small>Next →</small>Findings &amp; limitations</a>
+</nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Thesis 3D comparison hub · v4 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div class="flinks">
+      <a href="./index.html">Overview</a>
+      <a href="./findings.html">Findings</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./colab-upgrades.html">Colab upgrades</a>
+      <a href="./manifest.json">manifest.json</a>
+      <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

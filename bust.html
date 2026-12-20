@@ -28,8 +28,8 @@
   <p class="eyebrow">Scene 05 · bust</p>
   <h1>Bust</h1>
   <p class="lead">Sculpted bust; 52 photos (47 used) at 1504×2256.</p>
-  <ul class="chips"><li><b>Baseline:</b> 47 views · 60,000 faces · 2.18 MB web copy</li><li><b>Viewers:</b> 6 (baseline + 5 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything</li></ul>
-  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 47 frames; OpenMVS: 48 of 52 views + SAM2 masks; DA3-SMALL: 12 of 52 views (azimuth-even) @ 336×504, pose-free; TripoSR: 1 masked frame: 21.jpg (1504×2256); LingBot-Map: 6 of 52 frames @ 518×518 crop; MapAnything: 2 of 52 views (indices 10, 35; 180° apart) @ 336×518, masked, no cameras. Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
+  <ul class="chips"><li><b>Baseline:</b> 47 views · 60,000 faces · 2.18 MB web copy</li><li><b>Viewers:</b> 7 (baseline + 6 alternatives)</li><li><b>With a result here:</b> OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything, FLiTo</li></ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — no ground-truth accuracy claim</h2><p>No ground-truth geometry exists for this scene, so no Chamfer distance, F-score, PSNR or SSIM is reported. Observations are visual and structural proxies only. <b>Input budgets:</b> Baseline 47 frames; OpenMVS: 48 of 52 views + SAM2 masks; DA3-SMALL: 12 of 52 views (azimuth-even) @ 336×504, pose-free; TripoSR: 1 masked frame: 21.jpg (1504×2256); LingBot-Map: 6 of 52 frames @ 518×518 crop; MapAnything: 2 of 52 views (indices 10, 35; 180° apart) @ 336×518, masked, no cameras; FLiTo: 1 masked frame: 21.jpg (518×518 RGBA). Each viewer auto-frames its own asset; nothing is aligned.</p></div></div>
 </div>
 
 <section id="baseline">
@@ -60,7 +60,7 @@
   <div class="section-head">
     <p class="eyebrow">Side by side</p>
     <h2>Every available object for bust</h2>
-    <p>One primary result per solution — all five alternatives ran this scene (5 of 5). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
+    <p>One primary result per solution — all 6 alternatives ran this scene (6 of 6). Rotate each viewer: every card is auto-framed in its own coordinate frame, so on-screen size says nothing about metric scale.</p>
   </div>
   <div class="cards"><article class="vcard" id="openmvs-bust" style="--accent:#ff9a72">
   <header class="vhead">
@@ -137,6 +137,21 @@
     <dl class="facts"><div><dt>Output</dt><dd>211,998 tris · 107,441 verts (2 per-view meshes, not fused)</dd></div><div><dt>GLB size</dt><dd>5.55 MB (5,554,788 B)</dd></div><div><dt>Input</dt><dd>2 of 52 views (indices 10, 35; 180° apart) @ 336×518, masked, no cameras</dd></div><div><dt>Runtime</dt><dd>41.3 s inference · 376.2 s total (284.7 s model load)</dd></div><div><dt>Peak memory</dt><dd>4,083.4 MB peak WS · VRAM 2,993.9 MiB alloc / 3,228 MiB reserved</dd></div><div><dt>Hardware</dt><dd>GPU hybrid fp16/fp32</dd></div><div><dt>Encoding</dt><dd>vertex-colour per-view meshes (2), no texture · simplified ≤6 MB</dd></div></dl>
     <div class="vlinks"><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-mapanything">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/mapanything/bust_2v518.glb</span></div>
   </div>
+</article><article class="vcard" id="flito-bust" style="--accent:#f472b6">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Apple FLiTo · 1-step <span class="sep">·</span> <span class="vrole">Single-image generative run · Colab Tesla T4</span></div>
+      <h3>FLiTo 1-step · single masked frame → SDF mesh</h3>
+    </div>
+    <span class="pill info">Good likeness · flat back</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/flito/bust.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="FLiTo single-image SDF mesh of bust — Good likeness · flat back"></model-viewer></div>
+  <div class="vmeta"><span><b>119,995</b> faces · <b>60,070</b> verts</span><span>·</span><span><b>3,123,872</b> B</span><span>·</span><span>1 masked frame: 21.jpg (518×518 RGBA)</span></div>
+  <div class="vbody">
+    <p class="obs">A recognisable likeness from the front: face, moustache, eyes, grey hair, polo collar and shirt read correctly, and the profile is plausible. The back of the head and the back of the shirt are invented as smooth blobs, the bust is cut flat at the bottom and the shoulders are narrow compared with the baseline. Surfaces are softer than the textured baseline and the eyes/mouth smear up close.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>119,995 faces · 60,070 verts (web GLB; raw Colab mesh 517,562 faces)</dd></div><div><dt>GLB size</dt><dd>3.12 MB (3,123,872 B)</dd></div><div><dt>Input</dt><dd>1 masked frame: 21.jpg (518×518 RGBA)</dd></div><div><dt>Runtime</dt><dd>1.37 s 1-step gen + 3.86 s SDF mesh decode (7.8 s end-to-end HTTP)</dd></div><div><dt>Peak memory</dt><dd>not instrumented (Colab free Tesla T4: 16 GB VRAM, 12 GB system RAM, 2 vCPU)</dd></div><div><dt>Hardware</dt><dd>Colab free Tesla T4 16 GB (fp16, xformers)</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), smooth normals, no texture · decimated ≤120k faces</dd></div></dl>
+    <div class="vlinks"><a href="https://dimonbel.github.io/thesis-flito-showcase/" target="_blank" rel="noopener">Standalone site ↗</a><a href="https://github.com/DimonBel/thesis-flito-showcase" target="_blank" rel="noopener">Repo ↗</a><a href="./sources.html#src-flito">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/flito/bust.glb</span></div>
+  </div>
 </article></div>
 </section>
 
@@ -154,7 +169,8 @@
 <td>12 of 52 views (azimuth-even) @ 336×504, pose-free</td><td>140,000 tris · 70,626 verts (Poisson mesh, not watertight)</td><td class="num">2,810,988 B</td><td>306.4 s inference+export on CPU (+391.8 s Poisson)</td><td>1,087.4 MB peak RSS (CPU)</td><td><span class="st warn">◐ Partial — lumpy, lower body smeared</span></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td>
 <td>1 masked frame: 21.jpg (1504×2256)</td><td>60,000 faces · 30,022 verts (web GLB)</td><td class="num">1,562,048 B</td><td>322.1 s in-process · 383.0 s wall</td><td>3,700 MB peak RSS (CPU)</td><td><span class="st info">✓ OK — face reads, hair pale</span></td></tr><tr><td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map</span></td>
 <td>6 of 52 frames @ 518×518 crop</td><td>289,165 points (POINTS primitive; no mesh)</td><td class="num">4,338,336 B</td><td>233.1 s inference (38.8 s/frame) · 348.6 s run total</td><td>VRAM 4,509.6 MB allocated / 5,700 MB reserved (WDDM spill)</td><td><span class="st warn">◐ OK — 6-frame point cloud</span></td></tr><tr><td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span></td>
-<td>2 of 52 views (indices 10, 35; 180° apart) @ 336×518, masked, no cameras</td><td>211,998 tris · 107,441 verts (2 per-view meshes, not fused)</td><td class="num">5,554,788 B</td><td>41.3 s inference · 376.2 s total (284.7 s model load)</td><td>4,083.4 MB peak WS · VRAM 2,993.9 MiB alloc / 3,228 MiB reserved</td><td><span class="st warn">◐ OK — single-side sheets</span></td></tr></tbody></table></div>
+<td>2 of 52 views (indices 10, 35; 180° apart) @ 336×518, masked, no cameras</td><td>211,998 tris · 107,441 verts (2 per-view meshes, not fused)</td><td class="num">5,554,788 B</td><td>41.3 s inference · 376.2 s total (284.7 s model load)</td><td>4,083.4 MB peak WS · VRAM 2,993.9 MiB alloc / 3,228 MiB reserved</td><td><span class="st warn">◐ OK — single-side sheets</span></td></tr><tr><td><span class="tag" style="--accent:#f472b6"><span class="dot"></span>FLiTo</span></td>
+<td>1 masked frame: 21.jpg (518×518 RGBA)</td><td>119,995 faces · 60,070 verts (web GLB; raw Colab mesh 517,562 faces)</td><td class="num">3,123,872 B</td><td>1.37 s 1-step gen + 3.86 s SDF mesh decode (7.8 s end-to-end HTTP)</td><td>not instrumented (Colab free Tesla T4: 16 GB VRAM, 12 GB system RAM, 2 vCPU)</td><td><span class="st info">✓ Good likeness · flat back</span></td></tr></tbody></table></div>
 </section>
 
 <section id="notes">
@@ -181,6 +197,9 @@
 </div><div class="note" style="--accent:#f2a33a">
   <h3><span class="dot" aria-hidden="true"></span>MapAnything — OK — single-side sheets</h3>
   <p>Two photo-coloured sheets of the same person: the front face and shoulders (view 0) and a back-of-head/oblique view (view 1). At the default front orbit it reads as a convincing head-and-shoulders cut-out; orbiting exposes two intersecting, non-fused sheets with torn shoulder/neck edges rather than a closed bust. The baseline is a complete 3D bust. Web GLB was quadric-simplified from 289,914 to 211,998 triangles (73%) to stay within the 6 MB budget; the PLY keeps all 146,766 valid points.</p>
+</div><div class="note" style="--accent:#f472b6">
+  <h3><span class="dot" aria-hidden="true"></span>FLiTo — Good likeness · flat back</h3>
+  <p>A recognisable likeness from the front: face, moustache, eyes, grey hair, polo collar and shirt read correctly, and the profile is plausible. The back of the head and the back of the shirt are invented as smooth blobs, the bust is cut flat at the bottom and the shoulders are narrow compared with the baseline. Surfaces are softer than the textured baseline and the eyes/mouth smear up close.</p>
 </div></div>
 </section>
 
@@ -191,11 +210,12 @@
       <li><b>Source pipeline output:</b> <code>final/object_display.glb</code> (14,771,624 B on disk; 160,784 faces, 480,668 vertices; 47 views used of 52 source frames).</li>
       <li><b>Export-only stats (not comparable):</b> final/stats.json stage <code>export</code>, runtime 459.129 s, peak RSS 4,841.8 MB, peak VRAM 620 MB.</li>
       <li><b>Baseline web copy used on the hub:</b> <code>_shared/baseline/bust.glb</code> — shared `_shared/baseline` copy (web-optimised by the shared-assets worker); 60,000 faces, 54,537 verts, 2,182,604 B, texture:(1024, 354) RGB.</li>
-      <li><b>Mirrored results on this page:</b> 6 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything).</li>
-      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li></ul></li>
+      <li><b>Mirrored results on this page:</b> 7 GLBs (Baseline, OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything, FLiTo).</li>
+      <li><b>Standalone records:</b> <ul class="linklist" style="margin-top:4px"><li><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">OpenMVS standalone site ↗</a> · <a href="./sources.html#src-openmvs">source record</a></li><li><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">DA3-SMALL standalone site ↗</a> · <a href="./sources.html#src-da3">source record</a></li><li><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">TripoSR standalone site ↗</a> · <a href="./sources.html#src-triposr">source record</a></li><li><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">LingBot-Map standalone site ↗</a> · <a href="./sources.html#src-lingbot">source record</a></li><li><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">MapAnything standalone site ↗</a> · <a href="./sources.html#src-mapanything">source record</a></li><li><a href="https://dimonbel.github.io/thesis-flito-showcase/" target="_blank" rel="noopener">FLiTo standalone site ↗</a> · <a href="./sources.html#src-flito">source record</a></li></ul></li>
     </ul>
   </div>
 </section>
+
 <section class="tight" id="also">
   <div class="panel">
     <h3>Also on the standalone sites / notes (not mirrored)</h3>
@@ -208,11 +228,12 @@
 </main>
 <footer>
   <div class="wrap">
-    <div>Thesis 3D comparison hub · v3 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div>Thesis 3D comparison hub · v4 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
     <div class="flinks">
       <a href="./index.html">Overview</a>
       <a href="./findings.html">Findings</a>
       <a href="./sources.html">Sources</a>
+      <a href="./colab-upgrades.html">Colab upgrades</a>
       <a href="./manifest.json">manifest.json</a>
       <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
     </div>
