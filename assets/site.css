@@ -28,6 +28,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 76px; }
 body {
   margin: 0;
   background:

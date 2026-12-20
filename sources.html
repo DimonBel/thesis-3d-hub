@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sources &amp; reproduce — Thesis 3D Hub v4</title>
-<meta name="description" content="Reproduce and source record for the 12-scene, 12×7 thesis 3D comparison hub with FLiTo and the Colab T4 upgrade runs: per-scene baseline provenance, standalone sites, repositories, upstream links and licences.">
+<title>Sources &amp; reproduce — Thesis 3D Hub v5</title>
+<meta name="description" content="Reproduce and source record for the 12-scene, 12×7 thesis 3D comparison hub with FLiTo, the solver Colab T4 upgrade runs and my own thesis pipeline tested on a Colab T4 (local vs Colab): baseline provenance, standalone sites, repositories, upstream links and licences.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/site.css">
 <script type="module" src="./model-viewer.min.js"></script>
@@ -24,9 +24,9 @@
 <div class="wrap">
 <div class="pagehead">
   <div class="crumbs"><a href="./index.html">Overview</a> / Sources &amp; reproduce</div>
-  <p class="eyebrow">Reproduce · sources · provenance · v4</p>
+  <p class="eyebrow">Reproduce · sources · provenance · v5</p>
   <h1>Where every number, mesh and link comes from</h1>
-  <p class="lead">Local inference ran on the author's machine (Windows 10, Intel Core i3-10100 4c/8t, 16 GB RAM, NVIDIA GTX 1650 SUPER 4 GB); Apple FLiTo and the Colab T4 upgrade runs (DA3-LARGE-1.1, LingBot-Map 16 frames, MapAnything 8 views) ran in the author's own free Google Colab session on a Tesla T4 (16 GB VRAM, 12 GB RAM) in December 2026. No raw input photographs or masks are published — only derived meshes, point clouds, logs and measured records.</p>
+  <p class="lead">Local inference ran on the author's machine (Windows 10, Intel Core i3-10100 4c/8t, 16 GB RAM, NVIDIA GTX 1650 SUPER 4 GB); Apple FLiTo and the Colab T4 upgrade runs (DA3-LARGE-1.1, LingBot-Map 16 frames, MapAnything 8 views) ran in the author's own free Google Colab session on a Tesla T4 (16 GB VRAM, 12 GB RAM) in December 2026; in v5 the thesis pipeline itself was also run on a free Colab T4 (reconstruct → isolate → export for templeRing and bust — see the pipeline record below and <a href="./pipeline-colab.html">pipeline-colab.html</a>). No raw input photographs or masks are published — only derived meshes, point clouds, logs and measured records.</p>
   <div class="banner teal" role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>No external CDN, no telemetry</h2><p>The hub uses only relative paths and the unmodified bundled Google model-viewer 0.8.2 (<code>model-viewer.min.js</code>, 955,556 B, copied from <code>showcase/_shared</code>). Every external link below is an upstream project reference copied from the worker records; links are checked for HTTP 200 by <code>build/link_check.py</code> after each deployment.</p></div></div>
 </div>
 
@@ -251,6 +251,32 @@
     </ul>
   </article>
 
+  <article class="src" id="src-pipeline" style="--accent:#6fd3c7">
+    <h3>My thesis pipeline on Colab T4 (obj3d)</h3>
+    <p class="tagline">Thesis pipeline reconstruct → isolate → export on a free Colab Tesla T4 vs the 2026-12-03 local baselines · templeRing &amp; bust · v5</p>
+    <div class="linkrow"><a href="./pipeline-colab.html">Local vs Colab comparison →</a><a href="./colab-upgrades.html">Solver Colab T4 upgrades →</a></div>
+    <h4>The pipeline and where it lives</h4>
+    <ul>
+      <li><b>Thesis pipeline:</b> <code>3d-model-transformation</code> / <code>src/obj3d</code> (the same pipeline that produced the 12 read-only baselines via COLMAP 4.2.1 + dense stereo + Poisson + mesh_texturer → mask/visibility isolation → export). No standalone showcase site for this probe; the machine-readable record is <code>showcase/obj3d_pipeline_colab/processed/summary.json</code> (+ <code>web/web_manifest.json</code>, <code>shots/</code>).</li>
+      <li><b>Colab bundle:</b> <code>obj3d_colab_bundle.zip</code> (36,962,739 B) — snapshot of <code>src/obj3d</code> + configs + minimal scene inputs, copied into the Colab image; <code>setup_env.sh</code> / <code>run_colab.sh</code> run one case at a time (<code>temple_control</code>, <code>temple_highvram</code>, <code>bust_highvram</code>).</li>
+      <li><b>Stages run on Colab:</b> <code>reconstruct → isolate → export</code> only. Reused local inputs: masks + COLMAP sparse cameras (<code>sparse/0</code>) + viewset (47 views; <code>sparse_source="input"</code>, pose check passed, 47 views) — no detection, segmentation or SfM ran on the T4. Export stops at the pipeline's <code>final/object.glb</code>; <code>object_display.glb</code> / <code>object_upright.glb</code> / postprocess scripts are local <code>obj3d-agents</code> post-scripts and were not run on Colab.</li>
+    </ul>
+    <h4>Colab environment vs local baseline</h4>
+    <ul>
+      <li><b>Colab T4 (2026-12-20):</b> Google Colab free Tesla T4 16 GB VRAM, ~12 GB RAM, 2 vCPU, driver 580.82; COLMAP 4.2.1, CUDA 12.9 build from conda-forge (<code>colmap=4.2.1=cuda_129*</code>, micromamba env <code>/content/colmap_env</code>); Python 3.12.3 (uv venv; numpy 2.5.5, trimesh 5.2.5, cv2 5.1.0, pycolmap 4.2.1).</li>
+      <li><b>Local baseline (2026-12-03):</b> i3-10100 4C/8T, 16 GB RAM, GTX 1650 SUPER 4 GB, local metadata <code>code_commit: cbe3bbe</code>; full pipeline incl. SfM.</li>
+      <li><b>Code tree:</b> Colab ran the <code>3d-model-transformation</code> working tree as of 2026-12-16 (HEAD <code>6f3bbed</code> + uncommitted changes: CUDA-OOM retry for PatchMatch, validated depth-map cache, sparse-model version in resume signature, explicit pose check, trimesh/TSDF, preview endpoints, export verification-file naming / double-sided GLB, isolate photo-bake option). <b>Not byte-identical to the 2026-12-03 local run</b> — <code>temple_control</code> is a current-code control on a T4, not a replay of the Dec-3 binary; there is no Colab bust control.</li>
+    </ul>
+    <h4>Cases, web copies and verdict</h4>
+    <ul>
+      <li><b>templeRing (47 views, 640×480):</b> local baseline 4gb_safe (dense 800, GC off, 5 samples, check 40, no hole fill) vs Colab <code>temple_control</code> (same settings) vs Colab <code>temple_highvram</code> (custom: GC on, 15 samples, check 60; dense 1600 and texture 2048 inert at 640×480). Stage totals 709.3 s / 432.4 s / 986.8 s; worst RSS 8,219.1 / 2,117.4 / 2,573.5 MB; peak VRAM 658 / 249 / 271 MB; fused 151,872 / 152,511 / 142,636; full faces 819,427 / 823,089 / 791,064. Verdict: local slightly cleaner, control slightly rougher, high-VRAM indistinguishable from control (no gain).</li>
+      <li><b>bust (47 of 52 views, 1504×2256):</b> local baseline 4gb_safe (dense 800, GC off, 5 samples, check 40, hole fill on) vs Colab <code>bust_highvram</code> (custom: dense 1600 = real 4× pixels (1066×1600 undistorted), GC on, 15 samples, check 60, texture 3200 / max_texture_pixels 128,000,000, hole fill on). Stage totals 704.7 s vs 2,027.6 s; worst RSS 4,841.8 vs 2,708.6 MB; peak VRAM 878 vs 967 MB; fused 244,582 vs 737,029; full faces 160,784 vs 499,652. Verdict: mixed — cleaner face/cheek/neck/shirt texture, but a missing chunk of the top/back-left hair/skull (concave notch, also in the unoptimised Colab GLB); both keep the noisy left-shoulder junk mass.</li>
+      <li><b>Web optimisation:</b> <code>processed/_scripts/optimize_web.cjs</code> (adapted from <code>_shared/_tooling/build_glb.mjs</code> + <code>bake_vcolor.mjs</code>; node 24.22.1, @gltf-transform 4.5.1, meshoptimizer 1.3.0, sharp 0.35.6): ≤ 8 MB budget, ~200k faces. templeRing = vertex-colour bake (COLOR_0 VEC3) to 200k faces because UV-preserving simplify stalled at 245,053 faces / 16.35 MB on the fragmented atlas; bust = UV + material kept, WebP baseColor 2048 wide (local keeps all 160,784 faces; Colab simplified 499,652 → 200,000). Verified by <code>verify_web.py</code> (trimesh 5.2.2 reload, bounds preserved) and model-viewer 0.8.2 renders. Mirrored on the hub: <code>local_templeRing.glb</code> (6,008,056 B), <code>temple_control.glb</code> (6,003,320 B), <code>temple_highvram.glb</code> (6,004,304 B), <code>local_bust.glb</code> (5,560,104 B), <code>bust_highvram.glb</code> (7,792,768 B) under <code>assets/pipeline_colab/</code>; the 2 shared baselines are copies of the existing hub baseline assets.</li>
+      <li><b>Orientation:</b> no rotation applied to any GLB; templeRing keeps the world frame (<code>up.applied=false</code>, same <code>world_up</code> as local), bust is up-applied (<code>up.applied=true</code>, <code>output_up_axis=Y</code>, same <code>world_up</code> confidence 0.7071) — both upright in the same frame as their local baselines.</li>
+      <li><b>Caveats:</b> not a like-for-like binary replay (code tree/date differ); only 3 stages on Colab; no accuracy metric (qualitative renders of web-optimised GLBs); T4 not VRAM-bound (cost is time: bust 2.9× the local stage total, reconstruct 8.9× slower).</li>
+    </ul>
+  </article>
+
   </div>
 </section>
 
@@ -263,18 +289,18 @@
     <div class="panel">
       <h3>Construction</h3>
       <ul>
-        <li><b>No re-measurement.</b> Every number is read by <code>build/build_hub.py</code> from the worker projects' <code>results.json</code> / <code>README.md</code> and <code>_shared/baseline/baseline.json</code> (plus read-only <code>final/stats.json</code> for the baseline source facts); the hub copies GLBs, asserts byte sizes and records SHA-256.</li>
-        <li><b>Mirrored selection:</b> 88 GLBs (241.41 MB) = 12 baselines + 72 primary scene results (OpenMVS, DA3, TripoSR, LingBot-Map, MapAnything and FLiTo, 12 each) + 4 Colab T4 upgrade results (DA3-LARGE-1.1 8v and 12v Poisson, LingBot-Map 16-frame cloud, MapAnything 8-view meshes). Not mirrored (kept on the standalone sites, listed under <code>not_mirrored</code> in <a href="./manifest.json">manifest.json</a>): OpenMVS's old corrupted templeRing outputs, ignatius clay fallback and its own baseline variants; the 12 DA3-SMALL point-cloud GLBs and the 2 DA3-LARGE point-cloud GLBs; the LingBot-Map 12-frame evidence cloud and 16-frame PLY; MapAnything's two 4-view templeRing variants, its 8-view PLY and two baseline variants; FLiTo's 3DGS splat PLYs and raw Colab GLBs (never published).</li>
+        <li><b>No re-measurement.</b> Every number is read by <code>build/build_hub.py</code> from the worker projects' <code>results.json</code> / <code>README.md</code> and <code>_shared/baseline/baseline.json</code> (plus read-only <code>final/stats.json</code> for the baseline source facts, and <code>obj3d_pipeline_colab/processed/summary.json</code> + <code>web/web_manifest.json</code> for v5); the hub copies GLBs, asserts byte sizes and records SHA-256.</li>
+        <li><b>Mirrored selection:</b> 93 GLBs (272.78 MB) = 12 baselines + 72 primary scene results (OpenMVS, DA3, TripoSR, LingBot-Map, MapAnything and FLiTo, 12 each) + 4 Colab T4 upgrade results (DA3-LARGE-1.1 8v and 12v Poisson, LingBot-Map 16-frame cloud, MapAnything 8-view meshes) + 5 pipeline-on-Colab web GLBs (local templeRing twin, Colab control + high-VRAM templeRing, local bust, Colab bust high-VRAM — the 2 shared baseline cards on pipeline-colab.html reuse existing baseline assets). Not mirrored (kept on the standalone sites or the source tree, listed under <code>not_mirrored</code> in <a href="./manifest.json">manifest.json</a>): OpenMVS's old corrupted templeRing outputs, ignatius clay fallback and its own baseline variants; the 12 DA3-SMALL point-cloud GLBs and the 2 DA3-LARGE point-cloud GLBs; the LingBot-Map 12-frame evidence cloud and 16-frame PLY; MapAnything's two 4-view templeRing variants, its 8-view PLY and two baseline variants; FLiTo's 3DGS splat PLYs and raw Colab GLBs (never published); the pipeline probe's 2 shared-baseline duplicates and 3 full unoptimised Colab <code>object.glb</code> files (41.2 / 38.0 / 27.9 MB).</li>
         <li><b>Viewer:</b> Google model-viewer 0.8.2, unmodified bundled copy (955,556 B) from <code>_shared/model-viewer.min.js</code>; each card sets <code>src</code>, <code>camera-controls</code>, <code>touch-action="pan-y"</code>, <code>interaction-prompt="none"</code>, <code>shadow-intensity="0"</code>, <code>exposure</code>, <code>environment-image="neutral"</code> and <code>alt</code>, plus per-asset <code>camera-orbit</code>/<code>field-of-view</code> reused from the source showcase (OpenMVS 30°/70°/120% + 30° FOV; TripoSR orbits incl. 180° for ganesha; FLiTo 0°/75°/105%; MapAnything templeRing 0°/72° auto, including the Colab 8-view card).</li>
-        <li><b>Manifests:</b> the local build manifest (<code>hub/manifest.json</code>) records absolute source paths; the published <a href="./manifest.json">manifest.json</a> replaces local filesystem paths with logical showcase-relative identifiers (e.g. <code>showcase/flito/site/models/templeRing.glb</code>), with identical bytes/SHA-256 and per-scene baseline provenance. It lists the 84 scene-card results under <code>items</code> and the 4 Colab upgrades under <code>colab_upgrades</code>. 87 of the 88 mirrored GLBs are byte-identical to their source files; <code>assets/baseline/fine_plant.glb</code> adds the +28 B rotation node.</li>
+        <li><b>Manifests:</b> the local build manifest (<code>hub/manifest.json</code>) records absolute source paths; the published <a href="./manifest.json">manifest.json</a> replaces local filesystem paths with logical showcase-relative identifiers (e.g. <code>showcase/flito/site/models/templeRing.glb</code>), with identical bytes/SHA-256 and per-scene baseline provenance. It lists the 84 scene-card results under <code>items</code>, the 4 solver Colab upgrades under <code>colab_upgrades</code> and the 5 pipeline-on-Colab web GLBs under <code>pipeline_colab</code> (+ <code>pipeline_colab_reference</code> and a <code>pipeline_colab_probe</code> summary). 92 of the 93 mirrored GLBs are byte-identical to their source files; <code>assets/baseline/fine_plant.glb</code> adds the +28 B rotation node.</li>
       </ul>
     </div>
     <div class="panel">
       <h3>Verification</h3>
       <ul>
         <li>Every asset byte size is asserted against the source file and recorded with its SHA-256; files are copied unmodified except the single fine_plant baseline rotation.</li>
-        <li><code>build/check_viewers.mjs</code> scrolls a page in headless Edge (SwiftShader) and waits for every <code>&lt;model-viewer&gt;</code> to report <code>loaded === true</code> — 84/84 cards across the 12 scene pages (7 per page) plus 5/5 on <code>colab-upgrades.html</code>.</li>
-        <li><code>build/check_overflow.mjs</code> measures page-level horizontal overflow at 390 and 430 px on all 19 HTML pages in headless Edge.</li>
+        <li><code>build/check_viewers.mjs</code> scrolls a page in headless Edge (SwiftShader) and waits for every <code>&lt;model-viewer&gt;</code> to report <code>loaded === true</code> — 84/84 cards across the 12 scene pages (7 per page), 5/5 on <code>colab-upgrades.html</code> and 7/7 on <code>pipeline-colab.html</code> (96/96 cards).</li>
+        <li><code>build/check_overflow.mjs</code> measures page-level horizontal overflow at 390 and 430 px on all 20 HTML pages in headless Edge.</li>
         <li><code>build/verify_live.py</code> compares the live site against the local tree (HTTP status, byte size, SHA-256 for every page and asset); <code>build/link_check.py</code> checks every external link.</li>
         <li>Live site: <a href="https://dimonbel.github.io/thesis-3d-hub/">https://dimonbel.github.io/thesis-3d-hub/</a> · repo <a href="https://github.com/DimonBel/thesis-3d-hub">https://github.com/DimonBel/thesis-3d-hub</a> (GitHub Pages, branch <code>main</code>, path <code>/</code>).</li>
       </ul>
@@ -286,19 +312,20 @@ py -3.12 build\verify_live.py
 py -3.12 build\link_check.py
 
 # publish from site\
-git add -A &amp;&amp; git commit -m "Hub v4: FLiTo (12x7), Colab T4 upgrades, review follow-ups"
+git add -A &amp;&amp; git commit -m "Hub v5: my thesis pipeline on Colab T4 (local vs Colab), v5"
 git push origin main</pre></div>
 </section>
 </div>
 </main>
 <footer>
   <div class="wrap">
-    <div>Thesis 3D comparison hub · v4 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div>Thesis 3D comparison hub · v5 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
     <div class="flinks">
       <a href="./index.html">Overview</a>
       <a href="./findings.html">Findings</a>
       <a href="./sources.html">Sources</a>
       <a href="./colab-upgrades.html">Colab upgrades</a>
+      <a href="./pipeline-colab.html">Pipeline on Colab</a>
       <a href="./manifest.json">manifest.json</a>
       <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
     </div>

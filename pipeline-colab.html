@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My thesis pipeline — local vs Colab T4 — Thesis 3D Hub v5</title>
+<meta name="description" content="Local vs Colab Tesla T4 comparison of my own thesis obj3d pipeline (reconstruct → isolate → export) for templeRing and bust: 7 viewer cards, settings, stage times, memory, faces, full and web GLBs, honest verdict and provenance caveats.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="module" src="./model-viewer.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Thesis 3D Hub home">
+      <span class="brand-mark" aria-hidden="true">3D</span>
+      <span>Thesis 3D Hub <small>photo → isolated 3D object</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary"><a href="./index.html">Overview</a><a href="./findings.html">Findings</a><a href="./sources.html">Sources &amp; reproduce</a><a class="ext" href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub repo</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<div class="pagehead">
+  <div class="crumbs"><a href="./index.html">Overview</a> / My thesis pipeline — local vs Colab T4</div>
+  <p class="eyebrow">Special page · my own thesis pipeline · local vs Colab Tesla T4 · v5</p>
+  <h1>My thesis pipeline on a Colab Tesla T4 — local vs Colab</h1>
+  <p class="lead">The thesis <code>obj3d</code> pipeline itself — COLMAP 4.2.1 (CUDA 12.9) PatchMatch stereo + fusion + Poisson + mesh_texturer → object isolation → GLB export — was re-run on a free Google Colab Tesla T4 (16 GB VRAM, ~12 GB RAM, 2 vCPU) for <b>templeRing</b> (a 4gb_safe control and a custom high-VRAM run) and <b>bust</b> (custom high-VRAM), and compared with the 2026-12-03 local baselines on the GTX 1650 SUPER 4 GB. Each case is shown as face-budget-matched web pairs (a 200k vertex-colour twin for templeRing; local 160,784 faces vs Colab 200,000 textured for bust) beside the shared baseline web copy. Only <code>reconstruct → isolate → export</code> ran on Colab (local masks, COLMAP sparse cameras and viewset were reused; no re-SfM). This page is <b>outside the 12 × 7 solver matrix</b>.</p>
+  <ul class="chips">
+    <li><b>Baseline web copies:</b> shared templeRing 64,979 f · 1.95 MB; shared bust 60,000 f · 2.18 MB</li>
+    <li><b>Viewers:</b> 7 (templeRing 4 · bust 3)</li>
+    <li><b>New GLBs:</b> 5 web-optimised copies (31,368,552 B)</li>
+    <li><b>Verdict:</b> templeRing local slightly cleaner, high-VRAM no gain · bust mixed</li>
+    <li class="bad">No accuracy claims</li>
+  </ul>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Visual comparison only — my pipeline local vs Colab T4, not an accuracy benchmark</h2><p>No ground-truth geometry exists for these scenes, so no Chamfer/F-score/PSNR/SSIM is reported. The Colab runs executed only <b>reconstruct → isolate → export</b> on a free Colab Tesla T4 (16 GB VRAM, ~12 GB RAM, driver 580.82) from the local masks, COLMAP sparse cameras (<code>sparse/0</code>) and viewset (47 views; <code>sparse_source=input</code>, pose check passed; no detection/segmentation/SfM). The Colab code tree is the 2026-12-16 working tree (HEAD <code>6f3bbed</code> + uncommitted changes) — <b>not byte-identical</b> to the 2026-12-03 local baselines (<code>cbe3bbe</code>), so the control is a current-code control, not a replay. All statements are qualitative renders of web-optimised GLBs; each viewer auto-frames its own asset.</p></div></div>
+</div>
+
+<section id="templeRing">
+  <div class="section-head">
+    <p class="eyebrow">Case 1 · templeRing · 47 views · 640×480 source</p>
+    <h2>templeRing — shared baseline, local 200k twin, Colab control, Colab high-VRAM</h2>
+    <p>Left to right: the shared <code>_shared</code> baseline web copy (64,979 faces, for reference), the face-budget-matched local 200k vertex-colour twin of the 2026-12-03 full local run, the Colab T4 <b>control</b> with the same 4gb_safe settings, and the Colab T4 <b>high-VRAM</b> run (GC on, 15 samples, check 60). All four keep the same world frame (no rotation applied; <code>up.applied=false</code> for both local and Colab).</p>
+  </div>
+  <div class="cards"><article class="vcard" id="pipe-shared-templeRing" style="--accent:#ffd166">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline (baseline) <span class="sep">·</span> <span class="vrole">Reference · shared _shared baseline web copy (not the 200k local twin)</span></div>
+      <h3>Thesis pipeline baseline — 64,979-face web copy</h3>
+    </div>
+    <span class="pill ok">Reference — complete 360° web copy</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/baseline/templeRing.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="Thesis pipeline baseline reconstruction of Temple ring, web-optimised copy"></model-viewer></div>
+  <div class="vmeta"><span><b>64,979</b> faces · <b>32,551</b> verts</span><span>·</span><span><b>1,952,752</b> B</span><span>·</span><span>47 of 47 frames</span></div>
+  <div class="vbody">
+    <p class="obs">Complete, evenly coloured temple with the same openings and visible surface detail. Web copy is a 64,979-face vertex-colour bake (source atlas fragments into per-corner patches), so high-frequency texture detail is smoothed.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>64,979 faces · 32,551 verts (web copy)</dd></div><div><dt>GLB size</dt><dd>1.95 MB (1,952,752 B)</dd></div><div><dt>Input</dt><dd>47 of 47 frames</dd></div><div><dt>Runtime</dt><dd>n/a — pre-existing output (export-only manifest 374.4 s)</dd></div><div><dt>Peak memory</dt><dd>export-only stats: peak RSS 8,219.1 MB / VRAM 650 MB (not comparable)</dd></div><div><dt>Hardware</dt><dd>pre-existing pipeline output</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), no texture</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#baseline">Baseline provenance</a><span class="spacer"></span><span class="muted mono">assets/baseline/templeRing.glb</span></div>
+  </div>
+</article><article class="vcard" id="pipe-local-templeRing" style="--accent:#6fd3c7">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline · local (2026-12-03) <span class="sep">·</span> <span class="vrole">Local GTX 1650 SUPER 4 GB · web twin · vertex-colour</span></div>
+      <h3>Local thesis pipeline · templeRing — 200k vertex-colour web twin of the 2026-12-03 run</h3>
+    </div>
+    <span class="pill ok">Local baseline — slightly cleaner / smoother</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/pipeline_colab/local_templeRing.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="Local thesis pipeline templeRing — 200k-face vertex-colour web twin"></model-viewer></div>
+  <div class="vmeta"><span><b>199,998</b> faces · <b>100,192</b> verts</span><span>·</span><span><b>6,008,056</b> B</span><span>·</span><span>47 views @ 640×480 source · local run 2026-12-03 (full pipeline: detect/segment/SfM → reconstruct → isolate → export)</span></div>
+  <div class="vbody">
+    <p class="obs">Face-budget-matched web twin of the local 2026-12-03 thesis pipeline output (object_display.glb 61,913,056 B, 819,427 faces → 199,998 faces, vertex-colour because the COLMAP atlas is fragmented). In the side-by-side renders the local baseline looks slightly cleaner than the Colab T4 runs: smoother beam surfaces, rounder column/slab edges, fewer pits and nicks, and a cleaner silhouette on the right slab; colour, structure and framing match. Qualitative visual observation only — no accuracy claim.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>199,998 faces · 100,192 verts (200k vertex-colour web twin; full local object_display.glb 61,913,056 B / 819,427 faces)</dd></div><div><dt>GLB size</dt><dd>6.01 MB (6,008,056 B)</dd></div><div><dt>Input</dt><dd>47 views @ 640×480 source · local run 2026-12-03 (full pipeline: detect/segment/SfM → reconstruct → isolate → export)</dd></div><div><dt>Runtime</dt><dd>709.3 s stages total — 220.8 s reconstruct + 114.0 s isolate + 374.4 s export (local 2026-12-03)</dd></div><div><dt>Peak memory</dt><dd>worst stage 8,219.1 MB RSS (export) · peak VRAM 658.0 MB (isolate); reconstruct 741.6 MB RSS / 609.0 MB VRAM</dd></div><div><dt>Hardware</dt><dd>Local GTX 1650 SUPER 4 GB · 2026-12-03</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), smooth normals, no texture · 199,998 f</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#src-pipeline">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/pipeline_colab/local_templeRing.glb</span></div>
+  </div>
+</article><article class="vcard" id="pipe-temple-control" style="--accent:#6fd3c7">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline · Colab T4 control <span class="sep">·</span> <span class="vrole">Colab Tesla T4 · 4gb_safe control · vertex-colour web twin</span></div>
+      <h3>Colab T4 · templeRing control — same 4gb_safe settings as the local baseline</h3>
+    </div>
+    <span class="pill info">Colab control — slightly rougher than local</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/pipeline_colab/temple_control.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="Colab T4 control run of the thesis pipeline for templeRing — vertex-colour 200k web twin"></model-viewer></div>
+  <div class="vmeta"><span><b>199,997</b> faces · <b>100,063</b> verts</span><span>·</span><span><b>6,003,320</b> B</span><span>·</span><span>47 views @ 640×480 · local masks + COLMAP sparse cameras + viewset reused (no re-SfM)</span></div>
+  <div class="vbody">
+    <p class="obs">Control run on the T4 with the same 4gb_safe settings as the local baseline (dense max 800, geom_consistency off, 5 samples, check 40, no hole fill; Poisson depth 9 / trim 6.0). Reconstruct → isolate → export only, from the local masks, COLMAP sparse cameras (sparse/0) and viewset (47 views, sparse_source=&#x27;input&#x27;, pose check passed; no re-SfM). Slightly rougher than the local 2026-12-03 baseline in the side-by-side renders — lumpier beam surfaces, small pits/nicks and dark specks, a more jagged silhouette on the right slab and around the broken column capital — with matching shape, colour and framing. The local-vs-Colab difference is real in the web GLBs (same bake for both); likely code-tree difference (Colab tree 2026-12-16 vs local 2026-12-03) and/or T4-vs-Turing numerics, not web optimisation.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>199,997 faces · 100,063 verts (200k vertex-colour web twin; full Colab object.glb 41,214,316 B / 823,089 faces)</dd></div><div><dt>GLB size</dt><dd>6.00 MB (6,003,320 B)</dd></div><div><dt>Input</dt><dd>47 views @ 640×480 · local masks + COLMAP sparse cameras + viewset reused (no re-SfM)</dd></div><div><dt>Runtime</dt><dd>432.4 s stages total — 289.7 s reconstruct (PatchMatch 140.6 s) + 100.6 s isolate + 42.1 s export (Colab T4)</dd></div><div><dt>Peak memory</dt><dd>worst stage 2,117.4 MB RSS (isolate) · peak VRAM 249.0 MB (reconstruct, backend 253 MB); reconstruct 1,131.2 MB RSS · export 1,377.9 MB RSS</dd></div><div><dt>Hardware</dt><dd>Colab Tesla T4 16 GB · COLMAP 4.2.1 CUDA 12.9</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), smooth normals, no texture · 199,997 f</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#src-pipeline">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/pipeline_colab/temple_control.glb</span></div>
+  </div>
+</article><article class="vcard" id="pipe-temple-highvram" style="--accent:#6fd3c7">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline · Colab T4 high-VRAM <span class="sep">·</span> <span class="vrole">Colab Tesla T4 · custom high-VRAM · vertex-colour web twin</span></div>
+      <h3>Colab T4 · templeRing high-VRAM — GC on, 15 samples, check 60</h3>
+    </div>
+    <span class="pill info">Colab high-VRAM — no visible gain vs control</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/pipeline_colab/temple_highvram.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="Colab T4 high-VRAM run of the thesis pipeline for templeRing — vertex-colour 200k web twin, no visible gain"></model-viewer></div>
+  <div class="vmeta"><span><b>199,995</b> faces · <b>100,091</b> verts</span><span>·</span><span><b>6,004,304</b> B</span><span>·</span><span>47 views @ 640×480 · local masks + COLMAP sparse cameras + viewset reused (no re-SfM)</span></div>
+  <div class="vbody">
+    <p class="obs">Custom high-VRAM settings on the T4: geom_consistency on, 15 samples, check 60; dense 1600 and texture 2048 are inert at the 640×480 source. Visually indistinguishable from the control in the side-by-side renders — the same slight roughness vs the local baseline, with no extra detail; fused points and final faces are actually lower (142,636 vs 152,511; 791,064 vs 823,089). Not worse in any obvious way, not better either: no quality gain from the high-VRAM knobs, and the stage total is 2.3× the control&#x27;s (986.8 vs 432.4 s).</p>
+    <dl class="facts"><div><dt>Output</dt><dd>199,995 faces · 100,091 verts (200k vertex-colour web twin; full Colab object.glb 37,979,916 B / 791,064 faces)</dd></div><div><dt>GLB size</dt><dd>6.00 MB (6,004,304 B)</dd></div><div><dt>Input</dt><dd>47 views @ 640×480 · local masks + COLMAP sparse cameras + viewset reused (no re-SfM)</dd></div><div><dt>Runtime</dt><dd>986.8 s stages total — 802.4 s reconstruct (PatchMatch 648.4 s) + 144.8 s isolate + 39.6 s export (Colab T4)</dd></div><div><dt>Peak memory</dt><dd>worst stage 2,573.5 MB RSS (isolate) · peak VRAM 271.0 MB (reconstruct, backend 275 MB); reconstruct 1,273.1 MB RSS · export 1,302.4 MB RSS</dd></div><div><dt>Hardware</dt><dd>Colab Tesla T4 16 GB · COLMAP 4.2.1 CUDA 12.9</dd></div><div><dt>Encoding</dt><dd>vertex colour (COLOR_0), smooth normals, no texture · 199,995 f</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#src-pipeline">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/pipeline_colab/temple_highvram.glb</span></div>
+  </div>
+</article></div>
+</section>
+
+<section id="bust">
+  <div class="section-head">
+    <p class="eyebrow">Case 2 · bust · 47 of 52 views · 1504×2256 source</p>
+    <h2>bust — shared baseline, local run, Colab high-VRAM</h2>
+    <p>The shared <code>_shared</code> baseline web copy (60,000 faces, reference), the local 2026-12-03 web copy (all 160,784 faces kept, textured WebP 2048×708) and the Colab T4 high-VRAM run (dense 1600 = real 4× pixels, texture 3200, GC on, 15 samples, hole fill; web twin simplified 499,652 → 200,000 faces, textured WebP 2048×797). There is no Colab bust control. Both run results are upright (Y axis, <code>up.applied=true</code>, same <code>world_up</code>) — no rotation applied.</p>
+  </div>
+  <div class="cards"><article class="vcard" id="pipe-shared-bust" style="--accent:#ffd166">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline (baseline) <span class="sep">·</span> <span class="vrole">Reference · shared _shared baseline web copy (not the 200k local twin)</span></div>
+      <h3>Thesis pipeline baseline — 60,000-face web copy</h3>
+    </div>
+    <span class="pill ok">Reference — complete 360° web copy</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/baseline/bust.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" camera-orbit="0deg 75deg 105%" alt="Thesis pipeline baseline reconstruction of Bust, web-optimised copy"></model-viewer></div>
+  <div class="vmeta"><span><b>60,000</b> faces · <b>54,537</b> verts</span><span>·</span><span><b>2,182,604</b> B</span><span>·</span><span>47 of 52 frames</span></div>
+  <div class="vbody">
+    <p class="obs">Complete textured bust with dark hair and sharper facial features. Source 1504×2256 photos; web copy 60,000 faces, WebP baseColor 1024×354.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>60,000 faces · 54,537 verts (web copy)</dd></div><div><dt>GLB size</dt><dd>2.18 MB (2,182,604 B)</dd></div><div><dt>Input</dt><dd>47 of 52 frames</dd></div><div><dt>Runtime</dt><dd>n/a — pre-existing output (export-only manifest 459.1 s)</dd></div><div><dt>Peak memory</dt><dd>export-only stats: peak RSS 4,841.8 MB / VRAM 620 MB (not comparable)</dd></div><div><dt>Hardware</dt><dd>pre-existing pipeline output</dd></div><div><dt>Encoding</dt><dd>texture (1024, 354)</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#baseline">Baseline provenance</a><span class="spacer"></span><span class="muted mono">assets/baseline/bust.glb</span></div>
+  </div>
+</article><article class="vcard" id="pipe-local-bust" style="--accent:#6fd3c7">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline · local (2026-12-03) <span class="sep">·</span> <span class="vrole">Local GTX 1650 SUPER 4 GB · web copy · textured WebP</span></div>
+      <h3>Local thesis pipeline · bust — web copy of the 2026-12-03 run</h3>
+    </div>
+    <span class="pill info">Local baseline — full hair crown; garbled texture</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/pipeline_colab/local_bust.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="Local thesis pipeline bust — textured web copy with 160,784 faces"></model-viewer></div>
+  <div class="vmeta"><span><b>160,784</b> faces · <b>107,285</b> verts</span><span>·</span><span><b>5,560,104</b> B</span><span>·</span><span>47 of 52 source photos (1 blurry, 4 unregistered) @ 1504×2256 · local run 2026-12-03</span></div>
+  <div class="vbody">
+    <p class="obs">Web copy of the local 2026-12-03 bust baseline: all 160,784 faces kept, textured WebP baseColor 2048×708 from the 4096×1417 PNG atlas. In the side-by-side renders the local bust has a full hair crown, but its face, neck and chest are covered with bright white/silver garbled-texture patches and the left shoulder carries a bulky rounded noisy junk lump; backs and bottom edges are rough.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>160,784 faces · 107,285 verts (textured WebP 2048×708; full local object_display.glb 14,771,624 B / 160,784 faces)</dd></div><div><dt>GLB size</dt><dd>5.56 MB (5,560,104 B)</dd></div><div><dt>Input</dt><dd>47 of 52 source photos (1 blurry, 4 unregistered) @ 1504×2256 · local run 2026-12-03</dd></div><div><dt>Runtime</dt><dd>704.7 s stages total — 214.4 s reconstruct + 31.2 s isolate + 459.1 s export (local 2026-12-03)</dd></div><div><dt>Peak memory</dt><dd>worst stage 4,841.8 MB RSS (export) · peak VRAM 878.0 MB (reconstruct); isolate 758.9 MB RSS / 620 MB VRAM</dd></div><div><dt>Hardware</dt><dd>Local GTX 1650 SUPER 4 GB · 2026-12-03</dd></div><div><dt>Encoding</dt><dd>textured WebP 2048×708 · 160,784 f (all faces kept)</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#src-pipeline">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/pipeline_colab/local_bust.glb</span></div>
+  </div>
+</article><article class="vcard" id="pipe-bust-highvram" style="--accent:#6fd3c7">
+  <header class="vhead">
+    <div>
+      <div class="vwho"><span class="dot" aria-hidden="true"></span>Thesis pipeline · Colab T4 high-VRAM <span class="sep">·</span> <span class="vrole">Colab Tesla T4 · custom high-VRAM · textured WebP</span></div>
+      <h3>Colab T4 · bust high-VRAM — dense 1600, texture 3200, GC on, 15 samples</h3>
+    </div>
+    <span class="pill warn">Colab high-VRAM — mixed: cleaner face, missing hair crown</span>
+  </header>
+  <div class="vstage"><model-viewer src="assets/pipeline_colab/bust_highvram.glb" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0" exposure="1" environment-image="neutral" alt="Colab T4 high-VRAM run of the thesis pipeline for bust — cleaner face texture but a missing chunk of the hair/skull"></model-viewer></div>
+  <div class="vmeta"><span><b>200,000</b> faces · <b>159,933</b> verts</span><span>·</span><span><b>7,792,768</b> B</span><span>·</span><span>47 of 52 source photos @ 1504×2256 (dense 1600 → 1066×1600 undistorted) · local masks + COLMAP sparse reused (no re-SfM)</span></div>
+  <div class="vbody">
+    <p class="obs">Mixed result — not a clear win. Better: face/cheek, neck and polo-shirt texture are clearly cleaner and more continuous, with far fewer bright white/silver garbled-texture patches than the local baseline; eyes, moustache, skin tone and shirt logo read cleanly. Worse: a clearly visible chunk of the top/back-left hair/skull is missing — a concave notch with a jagged rim (~20% shorter bbox, y-extent 1.686 vs 2.107 units) — present in the unoptimised 27.9 MB Colab object.glb too, so a pipeline result, not web optimisation. Same in both: a large noisy grey/black junk mass over the subject&#x27;s left shoulder; backs, shoulders and bottom edges are rough. The 1600 px dense step + 3200 px texture + GC/samples help where geometry exists, but the completeness regression means high-VRAM is not an unambiguous improvement. Cost: 2.9× the local stage total; reconstruct 8.9× slower.</p>
+    <dl class="facts"><div><dt>Output</dt><dd>200,000 faces · 159,933 verts (simplified web twin; full Colab object.glb 27,875,332 B / 499,652 faces)</dd></div><div><dt>GLB size</dt><dd>7.79 MB (7,792,768 B)</dd></div><div><dt>Input</dt><dd>47 of 52 source photos @ 1504×2256 (dense 1600 → 1066×1600 undistorted) · local masks + COLMAP sparse reused (no re-SfM)</dd></div><div><dt>Runtime</dt><dd>2,027.6 s stages total — 1,901.8 s reconstruct (PatchMatch 1,716.0 s) + 95.1 s isolate + 30.7 s export (Colab T4)</dd></div><div><dt>Peak memory</dt><dd>worst stage 2,708.6 MB RSS (reconstruct) · peak VRAM 967.0 MB (reconstruct); isolate 2,161.7 MB RSS · export 1,007.3 MB RSS</dd></div><div><dt>Hardware</dt><dd>Colab Tesla T4 16 GB · COLMAP 4.2.1 CUDA 12.9</dd></div><div><dt>Encoding</dt><dd>textured WebP 2048×797 · 200,000 f (from 499,652)</dd></div></dl>
+    <div class="vlinks"><a href="./sources.html#src-pipeline">Run &amp; source record</a><span class="spacer"></span><span class="muted mono">assets/pipeline_colab/bust_highvram.glb</span></div>
+  </div>
+</article></div>
+</section>
+
+<section id="table">
+  <div class="section-head">
+    <p class="eyebrow">Numbers</p>
+    <h2>Settings, stage times, memory, geometry — per case</h2>
+    <p>Copied from <code>obj3d_pipeline_colab/processed/summary.json</code> and <code>web/web_manifest.json</code>. Runtime = reconstruct + isolate + export on the machine named; peak RSS/VRAM are the stage maxima (per-stage values in the cards). The local baselines are the 2026-12-03 original runs on the GTX 1650 SUPER 4 GB / i3-10100 / 16 GB RAM; the Colab runs are 2026-12-20 on a free Tesla T4 (16 GB VRAM, ~12 GB RAM, 2 vCPU). Full GLB bytes are the pre-optimisation pipeline exports; Web GLB is the hub copy.</p>
+  </div>
+  <h3 class="small" style="margin:18px 0 8px">templeRing — 47 views, 640×480 source (local 4gb_safe vs Colab control vs Colab high-VRAM)</h3>
+  <div class="table-wrap"><table class="fixed compare"><colgroup><col style="width:22%"><col style="width:26%"><col style="width:26%"><col style="width:26%"></colgroup><thead><tr><th>Metric</th><th>Local baseline (2026-12-03, 4gb_safe)</th><th>Colab T4 control (4gb_safe)</th><th>Colab T4 high-VRAM (custom)</th></tr></thead><tbody><tr><td><b>Hardware / date</b></td><td>Local i3-10100 · 16 GB RAM · GTX 1650 SUPER 4 GB · 2026-12-03</td><td>Colab Tesla T4 16 GB VRAM · 12 GB RAM · 2 vCPU · 2026-12-20</td><td>Colab Tesla T4 16 GB VRAM · 12 GB RAM · 2 vCPU · 2026-12-20</td></tr><tr><td><b>Code tree</b></td><td>local cbe3bbe (2026-12-03)</td><td>colab obj3d tree 2026-12-16 (HEAD 6f3bbed + uncommitted changes)</td><td>colab obj3d tree 2026-12-16 (HEAD 6f3bbed + uncommitted changes)</td></tr><tr><td><b>Profile / preset</b></td><td>middlebury_ring · 4gb_safe</td><td>middlebury_ring · 4gb_safe (control)</td><td>middlebury_ring · custom</td></tr><tr><td><b>dense.max_image_size</b></td><td>800</td><td>800</td><td>1600 (inert — source is 640×480)</td></tr><tr><td><b>geom_consistency / samples / check</b></td><td>off · 5 · 40</td><td>off · 5 · 40</td><td>on · 15 · 60</td></tr><tr><td><b>texture.max_image_size / atlas px</b></td><td>null (reuse dense workspace) · 4096×1539, 6,303,744 px</td><td>null · 4096×1559, 6,385,664 px</td><td>2048 (inert) · 4096×1406, 5,758,976 px</td></tr><tr><td><b>isolate hole_fill / min_faces</b></td><td>off · 1000</td><td>off · 1000</td><td>off · 1000</td></tr><tr><td><b>Poisson</b></td><td>depth 9 · trim 6.0</td><td>depth 9 · trim 6.0</td><td>depth 9 · trim 6.0</td></tr><tr><td><b>Reconstruct s (PatchMatch s)</b></td><td>220.8 s (≈138 s)</td><td>289.7 s (140.6 s)</td><td>802.4 s (648.4 s)</td></tr><tr><td><b>Reconstruct peak RSS / VRAM</b></td><td>741.6 MB / 609.0 MB</td><td>1,131.2 MB / 249.0 MB</td><td>1,273.1 MB / 271.0 MB</td></tr><tr><td><b>Fused points</b></td><td>151,872</td><td>152,511</td><td>142,636</td></tr><tr><td><b>Faces reconstruct → isolate</b></td><td>828,577 → 819,427</td><td>831,765 → 823,089</td><td>802,406 → 791,064</td></tr><tr><td><b>Components isolate</b></td><td>516 → 1</td><td>469 → 1</td><td>540 → 1</td></tr><tr><td><b>Boundary edges</b></td><td>899 (final)</td><td>975</td><td>1,014</td></tr><tr><td><b>Hole fill</b></td><td>off (0)</td><td>off (0)</td><td>off (0)</td></tr><tr><td><b>Isolate s / peak RSS</b></td><td>114.0 s / 1,506.5 MB</td><td>100.6 s / 2,117.4 MB</td><td>144.8 s / 2,573.5 MB</td></tr><tr><td><b>Export s / peak RSS</b></td><td>374.4 s / 8,219.1 MB</td><td>42.1 s / 1,377.9 MB</td><td>39.6 s / 1,302.4 MB</td></tr><tr><td><b>Total stages s</b></td><td>709.3</td><td>432.4</td><td>986.8</td></tr><tr><td><b>Worst peak RSS / VRAM</b></td><td>8,219.1 MB / 658.0 MB</td><td>2,117.4 MB / 249.0 MB</td><td>2,573.5 MB / 271.0 MB</td></tr><tr><td><b>Full GLB bytes (faces)</b></td><td>61,913,056 B (819,427 f) — object_display.glb; final object.glb 62,617,720 B</td><td>41,214,316 B (823,089 f)</td><td>37,979,916 B (791,064 f)</td></tr><tr><td><b>up.applied / up axis</b></td><td>false / null (world frame)</td><td>false / null (world frame)</td><td>false / null (world frame)</td></tr><tr><td><b>Web GLB (hub copy)</b></td><td>local_templeRing.glb · 6,008,056 B · 199,998 f · vertex colour</td><td>temple_control.glb · 6,003,320 B · 199,997 f · vertex colour</td><td>temple_highvram.glb · 6,004,304 B · 199,995 f · vertex colour</td></tr></tbody></table></div>
+  <h3 class="small" style="margin:26px 0 8px">bust — 47 of 52 views, 1504×2256 source (local 4gb_safe vs Colab high-VRAM)</h3>
+  <div class="table-wrap"><table class="fixed compare"><colgroup><col style="width:25%"><col style="width:37.5%"><col style="width:37.5%"></colgroup><thead><tr><th>Metric</th><th>Local baseline (2026-12-03, 4gb_safe)</th><th>Colab T4 high-VRAM (custom)</th></tr></thead><tbody><tr><td><b>Hardware / date</b></td><td>Local i3-10100 · 16 GB RAM · GTX 1650 SUPER 4 GB · 2026-12-03</td><td>Colab Tesla T4 16 GB VRAM · ~12 GB RAM · 2 vCPU · 2026-12-20</td></tr><tr><td><b>Code tree</b></td><td>local cbe3bbe (2026-12-03)</td><td>colab obj3d tree 2026-12-16 (HEAD 6f3bbed + uncommitted changes)</td></tr><tr><td><b>Profile / preset</b></td><td>scene_bust · 4gb_safe</td><td>scene_bust · custom</td></tr><tr><td><b>dense.max_image_size</b></td><td>800</td><td>1600 (real 4× pixels; undistorted 1066×1600 from 1504×2256)</td></tr><tr><td><b>geom_consistency / samples / check</b></td><td>off · 5 · 40</td><td>on · 15 · 60</td></tr><tr><td><b>texture cap / atlas px</b></td><td>null (reuse dense workspace) · 4096×1417, 5,804,032 px</td><td>3200 / max_texture_pixels 128,000,000 · 8192×3188, 26,116,096 px</td></tr><tr><td><b>isolate hole_fill / min_faces</b></td><td>on · 1000</td><td>on · 1000</td></tr><tr><td><b>Poisson</b></td><td>depth 9 · trim 6.0</td><td>depth 9 · trim 6.0</td></tr><tr><td><b>Reconstruct s (PatchMatch s)</b></td><td>214.4 s (≈166 s)</td><td>1,901.8 s (1,716.0 s)</td></tr><tr><td><b>Reconstruct peak RSS / VRAM</b></td><td>609.4 MB / 878.0 MB</td><td>2,708.6 MB / 967.0 MB</td></tr><tr><td><b>Fused points</b></td><td>244,582</td><td>737,029</td></tr><tr><td><b>Faces reconstruct → isolate</b></td><td>161,372 → 160,784</td><td>524,861 → 499,652</td></tr><tr><td><b>Components isolate</b></td><td>288 → 2</td><td>635 → 1</td></tr><tr><td><b>Boundary edges before → after</b></td><td>564 → 0</td><td>2,002 → 0</td></tr><tr><td><b>Hole fill</b></td><td>on (8 loops, 564 faces)</td><td>on (4 loops, 2,002 faces)</td></tr><tr><td><b>Watertight after isolate</b></td><td>true</td><td>true (inferred fills)</td></tr><tr><td><b>Isolate s / peak RSS</b></td><td>31.2 s / 758.9 MB</td><td>95.1 s / 2,161.7 MB</td></tr><tr><td><b>Export s / peak RSS</b></td><td>459.1 s / 4,841.8 MB</td><td>30.7 s / 1,007.3 MB</td></tr><tr><td><b>Total stages s</b></td><td>704.7</td><td>2,027.6</td></tr><tr><td><b>Worst peak RSS / VRAM</b></td><td>4,841.8 MB / 878.0 MB</td><td>2,708.6 MB / 967.0 MB</td></tr><tr><td><b>Full GLB bytes (faces)</b></td><td>14,771,624 B (160,784 f) — object_display.glb; final object.glb 14,631,912 B</td><td>27,875,332 B (499,652 f)</td></tr><tr><td><b>up.applied / up axis</b></td><td>true / Y (world_up conf 0.7071)</td><td>true / Y (same world_up)</td></tr><tr><td><b>Web GLB (hub copy)</b></td><td>local_bust.glb · 5,560,104 B · 160,784 f · textured WebP 2048×708</td><td>bust_highvram.glb · 7,792,768 B · 200,000 f · textured WebP 2048×797</td></tr></tbody></table></div>
+  <p class="small muted" style="margin-top:10px">Local export-stage RSS was 8,219.1 MB (templeRing) / 4,841.8 MB (bust) on 2026-12-03, while the Colab T4 export stage peaked at 1,377.9 MB / 1,007.3 MB. Local patchmatch times for the 2026-12-03 runs are the README-reported approximations (≈138 s templeRing, ≈166 s bust); all Colab stage times are exact JSON values.</p>
+</section>
+
+<section id="verdict">
+  <div class="section-head">
+    <p class="eyebrow">Honest verdict</p>
+    <h2>What the local vs Colab comparison shows</h2>
+    <p>Qualitative visual reads of the web-optimised GLBs above; no accuracy metric exists or is claimed.</p>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <h3>templeRing — local slightly cleaner; no gain from high-VRAM</h3>
+      <ul>
+        <li><b>All three carry the same structure, framing and sandy colour</b>; orientation matches (world frame kept).</li>
+        <li><b>Local baseline looks slightly cleaner:</b> smoother beam surfaces, rounder column/slab edges, fewer pits and nicks, cleaner silhouette on the right slab.</li>
+        <li><b>Colab control is slightly rougher:</b> lumpier beam surfaces, small pits/nicks and dark specks, a more jagged silhouette on the right slab and around the small broken column capital. The difference is real in the web GLBs (same bake pipeline for both) — likely code-tree difference (2026-12-16 tree vs 2026-12-03) and/or T4-vs-Turing numerics, not web optimisation.</li>
+        <li><b>Colab high-VRAM vs control: no visible quality difference</b> in any of the comparison views. Dense 1600 and texture 2048 are inert at the 640×480 source, so only GC on / 15 samples / check 60 changed — with fewer fused points and fewer final faces (142,636 vs 152,511; 791,064 vs 823,089). Not worse in any obvious way, not better either; stage total 986.8 s vs 432.4 s (2.3×).</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>bust — mixed result, not a clear win</h3>
+      <ul>
+        <li><b>Better (Colab high-VRAM):</b> face/cheek, neck and polo-shirt texture are clearly cleaner and more continuous, with far fewer bright white/silver garbled-texture patches than the local baseline; eyes, moustache, skin tone and shirt logo read cleanly.</li>
+        <li><b>Worse (completeness):</b> a clearly visible chunk of the top/back-left hair/skull is missing — a concave notch with a jagged rim (bbox y-extent 1.686 vs 2.107 units, ~20% shorter). It is present in the unoptimised 27.9 MB Colab <code>object.glb</code> too, so it is a pipeline result, not a web-optimisation artefact.</li>
+        <li><b>Same in both:</b> a large noisy grey/black junk mass over the subject's left shoulder (local: bulky rounded noisy lump; Colab: flatter black/orange garbled slab); backs, shoulders and bottom edges are rough. The 1600 px dense step + 3200 px texture + GC/samples help where geometry exists, but the completeness regression means high-VRAM is not an unambiguous improvement.</li>
+        <li><b>Cost is time:</b> 2,027.6 s vs 704.7 s local stage total (2.9×); reconstruct 1,901.8 s vs 214.4 s (8.9× slower). The T4 was not VRAM-bound (peak 0.25–0.97 GB of 16 GB; worst host RSS 2.1–2.7 GB of ~12 GB).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="caveats">
+  <div class="section-head">
+    <p class="eyebrow">Provenance &amp; caveats</p>
+    <h2>Read every card with these in mind</h2>
+  </div>
+  <div class="cols">
+    <div class="panel warn">
+      <h3>What ran — and what did not</h3>
+      <ul>
+        <li><b>Only three stages ran on Colab:</b> <code>reconstruct → isolate → export</code>. The local masks, COLMAP sparse cameras (<code>sparse/0</code>) and viewset (47 views) were reused (<code>sparse_source="input"</code>, pose check passed, 47 views); no detection, segmentation or SfM ran on the T4.</li>
+        <li><b>Export stops at the pipeline's <code>final/object.glb</code>.</b> <code>object_display.glb</code> / <code>object_upright.glb</code> / postprocess scripts are local <code>obj3d-agents</code> post-scripts and were not run on Colab (local exports are triangle soup without normals; Colab exports are indexed with normals; the web optimiser re-welds and recomputes smooth normals identically).</li>
+        <li><b>Code tree is not identical:</b> Colab ran the <code>3d-model-transformation</code> working tree as of 2026-12-16 (HEAD <code>6f3bbed</code> + uncommitted changes: CUDA-OOM retry for PatchMatch, validated depth-map cache, sparse-model version in the resume signature, explicit pose check, TSDF, preview endpoints, export verification-file naming / double-sided GLB, isolate photo-bake option). The local baselines were produced 2026-12-03 (<code>code_commit: cbe3bbe</code>). <code>temple_control</code> is therefore a current-code control on a T4, not a byte-identical replay of the Dec-3 binary.</li>
+        <li><b>No bust control on Colab:</b> the bust comparison is local 2026-12-03 (4gb_safe, 800 px dense) against Colab custom high-VRAM (1600 px dense, 3200 px texture), so it mixes settings and code-tree/date differences.</li>
+        <li><b>No accuracy claims:</b> all statements are qualitative visual reads of web-optimised GLBs; no Chamfer distance, F-score, PSNR, SSIM or pose error was computed. This page is not part of the 12 × 7 solver matrix.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Web copies &amp; environment</h3>
+      <ul>
+        <li><b>templeRing web GLBs</b> (local, control, high-VRAM) are 200k-face vertex-colour bakes: UV-preserving simplification stalled at 245,053 faces / 16.35 MB on the fragmented COLMAP atlas (atlas utilisation 4.4 %), so the atlas (resampled to 2048 px wide) was sampled per corner vertex, averaged, simplified to 200k faces with meshoptimizer quadric and given smooth normals — smoothing high-frequency texture detail while keeping shape and overall colour. <code>local_templeRing</code> 199,998 f / 6,008,056 B, <code>temple_control</code> 199,997 f / 6,003,320 B, <code>temple_highvram</code> 199,995 f / 6,004,304 B.</li>
+        <li><b>bust web GLBs</b> keep UV + texture: <code>local_bust</code> all 160,784 faces, WebP 2048×708, 5,560,104 B; <code>bust_highvram</code> simplified 499,652 → 200,000 faces, WebP 2048×797, 7,792,768 B. Both are ≤ 8 MB and reload-verified (trimesh 5.2.2) plus rendered in model-viewer 0.8.2.</li>
+        <li><b>Orientation:</b> no rotation was applied to any GLB. templeRing keeps the world frame (<code>up.applied=false</code>, same <code>world_up</code> as local); bust is up-applied (<code>up.applied=true</code>, <code>output_up_axis=Y</code>, same <code>world_up</code> confidence 0.7071) — both upright in the same frame as their local baselines. The web optimiser adds no rotation/translation nodes.</li>
+        <li><b>Colab environment:</b> Google Colab Tesla T4 16 GB VRAM, ~12 GB RAM, 2 vCPU, driver 580.82; COLMAP 4.2.1, CUDA 12.9 build from conda-forge (<code>colmap=4.2.1=cuda_129*</code>, micromamba env); Python 3.12.3 (uv venv; numpy 2.5.5, trimesh 5.2.5, cv2 5.1.0, pycolmap 4.2.1); <code>obj3d</code> snapshot <code>obj3d_colab_bundle.zip</code> (36,962,739 B). Web tooling: node 24.22.1, @gltf-transform 4.5.1, meshoptimizer 1.3.0, sharp 0.35.6, trimesh 5.2.2.</li>
+        <li><b>Files &amp; records:</b> <a href="./sources.html#src-pipeline">source &amp; provenance record →</a> · <a href="./manifest.json">manifest.json</a> (<code>pipeline_colab</code>) · <a href="./colab-upgrades.html">solver Colab T4 upgrades (different page) →</a> · <a href="./index.html">overview →</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Page navigation">
+  <a class="prev" href="./index.html"><small>← Back to overview</small>Thesis 3D Hub v5</a>
+  <a class="next" href="./colab-upgrades.html"><small>Other Colab runs →</small>Solver Colab T4 upgrades (templeRing)</a>
+</nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Thesis 3D comparison hub · v5 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div class="flinks">
+      <a href="./index.html">Overview</a>
+      <a href="./findings.html">Findings</a>
+      <a href="./sources.html">Sources</a>
+      <a href="./colab-upgrades.html">Colab upgrades</a>
+      <a href="./pipeline-colab.html">Pipeline on Colab</a>
+      <a href="./manifest.json">manifest.json</a>
+      <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thesis 3D Comparison Hub v4 — 12 scenes × 7 series, FLiTo added, Colab T4 upgrades</title>
-<meta name="description" content="Central comparison hub v4: every one of 12 scenes shows the thesis photogrammetry baseline next to OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything and Apple FLiTo (84 cards, filled 12×7 matrix), plus a Colab T4 upgrades page.">
+<title>Thesis 3D Comparison Hub v5 — 12 scenes × 7 series, plus my pipeline local vs Colab T4</title>
+<meta name="description" content="Central comparison hub v5: every one of 12 scenes shows the thesis photogrammetry baseline next to OpenMVS, DA3-SMALL, TripoSR, LingBot-Map, MapAnything and Apple FLiTo (84 cards, filled 12×7 matrix), plus solver Colab T4 upgrades and my own thesis pipeline tested on a Colab T4 (local vs Colab).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b27'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11z' fill='none' stroke='%23e4b66f' stroke-width='2'/%3E%3Cpath d='M5 11l11 6 11-6M16 17v10' fill='none' stroke='%236fd3c7' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/site.css">
 <script type="module" src="./model-viewer.min.js"></script>
@@ -25,18 +25,19 @@
 <div class="hero">
   <div class="hero-grid">
     <div>
-      <p class="eyebrow">Thesis showcase · central comparison hub · v4</p>
+      <p class="eyebrow">Thesis showcase · central comparison hub · v5</p>
       <h1>Twelve 3D objects × seven series — five local solvers plus Apple FLiTo, side by side with the baseline and the numbers</h1>
-      <p class="lead">The existing thesis multi-view photogrammetry pipeline (COLMAP 4.2.1 + dense stereo + Poisson + isolation + texture) placed next to six alternatives that were run on the same read-only thesis data: OpenMVS, Depth Anything 3, TripoSR, LingBot-Map and MapAnything locally, and <b>Apple FLiTo</b> (1-step, Colab Tesla T4) as the new seventh series. Every one of the 12 scene pages now orbits the baseline beside <b>all six</b> solutions, with inputs, faces/points, size, runtime, memory and status on every card and in a per-scene comparison table. A separate page shows the new Colab T4 upgrade runs on templeRing (DA3-LARGE-1.1, LingBot-Map 16 frames, MapAnything 8 views).</p>
+      <p class="lead">The existing thesis multi-view photogrammetry pipeline (COLMAP 4.2.1 + dense stereo + Poisson + isolation + texture) placed next to six alternatives that were run on the same read-only thesis data: OpenMVS, Depth Anything 3, TripoSR, LingBot-Map and MapAnything locally, and <b>Apple FLiTo</b> (1-step, Colab Tesla T4) as the new seventh series. Every one of the 12 scene pages orbits the baseline beside <b>all six</b> solutions, with inputs, faces/points, size, runtime, memory and status on every card and in a per-scene comparison table. A separate page shows the solver Colab T4 upgrade runs on templeRing (DA3-LARGE-1.1, LingBot-Map 16 frames, MapAnything 8 views). <b>New in v5:</b> my own thesis pipeline was also run on a free Colab Tesla T4 (reconstruct → isolate → export) and compared with the local baseline for templeRing and bust on a dedicated page, outside the 12 × 7 grid.</p>
       <div class="hero-actions">
         <a class="btn primary" href="#matrix">Jump to the filled 12 × 7 matrix ↓</a>
         <a class="btn" href="./templeRing.html">templeRing →</a>
         <a class="btn" href="./colab-upgrades.html">Colab T4 upgrades →</a>
+        <a class="btn" href="./pipeline-colab.html">My pipeline on Colab (v5) →</a>
         <a class="btn" href="./findings.html">Findings &amp; limitations</a>
         <a class="btn" href="./sources.html">Reproduce / sources</a>
       </div>
       <ul class="chips">
-        <li><b>Hardware</b> local i3-10100 · 16 GB RAM · GTX 1650 SUPER 4 GB; FLiTo + Colab upgrades on Colab Tesla T4 16 GB</li>
+        <li><b>Hardware</b> local i3-10100 · 16 GB RAM · GTX 1650 SUPER 4 GB; FLiTo, solver Colab upgrades and my own pipeline on Colab Tesla T4 16 GB</li>
         <li><b>Runs</b> December 2026 · all local or own Colab session</li>
         <li class="bad">No ground-truth accuracy claims</li>
       </ul>
@@ -44,11 +45,11 @@
     <div class="hero-stats" aria-label="Hub at a glance">
       <div class="stat"><b>12</b><span>scene pages × 7 objects</span></div>
       <div class="stat"><b>6</b><span>alternative solutions (5 local + FLiTo)</span></div>
-      <div class="stat"><b>88</b><span>mirrored 3D results (84 scene cards + 4 Colab upgrades)</span></div>
-      <div class="stat"><b>241 MB</b><span>of GLBs (84 scene + 4 Colab)</span></div>
+      <div class="stat"><b>93</b><span>mirrored GLBs (84 scene cards + 4 solver Colab upgrades + 5 pipeline-on-Colab)</span></div>
+      <div class="stat"><b>273 MB</b><span>of GLBs (84 scene + 4 Colab upgrades + 5 pipeline)</span></div>
     </div>
   </div>
-  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Read this first — honest framing</h2><p>No ground-truth 3D geometry exists for these scenes, so <b>no accuracy claim</b> is made: Chamfer distance, F-score, PSNR and SSIM were not computed. Everything on this hub is a visual or structural/proxy observation. All local runs ran on one machine (Intel Core i3-10100, 16 GB RAM, NVIDIA GTX 1650 SUPER 4 GB; the GPU was used only where stated); Apple FLiTo and the Colab T4 upgrade runs used a free Google Colab Tesla T4 (16 GB VRAM, 12 GB RAM), December 2026. Input budgets differ sharply across methods (1 frame to full multi-view reconstructions), so comparisons are qualitative.</p></div></div>
+  <div class="banner " role="note"><div class="bicon" aria-hidden="true">!</div><div><h2>Read this first — honest framing</h2><p>No ground-truth 3D geometry exists for these scenes, so <b>no accuracy claim</b> is made: Chamfer distance, F-score, PSNR and SSIM were not computed. Everything on this hub is a visual or structural/proxy observation. All local runs ran on one machine (Intel Core i3-10100, 16 GB RAM, NVIDIA GTX 1650 SUPER 4 GB; the GPU was used only where stated); Apple FLiTo, the solver Colab T4 upgrade runs and my own thesis pipeline on Colab (reconstruct → isolate → export) used a free Google Colab Tesla T4 (16 GB VRAM, 12 GB RAM), December 2026. Input budgets differ sharply across methods (1 frame to full multi-view reconstructions), so comparisons are qualitative.</p></div></div>
 </div>
 
 <section class="tight" id="context">
@@ -64,6 +65,7 @@
         <li><b>Input:</b> registered frames of the object per scene — 47 for templeRing, 48 for dinoRing, 16 for the sparse rings, 47 of 52 photos for bust, 55 for ganesha, 66 for fine_dino_skull, 32 of 53 for fine_fence, 60 for fine_flower, 51 for fine_octopus, 45 for fine_plant, 66 for ignatius.</li>
         <li><b>Method:</b> COLMAP 4.2.1 SfM + dense stereo (MVS), Poisson meshing, mask/visibility object isolation, texture bake and export to <code>object_display.glb</code> (iter2_coverage <code>object.glb</code> for ignatius).</li>
         <li><b>What you see:</b> web-optimised copies — six from <code>_shared/baseline</code> (templeRing &amp; dinoRing are vertex-colour bakes; bust, ganesha, fine_octopus, fine_plant are textured) and six local TripoSR-showcase copies (templeSparse, dinoSparse, fine_dino_skull, ignatius textured; fine_fence and fine_flower vertex-colour bakes). The shared fine_plant copy is stored upside-down and is rotated upright in the hub copy.</li>
+        <li><b>On a Colab T4 (new in v5):</b> the same pipeline was re-run for templeRing (control + high-VRAM) and bust (high-VRAM) with reconstruct → isolate → export only (local masks, sparse cameras and viewset reused; no re-SfM). Verdict: templeRing local slightly cleaner, high-VRAM no gain; bust mixed (cleaner face/shirt texture, missing neck-top/hair crown chunk). See <a href="./pipeline-colab.html">My pipeline on Colab — local vs Colab</a>.</li>
       </ul>
     </div>
     <div class="panel">
@@ -80,9 +82,22 @@
   </div>
 </section>
 
+<section class="tight" id="pipeline-colab">
+  <div class="panel" style="border-left:3px solid var(--teal)">
+    <h3>New in v5 · My own thesis pipeline on a Colab Tesla T4 — tested: local vs Colab</h3>
+    <p>The thesis pipeline itself (COLMAP 4.2.1 CUDA 12.9 PatchMatch + Poisson + isolation + export; <code>reconstruct → isolate → export</code> only, from the local masks, sparse cameras and viewset) was run on a free Colab Tesla T4 (16 GB VRAM, 12 GB RAM) for <b>templeRing</b> (control + high-VRAM) and <b>bust</b> (high-VRAM) and compared side by side with the 2026-12-03 local baselines and face-budget-matched 200k web twins.</p>
+    <ul>
+      <li><b>templeRing — local slightly cleaner, no gain from high-VRAM.</b> The local baseline is smoother with fewer pits/nicks; the Colab control is slightly rougher; the Colab high-VRAM run is visually indistinguishable from the control (dense 1600 / texture 2048 are inert at 640×480; GC on / 15 samples / check 60 gave fewer fused points and faces: 142,636 vs 152,511; 791,064 vs 823,089).</li>
+      <li><b>bust — mixed, not a clear win.</b> Colab high-VRAM (dense 1600 px = real 4× pixels, texture 3200 px, GC on, 15 samples) gives a clearly cleaner face/cheek/neck/shirt texture with far fewer garbled-texture patches, but the top/back-left of the hair/skull is missing (concave notch; present in the unoptimised Colab GLB too) and both keep a noisy junk mass on the left shoulder.</li>
+      <li><b>The T4 was not VRAM-bound</b> (peak 0.25–0.97 GB of 16 GB); cost is time: templeRing control 432.4 s vs local 709.3 s stage total, high-VRAM 986.8 s; bust high-VRAM 2,027.6 s vs local 704.7 s. No accuracy metric — qualitative visual comparison of web-optimised copies only.</li>
+    </ul>
+    <p><a class="btn" href="./pipeline-colab.html">Open local vs Colab T4 comparison (7 viewers) →</a></p>
+  </div>
+</section>
+
 <section class="tight" id="colab">
   <div class="panel" style="border-left:3px solid var(--teal)">
-    <h3>New in v4 · Colab T4 upgrade runs on templeRing (separate page)</h3>
+    <h3>v4 · Solver Colab T4 upgrade runs on templeRing (separate page)</h3>
     <p>Four upgraded results are shown on a dedicated page beside the 47-view baseline, outside the 12 × 7 grid: <b>DA3-LARGE-1.1</b> (410.9M params, CC BY-NC 4.0) from 8 views @ 504 (11.33 s, 11,098 MB VRAM) and 12 views @ 420 (13.86 s, 12,272 MB VRAM) → Poisson meshes; <b>LingBot-Map</b> 16 frames (21.4 s inference, 1.34 s/frame, 5,539.7 / 7,046.0 MB VRAM, no spill, 269,356 pts — but the frame-6 confidence collapse persists); <b>MapAnything</b> 8 views @ 518 (8.9 s inference, 438,415 valid px, 148,876 v / 284,725 tris, 7.59 MB). All timings are Colab T4 16 GB / 12 GB RAM. <a href="./colab-upgrades.html">Open the Colab T4 upgrades page →</a></p>
   </div>
 </section>
@@ -335,6 +350,10 @@
     <a class="minor" href="./sources.html#src-flito">Sources &amp; reproduce →</a>
   </div>
 </article></div>
+  <div class="panel" style="margin-top:16px;border-left:3px solid var(--teal)">
+    <h3>My own thesis pipeline on Colab T4 (new in v5 — outside the 12 × 7 matrix)</h3>
+    <p>Reconstruct → isolate → export of the same thesis pipeline ran on a free Colab Tesla T4 for two scenes; 5 new web GLBs plus 2 reused shared baselines on <a href="./pipeline-colab.html">pipeline-colab.html</a>. <b>templeRing:</b> local 709.3 s stages (worst 8,219 MB RSS / 658 MB VRAM) vs Colab control 432.4 s (2,117 MB / 249 MB) vs Colab high-VRAM 986.8 s (2,574 MB / 271 MB) — local slightly cleaner, high-VRAM no gain. <b>bust:</b> local 704.7 s (4,842 MB / 878 MB) vs Colab high-VRAM 2,027.6 s (2,709 MB / 967 MB) — cleaner face/shirt texture but a missing chunk of the hair/skull; mixed result. Peak VRAM stayed under 1 GB: the T4 was not VRAM-bound. <a href="./pipeline-colab.html">See the verdict, numbers and caveats →</a></p>
+  </div>
 </section>
 
 <section id="headline">
@@ -346,6 +365,7 @@
     <div class="panel">
       <h3>Worked, with caveats</h3>
       <ul>
+        <li><b>My own thesis pipeline on Colab T4 (new in v5).</b> Only reconstruct → isolate → export ran on a free T4 (16 GB VRAM, 12 GB RAM; local masks + COLMAP sparse cameras/viewset reused, no re-SfM; COLMAP 4.2.1 CUDA 12.9, obj3d repo tree 2026-12-16 vs local 2026-12-03). <b>templeRing:</b> local slightly cleaner/smoother, Colab control slightly rougher, Colab high-VRAM indistinguishable from the control (no gain; fused 142,636 vs 152,511; final faces 791,064 vs 823,089). <b>bust:</b> mixed — Colab high-VRAM gives a clearly cleaner face/neck/shirt texture but loses part of the top/back-left hair/skull (concave notch, ~20% shorter bbox; also in the unoptimised Colab GLB) and both keep the left-shoulder junk mass. The T4 was not VRAM-bound (peak 0.25–0.97 GB); cost is time (bust 2.9× the local stage total, reconstruct 8.9× slower). <a href="./pipeline-colab.html">Full local vs Colab page →</a></li>
         <li><b>Apple FLiTo (1-step) is the strongest single-image generator here.</b> One masked frame per scene through the 1-step generator on a free Colab T4 gave 114,854–120,000-face vertex-coloured SDF meshes (3.11–3.68 MB web GLBs) in 1.09–2.23 s generation + 2.07–4.68 s SDF decode after a 35.9 s first-request warm-up. fine_plant, fine_flower, ignatius, ganesha (front), fine_dino_skull (side) and the templeRing/templeSparse facades are the best visual matches among the single-image results; fine_fence keeps its open lattice. But five scenes (templeRing, templeSparse, ganesha, dinoRing, dinoSparse) are shallow reliefs with flat backs, fine_dino_skull is a one-sided open shell, the two dino meshes lie sideways like their input frames, bust/ganesha backs are invented, and thin structures (fence bars, flower stems, octopus arms) fuse. Source licence: Apple ML research (non-commercial); demo background remover BRIA RMBG-2.0 non-commercial.</li>
         <li><b>OpenMVS texture is fixed and all 12 scenes have a result.</b> The official develop CI build 663dfe4 re-textured the same templeRing mesh cleanly (512×1024 atlas, 2.7 s). But quality varies: ganesha is mostly flat orange unmapped fill; ignatius is a coarse column-like statue with orange gaps (17,666 faces vs baseline); fine_fence has poor geometry; dinoSparse (6/16), dinoRing (24/48) and fine_fence (32/53) are limited by registered views; bust is reduced/partial; fine_dino_skull is torn; fine_plant is a 5,436-face low-detail pilot; fine_flower (calibration-only 60-pose route) is a clean pink petal cluster but simpler than the branchy baseline.</li>
         <li><b>DA3-SMALL</b> ran pose-free on CPU on all 12 scenes and produced renderable (if lumpy) Poisson meshes; templeRing and templeSparse facades, bust's figure and ganesha's silhouette are recognisable, while fine_octopus, fine_plant, dinoRing, dinoSparse, fine_fence, fine_flower and ignatius are poor or only partial. On a Colab T4, DA3-LARGE-1.1 is denser and cleaner at 8/12 views but still splits/has floaters (<a href="./colab-upgrades.html">upgrades page</a>).</li>
@@ -363,6 +383,7 @@
         <li><b>Web copies are simplified references.</b> OpenMVS inputs are downscaled to max dimension 480 px; DA3 Poisson meshes are decimated to ≤140k tris; TripoSR is decimated to ≤60k faces; FLiTo is decimated to ≤120k faces (from 114,854–758,978 raw); MapAnything 3 of 12 GLBs (bust, dinoRing, dinoSparse) are quadric-simplified per view to ≤6 MB (and the Colab 8-view GLB to ≤8 MB), the other 9 unsimplified; LingBot clouds are voxel-downsampled; baseline web copies are simplified/re-encoded.</li>
         <li><b>Full coverage does not mean full quality.</b> Every cell in the matrix has a result, but many carry a partial/quality flag (◐) or a poor result (✕) — e.g. OpenMVS ganesha/ignatius/fine_fence/dinoSparse/dinoRing, DA3 fine_octopus/fine_plant/dinoRing/dinoSparse/fine_fence, MapAnything fine_octopus, TripoSR ganesha — and FLiTo's strong fronts come with flat backs, sideways or shell caveats. The glyphs and status labels report that honestly.</li>
         <li><b>Colab upgrades are probes.</b> The Colab T4 results use different hardware, checkpoints and view counts from the local runs; they are shown on a separate page and are not comparable speed or accuracy benchmarks.</li>
+        <li><b>My pipeline on Colab is a 3-stage probe.</b> Only reconstruct → isolate → export ran on the T4 from local masks + COLMAP sparse cameras + viewset (no re-SfM); the code tree (2026-12-16, HEAD 6f3bbed + uncommitted changes) is not the 2026-12-03 local commit cbe3bbe, so temple_control is a current-code control, not a replay; there is no bust control; no accuracy claims.</li>
       </ul>
     </div>
   </div>
@@ -373,29 +394,31 @@
   <div class="section-head">
     <p class="eyebrow">Reproduce / sources</p>
     <h2>Everything ran locally or in the author's own Colab session — and every record is linked</h2>
-    <p>All local inference ran on the machine above; FLiTo and the Colab upgrade runs used a free Google Colab Tesla T4. No raw input photos or masks are published. Each solution has its own standalone showcase site with commands, logs and extended results, plus a public GitHub repository. The hub mirrors 88 GLBs (241,408,040 B) = 12 baselines + 72 primary scene results (6 solutions × 12 scenes) + 4 Colab-upgrade results, listed in <a href="./manifest.json">manifest.json</a>.</p>
+    <p>All local inference ran on the machine above; FLiTo, the solver Colab upgrade runs and my own thesis pipeline on Colab used a free Google Colab Tesla T4. No raw input photos or masks are published. Each solution has its own standalone showcase site with commands, logs and extended results, plus a public GitHub repository. The hub mirrors 93 GLBs (272,776,592 B) = 12 baselines + 72 primary scene results (6 solutions × 12 scenes) + 4 solver Colab-upgrade results + 5 pipeline-on-Colab web GLBs, listed in <a href="./manifest.json">manifest.json</a>.</p>
   </div>
   <div class="table-wrap">
     <table class="mid repro">
       <thead><tr><th>Solution</th><th>Standalone site</th><th>Repo</th><th>Upstream sources</th></tr></thead>
       <tbody>
         <tr><td><span class="tag"><span class="dot" style="background:#ffd166"></span>Thesis pipeline</span></td><td>pre-existing thesis output (no standalone site)</td><td>read-only thesis project</td><td><a href="./sources.html#baseline">Baseline provenance table →</a></td></tr>
+        <tr><td><span class="tag" style="--accent:#6fd3c7"><span class="dot"></span>My pipeline on Colab T4 (v5)</span></td><td><a href="./pipeline-colab.html">Local vs Colab comparison (7 cards) →</a></td><td>thesis pipeline reconstruct → isolate → export on a T4 (no re-SfM)</td><td><a href="./sources.html#src-pipeline">Colab run provenance →</a></td></tr>
         <tr><td><span class="tag" style="--accent:#ff9a72"><span class="dot"></span>OpenMVS</span></td><td><a href="https://dimonbel.github.io/thesis-openmvs-showcase/" target="_blank" rel="noopener">thesis-openmvs-showcase ↗</a></td><td><a href="https://github.com/DimonBel/thesis-openmvs-showcase" target="_blank" rel="noopener">DimonBel/thesis-openmvs-showcase ↗</a></td><td><a href="./sources.html#src-openmvs">OpenMVS sources →</a></td></tr><tr><td><span class="tag" style="--accent:#7fd1ae"><span class="dot"></span>DA3-SMALL</span></td><td><a href="https://dimonbel.github.io/thesis-depth-anything-3/" target="_blank" rel="noopener">thesis-depth-anything-3 ↗</a></td><td><a href="https://github.com/DimonBel/thesis-depth-anything-3" target="_blank" rel="noopener">DimonBel/thesis-depth-anything-3 ↗</a></td><td><a href="./sources.html#src-da3">DA3-SMALL sources →</a></td></tr><tr><td><span class="tag" style="--accent:#7cc4ff"><span class="dot"></span>TripoSR</span></td><td><a href="https://dimonbel.github.io/thesis-triposr-showcase/" target="_blank" rel="noopener">thesis-triposr-showcase ↗</a></td><td><a href="https://github.com/DimonBel/thesis-triposr-showcase" target="_blank" rel="noopener">DimonBel/thesis-triposr-showcase ↗</a></td><td><a href="./sources.html#src-triposr">TripoSR sources →</a></td></tr><tr><td><span class="tag" style="--accent:#c7a2ff"><span class="dot"></span>LingBot-Map</span></td><td><a href="https://dimonbel.github.io/thesis-lingbot-map/" target="_blank" rel="noopener">thesis-lingbot-map ↗</a></td><td><a href="https://github.com/DimonBel/thesis-lingbot-map" target="_blank" rel="noopener">DimonBel/thesis-lingbot-map ↗</a></td><td><a href="./sources.html#src-lingbot">LingBot-Map sources →</a></td></tr><tr><td><span class="tag" style="--accent:#f2a33a"><span class="dot"></span>MapAnything</span></td><td><a href="https://dimonbel.github.io/thesis-map-anything/" target="_blank" rel="noopener">thesis-map-anything ↗</a></td><td><a href="https://github.com/DimonBel/thesis-map-anything" target="_blank" rel="noopener">DimonBel/thesis-map-anything ↗</a></td><td><a href="./sources.html#src-mapanything">MapAnything sources →</a></td></tr><tr><td><span class="tag" style="--accent:#f472b6"><span class="dot"></span>FLiTo</span></td><td><a href="https://dimonbel.github.io/thesis-flito-showcase/" target="_blank" rel="noopener">thesis-flito-showcase ↗</a></td><td><a href="https://github.com/DimonBel/thesis-flito-showcase" target="_blank" rel="noopener">DimonBel/thesis-flito-showcase ↗</a></td><td><a href="./sources.html#src-flito">FLiTo sources →</a></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small muted" style="margin-top:12px">Hub contents: 88 mirrored GLBs totalling 241,408,040 bytes (241.41 MB) — 84 on the 12 scene pages (12 baselines + 72 primary results) and 4 on <a href="./colab-upgrades.html">colab-upgrades.html</a>; the only hub-specific transformations are HTML/CSS, the manifest, and the 180° X node rotation added to the fine_plant baseline copy so it displays upright. The viewer is the unmodified bundled model-viewer 0.8.2 (<code>model-viewer.min.js</code>, 955,556 B) from <code>_shared</code>; no CDN is used.</p>
+  <p class="small muted" style="margin-top:12px">Hub contents: 93 mirrored GLBs totalling 272,776,592 bytes (272.78 MB) — 84 on the 12 scene pages (12 baselines + 72 primary results), 4 on <a href="./colab-upgrades.html">colab-upgrades.html</a>, and 5 pipeline-on-Colab web GLBs on <a href="./pipeline-colab.html">pipeline-colab.html</a> (which also reuses the existing templeRing and bust baseline assets); the only hub-specific transformations are HTML/CSS, the manifest, the web-optimised pipeline twins from obj3d_pipeline_colab, and the 180° X node rotation added to the fine_plant baseline copy so it displays upright. The viewer is the unmodified bundled model-viewer 0.8.2 (<code>model-viewer.min.js</code>, 955,556 B) from <code>_shared</code>; no CDN is used.</p>
 </section>
 </div>
 </main>
 <footer>
   <div class="wrap">
-    <div>Thesis 3D comparison hub · v4 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
+    <div>Thesis 3D comparison hub · v5 · December 2026 · visual/proxy observations only — no ground-truth accuracy claims.</div>
     <div class="flinks">
       <a href="./index.html">Overview</a>
       <a href="./findings.html">Findings</a>
       <a href="./sources.html">Sources</a>
       <a href="./colab-upgrades.html">Colab upgrades</a>
+      <a href="./pipeline-colab.html">Pipeline on Colab</a>
       <a href="./manifest.json">manifest.json</a>
       <a href="https://github.com/DimonBel/thesis-3d-hub" target="_blank" rel="noopener">GitHub</a>
     </div>
